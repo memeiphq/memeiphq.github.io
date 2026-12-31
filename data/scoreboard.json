@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "series": "24H SCOREBOARD",
+    "version": 1,
+    "reference_time_kst": "09:00",
+    "fixed_from": "2027-01-01",
+    "first_round": true,
+    "as_of_kst": "2026-12-31 10:48",
+    "as_of_utc": "2026-12-31T01:48:00Z",
+    "source": "DexScreener public API",
+    "policy": "Public price snapshots of coins that spiked in the previous 24 hours — measured numbers only. No price predictions, no verdict on any account, not financial advice. Optional row fields for promo-post captures: promo_capture = same-origin image path under assets/scoreboard/ (e.g. assets/scoreboard/2027-01-01-rat.png; external URLs are blocked by the site CSP) and promo_note = one-line factual note on the public promo post. Leave both blank when no capture exists — the card hides the promo slot automatically."
+  },
+  "rows": [
+    {
+      "ticker": "$RAT",
+      "name": "rat-sdk",
+      "mcap_usd": 201139,
+      "high_mcap_usd": 389000,
+      "from_high_pct": "-48%",
+      "promo_capture": null,
+      "promo_note": null
+    },
+    {
+      "ticker": "$MM",
+      "name": "Market Maker",
+      "mcap_usd": 323811,
+      "high_mcap_usd": null,
+      "high_mcap_text": "$585K–$764K",
+      "from_high_pct": "-45~58%",
+      "promo_capture": null,
+      "promo_note": null
+    },
+    {
+      "ticker": "$PNN",
+      "name": "Pixel News Network",
+      "mcap_usd": 51146,
+      "high_mcap_usd": 278000,
+      "from_high_pct": "-82%",
+      "promo_capture": null,
+      "promo_note": null
+    }
+  ]
+}
