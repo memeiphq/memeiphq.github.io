@@ -130,12 +130,15 @@
         "ko": "12-30 14:39 KST 재확인: 시가총액 $1,588 · 24h 거래량 $341.25.",
         "zh": "12-30 14:39 KST 复查：市值 $1,588 · 24h 成交量 $341.25。",
         "ja": "12-30 14:39 KST 再確認：時価総額 $1,588 · 24h出来高 $341.25。"
-      }
+      },
+      "disclaimer_ko": "숫자만 적었습니다. 표시된 시점에 측정했습니다(DexScreener 공개 API, api.fxtwitter.com). 판정은 하지 않습니다.",
+      "disclaimer_zh": "只记录数字，按标示时间测量（DexScreener 公开 API、api.fxtwitter.com）。不作任何结论。",
+      "disclaimer_ja": "数字のみ。表示された時刻に計測（DexScreener 公開API、api.fxtwitter.com）。判定はしていません。"
     },
     {
       "id": "002",
       "status": "VERIFIED",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "subject": "@RealAlphaWhale",
       "token": "$SPUNK",
       "token_name": null,
@@ -180,7 +183,7 @@
         {
           "label": "Template match",
           "value": "22 / 24 lines",
-          "sub": "same text on ≥5 accounts: @PR0H0S · @Cryptodiane · @fluffycrypt · @Jaydotcrypto · @sled_o"
+          "sub": "same text on 4 other accounts (verbatim, dates differ)"
         },
         {
           "label": "Live market cap",
@@ -265,7 +268,10 @@
         "zh": "12-31 08:50 KST 发布 #002 实况：市值 $64,319 = $10M 目标的 0.64%。",
         "ja": "12-31 08:50 KST ライブ #002 公開：時価総額 $64,319 = $10M目標の0.64%。"
       },
-      "recheck": "Updated Dec 31, 08:50 KST: live post published — market cap $64,319 (0.64% of the $10M target)."
+      "recheck": "Updated Dec 31, 08:50 KST: live post published — market cap $64,319 (0.64% of the $10M target).",
+      "disclaimer_ko": "수치는 12월 30일 14:45 KST 측정. 같은 계정의 최근 게시물은 좋아요 7~365(팔로워의 0.002~0.084%) 범위도 보입니다 — 이 카드는 결론이 아닌 숫자만 기록합니다. 게시물에 적힌 $PONS / $CATE / $ANSEM 배수는 원글 작성자의 주장이며 여기서 검증하지 않았습니다.",
+      "disclaimer_zh": "计数于 12月30日 14:45 KST 测量。该账号近期帖子的点赞数也有 7–365（粉丝数的 0.002–0.084%）— 本卡只记录数字，不下结论。帖中提到的 $PONS / $CATE / $ANSEM 倍数是发帖者的说法，本处未核实。",
+      "disclaimer_ja": "数値は12月30日14:45 KSTに計測。同アカウントの最近の投稿ではいいね7〜365（フォロワーの0.002〜0.084%）の場合もあります — このカードは結論ではなく数字のみを記録します。投稿にある$PONS / $CATE / $ANSEMの倍数は投稿者の主張で、ここでは検証していません。"
     },
     {
       "id": "003",
@@ -409,7 +415,10 @@
         "ko": "정정 없음. 마지막 확인 2026-12-30 14:40 KST.",
         "zh": "无更正。最后核对 2026-12-30 14:40 KST。",
         "ja": "訂正なし。最終確認 2026-12-30 14:40 KST。"
-      }
+      },
+      "disclaimer_ko": "공개 게시물(@Dionysus_crypto, 2026-12-29 21:57 KST)의 주장이며 법원의 판단이 아닙니다. 잔고와 활동은 12월 30일 14:40 KST 공개 Solana RPC에서 직접 읽었습니다. 누가 자금을 옮겼는지는 확정되지 않았습니다.",
+      "disclaimer_zh": "来自公开帖子（@Dionysus_crypto，2026-12-29 21:57 KST）的说法，并非法院认定。余额与活动于 12月30日 14:40 KST 直接读取自公开 Solana RPC。资金由谁转移尚未确定。",
+      "disclaimer_ja": "公開投稿（@Dionysus_crypto、2026-12-29 21:57 KST）の主張であり、裁判所の判断ではありません。残高と活動は12月30日14:40 KSTに公開Solana RPCから直接取得しました。誰が資金を動かしたかは確定していません。"
     }
   ]
 }
