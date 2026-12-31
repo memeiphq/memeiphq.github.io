@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-mode="public" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.geckoterminal.com https://api.dexscreener.com https://api.rugcheck.xyz; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MEMEIPHQ — MIHQ HUB · today’s receipt, the feed &amp; the drop box</title>
+  <meta name="description" content="MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, and a tip drop box that verifies before it publishes. No price predictions — stats only.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F0DB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1420" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / Twitter Card -->
+  <link rel="canonical" href="https://memeiphq.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MEMEIPHQ · MIHQ HUB">
+  <meta property="og:title" content="MEMEIPHQ — MIHQ HUB · today’s receipt, the feed &amp; the drop box">
+  <meta property="og:description" content="Today's meme. Today's receipt. The feed. The drop box. A $0/day desk that grades its own forecasts. No price predictions — stats only.">
+  <meta property="og:url" content="https://memeiphq.github.io/">
+  <meta property="og:image" content="https://memeiphq.github.io/assets/og_image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MEMEIPHQ · MIHQ HUB — the coin weather station that grades its own forecasts">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@memeiphq">
+  <meta name="twitter:creator" content="@memeiphq">
+  <meta name="twitter:title" content="MEMEIPHQ — MIHQ HUB · today’s receipt, the feed &amp; the drop box">
+  <meta name="twitter:description" content="$0/day Solana new-pool weather, PROMISE vs CHAIN receipts, 52 stamped memes, and a tip drop box that verifies before it publishes. No price predictions — stats only.">
+  <meta name="twitter:image" content="https://memeiphq.github.io/assets/og_image.png">
+  <meta name="twitter:image:alt" content="MEMEIPHQ · MIHQ HUB — the coin weather station that grades its own forecasts">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/BlackHanSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ───────────── UTILITY TOP BAR ───────────── -->
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <div class="topbar-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <strong data-i18n="status_doors_sealed">6 COINS LOCKED · DATE TBD</strong>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>@memeiphq · MIHQ HUB v4</span>
+      </div>
+      <div class="topbar-right">
+        <span id="clock" class="mono">—</span>
+        <button class="topbar-help" id="shortcuts-btn" type="button" aria-haspopup="dialog" aria-controls="shortcuts-dialog" aria-label="Keyboard shortcuts" data-i18n-aria="shortcuts_btn">?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── MASTHEAD ───────────── -->
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="brand" href="#home" data-nav="home" aria-label="MEMEIPHQ — MIHQ HUB home" data-i18n-aria="brand_aria">
+        <img class="brand-logo" src="assets/hq_logo.webp" alt="" width="48" height="48">
+        <span class="brand-text">
+          <span class="brand-name">MEMEIPHQ</span>
+          <span class="brand-sub" data-i18n="brand_sub">MIHQ HUB · TABLOID DESK · MEMES &amp; RECEIPTS</span>
+        </span>
+      </a>
+
+      <form class="search" id="portal-search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="portal-search" data-i18n="search_label">Search receipts, memes, tips and doors</label>
+        <span class="search-ico" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="18" height="18" focusable="false"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l4.4 4.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <input id="portal-search" type="search" name="q" role="combobox" aria-expanded="false" aria-controls="search-suggest" aria-autocomplete="list" aria-activedescendant="" placeholder="Search receipts, memes, tips, CA…" data-i18n-ph="search_ph" enterkeyhint="search">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="search-btn" type="submit" data-i18n="search_btn">Search</button>
+        <div id="search-suggest" class="suggest" role="listbox" aria-label="Search suggestions" data-i18n-aria="search_list_label" hidden></div>
+      </form>
+
+      <div class="masthead-tools">
+        <select id="lang-select" class="lang-select" aria-label="Language" data-i18n-aria="lang_group">
+          <option value="en" lang="en">EN</option>
+          <option value="ko" lang="ko">KR</option>
+          <option value="zh" lang="zh-Hans">中文</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+        <div class="seg lang-switch" role="group" aria-label="Language" data-i18n-aria="lang_group">
+          <button class="seg-btn is-active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button class="seg-btn" type="button" data-lang="ko" aria-pressed="false" lang="ko">KR</button>
+          <button class="seg-btn" type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+          <button class="seg-btn" type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+        </div>
+        <div class="seg theme-switch" role="group" aria-label="Theme" data-i18n-aria="theme_group">
+          <button class="seg-btn theme-btn is-active" type="button" data-theme-set="light" aria-pressed="true" data-i18n="theme_light">Light</button>
+          <button class="seg-btn theme-btn" type="button" data-theme-set="dark" aria-pressed="false" data-i18n="theme_dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────── PRIMARY NAV (desktop, sticky) ───────────── -->
+  <nav class="mainnav desk-only" aria-label="Primary" data-i18n-aria="primary_nav">
+    <div class="wrap mainnav-in">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#home" data-nav="home" data-i18n="nav_home">Home</a></li>
+        <li><a class="nav-link" href="#feed" data-nav="feed" data-i18n="nav_feed">Feed</a></li>
+        <li><a class="nav-link" href="#receipts" data-nav="receipts" data-i18n="nav_receipts">Receipts</a></li>
+        <li><a class="nav-link" href="#lab" data-nav="lab" data-i18n="nav_lab">Lab</a></li>
+        <li><a class="nav-link nav-drop" href="#drop" data-nav="drop" data-i18n="nav_drop">Drop</a></li>
+        <li class="doors-wrap">
+          <button class="nav-link doors-btn" id="doors-btn" type="button" aria-expanded="false" aria-controls="doors-menu">
+            <span data-i18n="nav_doors">Doors</span><span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="doors-menu" id="doors-menu" hidden></ul>
+        </li>
+      </ul>
+      <a class="follow-btn" href="https://x.com/memeiphq" target="_blank" rel="noopener noreferrer">
+        <svg class="x-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span data-i18n="follow">Follow @memeiphq</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ───────────── NEWS TICKER (static CSS strip · pausable · reduced-motion safe) ───────────── -->
+  <div class="hq-ticker" id="hq-ticker" role="note" hidden aria-label="MIHQ news ticker" data-i18n-aria="ticker_label">
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+    <button class="ticker-pause" id="ticker-pause" type="button" aria-pressed="false" aria-label="Pause ticker" data-i18n-aria="ticker_pause">❚❚</button>
+  </div>
+
+  <!-- ───────────── VIEWS ───────────── -->
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p class="noscript">This portal needs JavaScript to load memes, receipts and weather data. / 이 포털은 짤·영수증·날씨 데이터를 불러오기 위해 JavaScript가 필요합니다. / 本门户需要 JavaScript 才能加载梗图、收据和天气数据。 / このポータルはミーム・領収書・天気データを読み込むために JavaScript が必要です。</p></noscript>
+    <section class="view is-active" id="view-home" data-view="home" aria-label="Home" data-i18n-aria="nav_home"></section>
+    <section class="view" id="view-feed" data-view="feed" aria-label="The Feed" data-i18n-aria="nav_feed" hidden></section>
+    <section class="view" id="view-receipts" data-view="receipts" aria-label="PROMISE vs CHAIN receipts" hidden></section>
+    <section class="view" id="view-lab" data-view="lab" aria-label="MIHQ LAB gallery" data-i18n-aria="lab_aria" hidden></section>
+    <section class="view" id="view-drop" data-view="drop" aria-label="Drop box" data-i18n-aria="drop_aria" hidden></section>
+    <section class="view" id="view-weather" data-view="weather" aria-label="MIHQ WEATHER" hidden></section>
+    <section class="view" id="view-ledger" data-view="ledger" aria-label="Transparent ledger" hidden></section>
+    <section class="view" id="view-coin1" data-view="coin1" aria-label="COIN #01" hidden></section>
+    <section class="view" id="view-coin2" data-view="coin2" aria-label="COIN #02" hidden></section>
+    <section class="view" id="view-coin3" data-view="coin3" aria-label="COIN #03" hidden></section>
+    <section class="view" id="view-coin4" data-view="coin4" aria-label="COIN #04" hidden></section>
+    <section class="view" id="view-coin5" data-view="coin5" aria-label="COIN #05" hidden></section>
+    <section class="view" id="view-coin6" data-view="coin6" aria-label="COIN #06" hidden></section>
+  </main>
+
+  <!-- ───────────── FOOTER ───────────── -->
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/hq_stamp.webp" alt="" width="44" height="44">
+          <div><b>MEMEIPHQ · MIHQ HUB</b><span data-i18n="footer_tag">today's meme · receipts · feed · drop box · six doors</span></div>
+        </div>
+        <a class="follow-btn" href="https://x.com/memeiphq" target="_blank" rel="noopener noreferrer">
+          <svg class="x-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span data-i18n="follow">Follow @memeiphq</span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-nav="home" data-i18n="nav_home">Home</a>
+        <a href="#feed" data-nav="feed" data-i18n="nav_feed">Feed</a>
+        <a href="#receipts" data-nav="receipts" data-i18n="nav_receipts">Receipts</a>
+        <a href="#lab" data-nav="lab" data-i18n="nav_lab">Lab</a>
+        <a href="#drop" data-nav="drop" data-i18n="nav_drop">Drop</a>
+        <a href="#weather" data-nav="weather" data-i18n="nav_weather">Weather</a>
+        <a href="#ledger" data-nav="ledger" data-i18n="nav_ledger">Ledger</a>
+      </div>
+      <div class="footer-net" id="footer-net"></div>
+      <p class="footer-note" data-i18n="footer_note">Static pages · no tracking, no accounts, no cookies, no comment box — counters live in this browser only (localStorage). Nothing here is financial advice. Data: GeckoTerminal · DexScreener · RugCheck (free public APIs) · api.fxtwitter.com · public Solana RPC · congress.gov.</p>
+    </div>
+  </footer>
+
+  <!-- ───────────── MOBILE BOTTOM NAV ───────────── -->
+  <nav class="bottomnav mob-only" aria-label="Primary" data-i18n-aria="primary_nav">
+    <a class="bn-item" href="#home" data-nav="home">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 11.2 12 3l9 8.2V21h-6.2v-6.2H9.2V21H3z" fill="currentColor"/></svg>
+      <span data-i18n="nav_home">Home</span>
+    </a>
+    <a class="bn-item" href="#feed" data-nav="feed">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 12.5h10M7 16h6" stroke="currentColor" stroke-width="2"/></svg>
+      <span data-i18n="nav_feed">Feed</span>
+    </a>
+    <a class="bn-item" href="#lab" data-nav="lab">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="10" r="1.8" fill="currentColor"/><path d="M5 17l4.5-4 3.2 2.8L16 12l3 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span data-i18n="nav_lab">Lab</span>
+    </a>
+    <a class="bn-item" href="#drop" data-nav="drop">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 4h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5M12 12l-2.2-2.2M12 12l2.2-2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span data-i18n="nav_drop">Drop</span>
+    </a>
+    <button class="bn-item" type="button" id="more-btn" aria-haspopup="dialog" aria-controls="doors-sheet">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+      <span data-i18n="nav_more">More</span>
+    </button>
+  </nav>
+
+  <!-- ───────────── MOBILE SHEET: DESK + COINS ───────────── -->
+  <dialog id="doors-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2 id="sheet-title" data-i18n="doors_sheet_title">Doors &amp; more</h2>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close" data-i18n-aria="close">✕</button>
+      </div>
+      <div class="sheet-list" id="doors-sheet-list"></div>
+      <a class="follow-btn follow-block" href="https://x.com/memeiphq" target="_blank" rel="noopener noreferrer">
+        <svg class="x-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span data-i18n="follow">Follow @memeiphq</span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- ───────────── LIGHTBOX (receipt cards) ───────────── -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-cap">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightbox-cap"></span>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close" data-i18n-aria="close">✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
+
+  <!-- ───────────── DROP A TIP (drawer · login 0 · nothing is sent from this page) ───────────── -->
+  <dialog id="drop-dialog" class="drop-dialog" aria-labelledby="drop-dialog-title">
+    <div class="drop-inner">
+      <div class="shortcut-head">
+        <h2 id="drop-dialog-title" data-i18n="drop_form_title">Drop a tip</h2>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close" data-i18n-aria="close">✕</button>
+      </div>
+      <p class="drop-form-lead" data-i18n="drop_form_lead">Found something absurd? Paste the public link. MIHQ checks it, then stamps it with your credit. No login, no account.</p>
+      <form id="drop-form" autocomplete="off" novalidate>
+        <fieldset class="drop-fieldset">
+          <legend data-i18n="drop_f_cat">Category</legend>
+          <div class="drop-radios" role="radiogroup" aria-label="Tip category" data-i18n-aria="drop_f_cat">
+            <label class="radio-chip"><input type="radio" name="drop-cat" value="funny" checked><span data-i18n="cat_funny">Funny Meme</span></label>
+            <label class="radio-chip"><input type="radio" name="drop-cat" value="absurd"><span data-i18n="cat_absurd">Absurd Claim</span></label>
+            <label class="radio-chip"><input type="radio" name="drop-cat" value="clean"><span data-i18n="cat_clean">Clean Builder</span></label>
+          </div>
+        </fieldset>
+        <label class="drop-label" for="drop-url" data-i18n="drop_f_url">Original link (X, news, public page)</label>
+        <input class="drop-input" id="drop-url" type="url" inputmode="url" placeholder="https://x.com/… or https://…" maxlength="400" required>
+        <label class="drop-label" for="drop-note" data-i18n="drop_f_note">One-line description (what happened?)</label>
+        <textarea class="drop-input drop-textarea" id="drop-note" rows="2" maxlength="180" placeholder="—" required></textarea>
+        <label class="drop-label" for="drop-credit" data-i18n="drop_f_credit">Credit name or @handle (optional)</label>
+        <input class="drop-input" id="drop-credit" type="text" maxlength="32" placeholder="@yourhandle">
+        <p class="drop-drawer-note" data-i18n="drop_legal">Public links only · No personal info · No defamation · Reviewed before posting</p>
+        <p class="drop-err" id="drop-err" role="alert"></p>
+        <div class="drop-form-actions">
+          <a class="btn btn-primary" id="drop-x-link" href="https://x.com/intent/post?text=%40memeiphq%20DROP" target="_blank" rel="noopener noreferrer" data-i18n="drop_f_x">1 · Open X with this tip</a>
+          <button class="btn" type="button" data-action="drop-copy" data-i18n="drop_f_copy">2 · Copy template</button>
+          <button class="btn" type="button" data-action="drop-save" data-i18n="drop_f_save">3 · Save to My Queue (local)</button>
+        </div>
+        <p class="meme-feedback" id="drop-feedback" role="status" aria-live="polite"></p>
+        <p class="fineprint" data-i18n="drop_form_fine">This is a static page: nothing is sent anywhere. Your tip reaches MIHQ when you post it on X or copy the template. Saving adds a card to My Queue on this device only — it is not public.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ───────────── SHORTCUTS HELP (?) ───────────── -->
+  <dialog id="shortcuts-dialog" class="shortcut-dialog" aria-labelledby="shortcuts-title">
+    <div class="shortcut-inner">
+      <div class="shortcut-head">
+        <h2 id="shortcuts-title" data-i18n="shortcuts_title">Keyboard shortcuts</h2>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close" data-i18n-aria="close">✕</button>
+      </div>
+      <dl class="shortcut-list">
+        <div><dt><kbd>/</kbd> <span data-i18n="sc_or">or</span> <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd></dt><dd data-i18n="sc_search">Focus search</dd></div>
+        <div><dt><kbd>t</kbd></dt><dd data-i18n="sc_theme">Toggle Light / Dark</dd></div>
+        <div><dt><kbd>l</kbd></dt><dd data-i18n="sc_lang">Toggle EN / KR</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd data-i18n="sc_help">Open this help</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd data-i18n="sc_close">Close menu, suggestions or dialog</dd></div>
+      </dl>
+      <p class="shortcut-note" data-i18n="shortcuts_note">Shortcuts pause while you are typing in a field. All controls are also reachable by Tab.</p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

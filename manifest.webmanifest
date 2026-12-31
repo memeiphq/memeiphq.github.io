@@ -1,0 +1,80 @@
+{
+  "name": "MEMEIPHQ — MIHQ HUB",
+  "short_name": "MIHQ HUB",
+  "description": "Today's receipt, PROMISE vs CHAIN receipts, the feed, a vault of 52 stamped memes, and a tip drop box that verifies before it publishes. $0/day.",
+  "id": "./",
+  "start_url": "./?utm_source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A1420",
+  "theme_color": "#0F2740",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "finance",
+    "news",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "MIHQ LAB · SEALED",
+      "short_name": "Lab",
+      "description": "52 memes in the vault — sealed until launch",
+      "url": "./#lab",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "DROP",
+      "short_name": "Drop",
+      "description": "The MIHQ tip market — drop a public link, MIHQ verifies it",
+      "url": "./#drop",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "PROMISE vs CHAIN",
+      "short_name": "Receipts",
+      "description": "Public promises vs on-chain numbers",
+      "url": "./#receipts",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# MEMEIPHQ · MIHQ HUB — public static site
+User-agent: *
+Allow: /
+
+Sitemap: https://memeiphq.github.io/sitemap.xml
