@@ -1,7 +1,7 @@
 {
   "meta": {
     "series": "PROMISE vs CHAIN",
-    "updated_at": "2026-12-30T23:00:00+09:00",
+    "updated_at": "2026-12-31T23:15:00+09:00",
     "policy": "Public promises vs on-chain numbers. Facts, dates, links only — no verdict words, no price predictions, no financial advice. Status: VERIFIED (numbers checked) · TRACKING (launch window still open) · PLAYBOOK (public allegation collected from a post, not a court finding). Localised briefs: EN / KO / ZH-Hans / JA — original quotes, tickers, numbers and links stay unchanged.",
     "version": 4
   },
@@ -142,10 +142,10 @@
       "subject": "@RealAlphaWhale",
       "token": "$SPUNK",
       "token_name": null,
-      "headline": "434,260 followers · 57 likes · 0.013%",
+      "headline": "434,260 followers · 77 likes · 18,588 views (as of 12/31 08:39 KST; 57 likes at posting)",
       "summary": "“INSIDER LAUNCH” post promised 1000x minimum, a $10M target and a 40% airdrop at 4 PM UTC Dec 30 (01:00 KST Dec 31). At 08:50 KST Dec 31 the token $SPUNK traded at a $64,319 market cap — 0.64% of the $10M target.",
       "image": "assets/receipt_002.webp",
-      "checked_at": "2026-12-30 14:45 KST (api.fxtwitter.com)",
+      "checked_at": "2026-12-30 14:45 KST · re-checked 2026-12-31 08:39 KST (api.fxtwitter.com)",
       "claim_label": "The promise — @RealAlphaWhale, 2026-12-30 00:01 KST",
       "claims": [
         "“INSIDER LAUNCH A MEMECOIN — 4 PM UTC, DECEMBER 30TH”",
@@ -240,17 +240,17 @@
       "lesson": "Same words, different account. Check who copied whom before the launch window closes.",
       "i18n": {
         "ko": {
-          "headline": "팔로워 434,260 · 좋아요 57 · 0.013%",
+          "headline": "팔로워 434,260 · 좋아요 77 · 조회 18,588 (12/31 08:39 KST 기준 · 게시 시점 좋아요 57)",
           "summary": "“INSIDER LAUNCH” 게시물은 “1000x MINIMUM”, “$10M” 목표, “40%” 에어드랍을 12월 30일 16:00 UTC(12월 31일 01:00 KST)에 내걸었다. 12월 31일 08:50 KST, 토큰 $SPUNK의 시가총액은 $64,319 — $10M 목표의 0.64%였다.",
           "lesson": "같은 문구, 다른 계정 — 누가 누구를 베꼈는지 먼저 보라."
         },
         "zh": {
-          "headline": "粉丝 434,260 · 点赞 57 · 0.013%",
+          "headline": "粉丝 434,260 · 点赞 77 · 浏览 18,588（截至 12/31 08:39 KST · 发帖时点赞 57）",
           "summary": "“INSIDER LAUNCH”帖子承诺“1000x MINIMUM”、$10M 目标与 40% 空投，时间定在 12月30日 16:00 UTC（12月31日 01:00 KST）。12月31日 08:50 KST，该代币 $SPUNK 市值为 $64,319 —— 仅为 $10M 目标的 0.64%。",
           "lesson": "同样的文案，不同的账号——先查清谁抄了谁。"
         },
         "ja": {
-          "headline": "フォロワー 434,260 · いいね 57 · 0.013%",
+          "headline": "フォロワー 434,260 · いいね 77 · 18,588ビュー（12/31 08:39 KST 時点 · 投稿時いいね 57）",
           "summary": "「INSIDER LAUNCH」の投稿は「1000x MINIMUM」、$10M目標、40%エアドロップを12月30日16:00 UTC（12月31日01:00 KST）に掲げた。12月31日08:50 KST、トークン$SPUNKの時価総額は$64,319——$10M目標の0.64%だった。",
           "lesson": "同じ文言、別のアカウント——誰が誰を真似たか先に確かめろ。"
         }
@@ -263,12 +263,12 @@
       },
       "stamp": "FACT",
       "update": {
-        "en": "Live #002 posted Dec 31, 08:50 KST: market cap $64,319 = 0.64% of the $10M target.",
-        "ko": "12-31 08:50 KST 라이브 #002 게시: 시가총액 $64,319 = $10M 목표의 0.64%.",
-        "zh": "12-31 08:50 KST 发布 #002 实况：市值 $64,319 = $10M 目标的 0.64%。",
-        "ja": "12-31 08:50 KST ライブ #002 公開：時価総額 $64,319 = $10M目標の0.64%。"
+        "en": "Live #002 posted Dec 31, 08:50 KST: market cap $64,319 = 0.64% of the $10M target. Counts re-checked 08:39 KST: 77 likes · 18,588 views · 52 replies (Dec 30, 14:45 KST: 57 likes · 13,851 views).",
+        "ko": "12-31 08:50 KST 라이브 #002 게시: 시가총액 $64,319 = $10M 목표의 0.64%. 08:39 KST 재확인: 좋아요 77 · 조회 18,588 · 답글 52 (12-30 14:45 KST: 좋아요 57 · 조회 13,851).",
+        "zh": "12-31 08:50 KST 发布 #002 实况：市值 $64,319 = $10M 目标的 0.64%。08:39 KST 复查：点赞 77 · 浏览 18,588 · 回复 52（12-30 14:45 KST：点赞 57 · 浏览 13,851）。",
+        "ja": "12-31 08:50 KST ライブ #002 公開：時価総額 $64,319 = $10M目標の0.64%。08:39 KST 再確認：いいね 77 · 18,588ビュー · 返信 52（12-30 14:45 KST：いいね 57 · 13,851ビュー）。"
       },
-      "recheck": "Updated Dec 31, 08:50 KST: live post published — market cap $64,319 (0.64% of the $10M target).",
+      "recheck": "Re-checked Dec 31, 08:39 KST: 77 likes · 18,588 views · 52 replies · 12 reposts · 12 bookmarks · 1 quote (Dec 30, 14:45 KST: 57 likes · 13,851 views · 36 replies). Live post Dec 31, 08:50 KST: market cap $64,319 (0.64% of the $10M target).",
       "disclaimer_ko": "수치는 12월 30일 14:45 KST 측정. 같은 계정의 최근 게시물은 좋아요 7~365(팔로워의 0.002~0.084%) 범위도 보입니다 — 이 카드는 결론이 아닌 숫자만 기록합니다. 게시물에 적힌 $PONS / $CATE / $ANSEM 배수는 원글 작성자의 주장이며 여기서 검증하지 않았습니다.",
       "disclaimer_zh": "计数于 12月30日 14:45 KST 测量。该账号近期帖子的点赞数也有 7–365（粉丝数的 0.002–0.084%）— 本卡只记录数字，不下结论。帖中提到的 $PONS / $CATE / $ANSEM 倍数是发帖者的说法，本处未核实。",
       "disclaimer_ja": "数値は12月30日14:45 KSTに計測。同アカウントの最近の投稿ではいいね7〜365（フォロワーの0.002〜0.084%）の場合もあります — このカードは結論ではなく数字のみを記録します。投稿にある$PONS / $CATE / $ANSEMの倍数は投稿者の主張で、ここでは検証していません。"

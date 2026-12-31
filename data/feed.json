@@ -2,7 +2,7 @@
   "meta": {
     "series": "THE FEED",
     "version": 4,
-    "updated_at": "2026-12-31T08:40:00+09:00",
+    "updated_at": "2026-12-31T23:15:00+09:00",
     "note": "Links only — no images copied. FACT = numbers measured from public sources. JOKE = our own joke, not news. No real politicians, no personal data. Localised: EN / KO / ZH-Hans / JA (tags shown in the reader's language).",
     "rules": [
       "No shilling. No bots. Numbers only.",
@@ -16,13 +16,13 @@
       "tag": "FACT",
       "date": "2026-12-30",
       "source": "@RealAlphaWhale · X",
-      "en": "A 1000x “INSIDER LAUNCH” post from a 434,260-follower account collected 57 likes. The same template appeared on at least five other accounts.",
-      "ko": "팔로워 434,260 계정의 1000배 “INSIDER LAUNCH” 게시물, 좋아요는 57개. 같은 문구가 최소 5개 계정에서 확인됐다.",
+      "en": "A 1000x “INSIDER LAUNCH” post from a 434,260-follower account collected 57 likes. The same template appeared on 4 other accounts.",
+      "ko": "팔로워 434,260 계정의 1000배 “INSIDER LAUNCH” 게시물, 좋아요는 57개. 같은 문구가 다른 계정 4곳에서도 확인됐다.",
       "url": "https://x.com/RealAlphaWhale/status/2137926969631339004",
       "link_label": "Original post",
       "case": "002",
-      "zh": "一个粉丝 434,260 的账号发布 1000x“INSIDER LAUNCH”帖子，只拿到 57 个赞。同样的模板至少出现在另外五个账号上。",
-      "ja": "フォロワー434,260のアカウントによる1000倍「INSIDER LAUNCH」投稿のいいねは57。同じテンプレートが少なくとも5つの別アカウントにも現れた。",
+      "zh": "一个粉丝 434,260 的账号发布 1000x“INSIDER LAUNCH”帖子，只拿到 57 个赞。同样的模板还出现在另外 4 个账号上。",
+      "ja": "フォロワー434,260のアカウントによる1000倍「INSIDER LAUNCH」投稿のいいねは57。同じテンプレートが他4つのアカウントにも現れた。",
       "link_label_ko": "원문 게시물",
       "link_label_zh": "原帖",
       "link_label_ja": "元の投稿"
