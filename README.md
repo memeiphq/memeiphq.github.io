@@ -1,15 +1,16 @@
-# MEMEIPHQ — MIHQ HUB · 클린 배포본 (v4.2 public)
+# MEMEIPHQ — MIHQ HUB · 클린 배포본 (v4.3 public)
 
 `@memeiphq` 단일 허브 정적 사이트의 **외부 배포용 클린 빌드**입니다.
 서버 0 · 빌드 0 · 추적 0 · 로그인 0 · 댓글 0 · 운영비 **$0.00/day**.
 
 ## 이 폴더에 담긴 것
 
-- **홈**: `TODAY'S RECEIPT` 히어로(실측 영수증 `#001`~`#003`, `#002 $SPUNK VERIFIED` 포함) → `52 MEMES IN THE VAULT` 봉인 티저 → `THE FEED` 3줄 → `PARTICIPATE` → `MIHQ MEMECOIN SERIES` 자물쇠 카드 6장(클릭 시 `Coins` 탭으로 이동) → `MIHQ WEATHER`·`TRANSPARENT LEDGER` 미니 카드
+- **홈**: `TODAY'S RECEIPT` 히어로(실측 영수증 `#001`~`#003`, `#002 $SPUNK VERIFIED` 포함) → `52 MEMES IN THE VAULT` 봉인 티저 → `THE FEED` 3줄 → **`24H SCOREBOARD`**(v4.3 · 매일 09:00 KST 고정 스냅샷, 어제 급등 코인 3종의 고점 대비 % · 현재 시총 · 선택 `홍보 원글` 캡처 슬롯) → `MIHQ MEMECOIN SERIES` 자물쇠 카드 6장(클릭 시 `Coins` 탭으로 이동) → `MIHQ WEATHER`·`TRANSPARENT LEDGER` 미니 카드
 - **`Coins` 독립 탭 (v4.2)**: 데스크톱 상단 내비 `Home · Feed · Coins · Receipts · Lab · Doors ▾`, 모바일 하단 5칸 `Home · Feed · Coins · Lab · More`. 뷰 제목 `MIHQ Memecoin Series — 6 Upcoming Originals` 아래 대각선 크림 빗금 `LOCKED` 카드 6장(`COIN #01~#06` · `Release date: TBD` · 실루엣 0 · 힌트 0 · 티커 0).
 - **MIHQ LAB**: `MIHQ LAB · SEALED` 봉인 안내만 표시 (짤 이미지·메타데이터 파일은 이 빌드에 포함되지 않음)
 - **코인 상세 페이지**: `#coin1`~`#coin6` — `COIN #01`~`#06` `LOCKED` · `Release date: TBD` 페이지만 존재(직접 링크용, 내비에서는 `Coins` 탭으로 통합)
 - **비공개 제보 (v4.2 · `THE FEED` 맨 아래 `#feed-tip`)**: `+ 비공개 제보하기` 섹션 → 제보 폼 → 비공개 메모 복사 + X `@memeiphq` DM 링크. 공개 제보 대기 목록·공개 트윗 인텐트 없음(정적 페이지라 서버 전송 없음). 옛 `DROP` 뷰·기기 로컬 대기열은 제거.
+- **`24H SCOREBOARD` (v4.3)**: `data/scoreboard.json`의 `rows`(티커 · 고점 대비 % · 현재 시총)를 홈 카드로 렌더. 기준은 매일 09:00 KST 고정 스냅샷(`meta.reference_time_kst`)이고, 첫 회차처럼 09:00이 아닌 실측 시각은 `meta.as_of_kst`·`meta.first_round`로 정직하게 표기한다. 각 행의 선택 필드 `promo_capture`(같은 사이트 상대경로 `assets/scoreboard/…`만 허용 · 외부 URL은 CSP로 차단)와 `promo_note`(홍보 원글 1줄 요약)가 있으면 그 행 아래에 홍보 원글 캡처가 붙고, 비어 있으면 그 칸이 자동으로 숨는다. 사실·공익 목적 면책 1줄(4개국어) 포함.
 - **`MIHQ WEATHER`** 일일 마켓 날씨 보드(무료 공개 API) · **`TRANSPARENT LEDGER`** · **`THE FEED`**
 - **4개국어** `EN | KR | 中文 | 日本語` · **라이트 / 다크** 모드
 
@@ -44,6 +45,7 @@ site_memeiphq_v4_public/
 │  ├─ config.json                # LAB_PUBLIC_OPEN (false 고정 · 발행 전 잠금 스위치)
 │  ├─ feed.json                  # THE FEED 3줄 (원문 링크 · FACT/JOKE · 4개국어)
 │  ├─ receipts.json              # 영수증 3건 + tabloid/stamp/update + i18n
+│  ├─ scoreboard.json            # 24H SCOREBOARD (rows: ticker·name·mcap_usd·from_high_pct + 선택 promo_capture·promo_note)
 │  └─ weather_history.json       # 실측 날씨 스냅샷
 ├─ assets/
 │  ├─ fonts/ · hq_logo · hq_stamp · favicon/앱 아이콘 · og_image

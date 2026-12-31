@@ -462,13 +462,11 @@ html[data-lang="ko"] .view-title, html[data-lang="ko"] .door-title, html[data-la
 .bill-row span:last-child { font-weight: 700; white-space: nowrap; }
 .bill-total { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 2.5px solid var(--border); margin-top: 8px; padding-top: 9px; font-size: 0.8125rem; font-weight: 900; letter-spacing: 0.03em; }
 .bill-num { font-size: 1.5rem; background: var(--yellow); color: var(--strong); padding: 0 6px; border: 2px solid var(--border); line-height: 1.25; }
-.bill-vs { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--border); font-family: var(--font); }
 .vs-row { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 8px; margin: 5px 0; font-size: 0.8125rem; }
 .vs-label { font-weight: 800; color: var(--strong); }
 .vs-row b { font-family: var(--mono); font-size: 0.8125rem; white-space: nowrap; }
 .vs-bar { display: block; height: 12px; border: 2px solid var(--border); border-radius: 3px; background: var(--track); overflow: hidden; }
 .vs-bar i { display: block; height: 100%; background: var(--yellow); }
-.vs-bar-dark i { background: var(--navy); }
 .vs-note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
 
 /* ───────────── BOARD ───────────── */
@@ -1162,7 +1160,6 @@ progress.cbar-red::-webkit-progress-value { background: var(--red-solid); }
 progress.cbar::-moz-progress-bar { background: var(--green-solid); }
 progress.cbar-red::-moz-progress-bar { background: var(--red-solid); }
 .vs-fill-low { width: 3%; }
-.vs-fill-full { width: 100%; }
 
 /* ── KR receipt brief / lesson ── */
 .case-lesson { margin-top: 12px; border: 2px solid var(--border); border-radius: 9px; background: var(--bg); padding: 10px 12px; }
@@ -1214,7 +1211,7 @@ progress.cbar-red::-moz-progress-bar { background: var(--red-solid); }
 
 /* ══════════════════════════════════════════════════════════════════
    v4 ADDITIONS — underground tabloid: ticker · TODAY'S MEME · stamps ·
-   THE FEED · PARTICIPATE · DROP box · MIHQ LAB gallery
+   THE FEED · DROP box · MIHQ LAB gallery · 24H SCOREBOARD
    ══════════════════════════════════════════════════════════════════ */
 
 /* ── news ticker (CSS marquee · pausable · reduced-motion safe) ── */
@@ -1254,7 +1251,6 @@ progress.cbar-red::-moz-progress-bar { background: var(--red-solid); }
 .stamp-rule { background: var(--red-bg); color: var(--red-ink); }
 .stamp-lab { background: var(--yellow); color: var(--on-yellow); font-family: var(--font); }
 .stamp-cap { background: var(--navy); color: var(--yellow); }
-.stamp-bold { background: var(--red-bg); color: var(--red-ink); }
 .stamp-local { background: var(--surface-2); color: var(--strong); border-style: dashed; }
 .stamprow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -1341,30 +1337,6 @@ html[data-theme="dark"] .meme-h1 { background: none; color: var(--yellow); paddi
 .feed-card { margin-bottom: 0; }
 .feed-card-text { font-size: 1.125rem; font-weight: 900; color: var(--strong); line-height: 1.45; margin-top: 10px; }
 .feed-card-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
-
-/* ── PARTICIPATE ── */
-.part-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.part-card {
-  background: var(--surface); border: 2px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
-  padding: 16px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0;
-}
-.part-h { font-size: 1.0625rem; font-weight: 900; color: var(--strong); line-height: 1.35; }
-.part-p { font-size: 0.875rem; color: var(--body); line-height: 1.6; }
-.part-picks { border-top: 2px dashed var(--line); padding-top: 8px; width: 100%; margin-top: 4px; }
-.part-note { margin: 2px 0 4px; }
-.react-box { border-top: 2px dashed var(--line); padding-top: 10px; width: 100%; margin-top: 6px; }
-.react-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.react-head b { color: var(--strong); font-size: 0.875rem; }
-.react-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-.react-btn {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 0 10px;
-  border: 2px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--strong);
-  font-family: inherit; font-size: 0.8125rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm);
-}
-.react-btn:hover { background: var(--bg); }
-.react-btn[aria-pressed="true"] { background: var(--yellow); color: var(--on-yellow); }
-.react-emoji { font-size: 1.0625rem; line-height: 1; }
-.react-count { font-family: var(--mono); font-size: 0.8125rem; }
 
 /* ── DOORS strip ── */
 .doors-line { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1492,7 +1464,6 @@ html[data-theme="dark"] .meme-h1 { background: none; color: var(--yellow); paddi
   .meme-card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .meme-frame { max-width: 100%; width: 100%; aspect-ratio: auto; max-height: 30vh; }
   .meme-frame img { width: auto; height: auto; max-width: 100%; max-height: 30vh; margin: 0 auto; }
-  .part-grid { grid-template-columns: minmax(0, 1fr); }
   .desk-row { grid-template-columns: minmax(0, 1fr); }
   .drop-steps { grid-template-columns: minmax(0, 1fr); }
   .drop-why { grid-template-columns: minmax(0, 1fr); }
@@ -1516,8 +1487,6 @@ html[data-lang="ko"] .feed-card-text,
 html[data-lang="ko"] .tabloid-record,
 html[data-lang="ko"] .drop-row-title,
 html[data-lang="ko"] .drop-row-desc,
-html[data-lang="ko"] .part-h,
-html[data-lang="ko"] .part-p,
 html[data-lang="ko"] .drop-step p,
 html[data-lang="ko"] .drop-why-card span { word-break: keep-all; }
 @media (max-width: 600px) {
@@ -1566,8 +1535,6 @@ html[lang="zh-Hans"] .feed-line-text, html[lang="ja"] .feed-line-text,
 html[lang="zh-Hans"] .feed-card-text, html[lang="ja"] .feed-card-text,
 html[lang="zh-Hans"] .drop-row-title, html[lang="ja"] .drop-row-title,
 html[lang="zh-Hans"] .drop-row-desc, html[lang="ja"] .drop-row-desc,
-html[lang="zh-Hans"] .part-h, html[lang="ja"] .part-h,
-html[lang="zh-Hans"] .part-p, html[lang="ja"] .part-p,
 html[lang="zh-Hans"] .drop-step p, html[lang="ja"] .drop-step p,
 html[lang="zh-Hans"] .drop-why-card span, html[lang="ja"] .drop-why-card span,
 html[lang="zh-Hans"] .case-summary, html[lang="ja"] .case-summary,
@@ -1585,7 +1552,6 @@ button.door-link, button.sheet-item { width: 100%; border: 0; background: transp
 .receipt-hero { padding: 22px 0 6px; }
 .receipt-hero .meme-hero-head { margin-bottom: 10px; }
 .receipt-hero .sec-head { margin-top: 4px; }
-.part-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
 
 /* ── vault teaser (52 memes sealed) ── */
 .vault-teaser { display: flex; align-items: center; gap: 18px; margin-top: 18px; border: 3px dashed var(--border); border-radius: 14px; background: var(--surface); padding: 18px 20px; box-shadow: var(--shadow-sm); }
@@ -1714,4 +1680,49 @@ html[lang="zh-Hans"] .tip-channel, html[lang="ja"] .tip-channel { line-break: st
 }
 @media (max-width: 359px) {
   .brand-text { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   v4.3 — 24H SCOREBOARD (replaces the empty weekly poll slot) ·
+   daily 09:00 KST snapshot · optional promo-post capture slot
+   ══════════════════════════════════════════════════════════════════ */
+.score-chip { white-space: nowrap; }
+.score-panel {
+  background: var(--surface); border: 3px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); padding: 14px 16px 12px; min-width: 0;
+}
+.score-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; min-width: 0; }
+.score-lead { font-size: 1.0625rem; font-weight: 900; color: var(--strong); line-height: 1.4; overflow-wrap: break-word; }
+.score-sub { font-size: 0.8125rem; font-weight: 700; color: var(--muted); line-height: 1.45; }
+.score-list { display: flex; flex-direction: column; min-width: 0; }
+.score-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: 4px 18px; padding: 11px 0; border-bottom: 1.5px dashed var(--line); min-width: 0;
+}
+.score-row:first-child { padding-top: 4px; }
+.score-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+.score-id { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; min-width: 0; }
+.score-ticker { font-family: var(--mono); font-size: 1.125rem; font-weight: 800; color: var(--strong); letter-spacing: -0.01em; white-space: nowrap; }
+.score-name { font-size: 0.8125rem; font-weight: 700; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.score-stat { display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; }
+.score-stat b { font-family: var(--mono); font-size: 1.0625rem; font-weight: 800; color: var(--strong); line-height: 1.25; white-space: nowrap; }
+.score-stat small { font-size: 0.6875rem; font-weight: 700; color: var(--muted); line-height: 1.35; }
+.score-stat-pct b { background: var(--red-bg); color: var(--red-ink); border: 2px solid var(--border); border-radius: 6px; padding: 0 6px; }
+.score-promo { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 4px; min-width: 0; }
+.score-promo-img { display: block; width: auto; max-width: 100%; height: auto; max-height: 280px; border: 2px solid var(--border); border-radius: 8px; }
+.score-promo-note { font-size: 0.8125rem; color: var(--body); line-height: 1.5; overflow-wrap: anywhere; }
+.score-promo-note b { color: var(--strong); }
+.score-legal { margin-top: 10px; padding-top: 8px; border-top: 2px dashed var(--line); font-size: 0.75rem; color: var(--muted); line-height: 1.5; overflow-wrap: break-word; }
+.score-note { margin-top: 3px; font-size: 0.75rem; color: var(--muted); line-height: 1.5; overflow-wrap: break-word; }
+html[lang="zh-Hans"] .score-lead, html[lang="ja"] .score-lead,
+html[lang="zh-Hans"] .score-sub, html[lang="ja"] .score-sub,
+html[lang="zh-Hans"] .score-legal, html[lang="ja"] .score-legal,
+html[lang="zh-Hans"] .score-note, html[lang="ja"] .score-note,
+html[lang="zh-Hans"] .score-promo-note, html[lang="ja"] .score-promo-note { line-break: strict; overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  .score-panel { padding: 12px 12px 10px; }
+  .score-lead { font-size: 1rem; }
+  .score-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; padding: 10px 0; }
+  .score-id { grid-column: 1 / -1; }
+  .score-stat { align-items: flex-start; text-align: left; }
 }
