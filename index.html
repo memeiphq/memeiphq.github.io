@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.geckoterminal.com https://api.dexscreener.com https://api.rugcheck.xyz; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MEMEIPHQ — MIHQ HUB · today’s receipt, the feed &amp; the drop box</title>
-  <meta name="description" content="MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, and a tip drop box that verifies before it publishes. No price predictions — stats only.">
+  <title>MEMEIPHQ — MIHQ HUB · today’s receipt, the feed, coins &amp; private tips</title>
+  <meta name="description" content="MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, 6 upcoming locked coins, and a private tip line that verifies before it publishes. No price predictions — stats only.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F7F0DB" media="(prefers-color-scheme: light)">
@@ -15,8 +15,8 @@
   <link rel="canonical" href="https://memeiphq.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MEMEIPHQ · MIHQ HUB">
-  <meta property="og:title" content="MEMEIPHQ — MIHQ HUB · today’s receipt, the feed &amp; the drop box">
-  <meta property="og:description" content="Today's meme. Today's receipt. The feed. The drop box. A $0/day desk that grades its own forecasts. No price predictions — stats only.">
+  <meta property="og:title" content="MEMEIPHQ — MIHQ HUB · today’s receipt, the feed, coins &amp; private tips">
+  <meta property="og:description" content="Today's receipt. The feed. 6 upcoming MIHQ coins. A private tip line. A $0/day desk that grades its own forecasts. No price predictions — stats only.">
   <meta property="og:url" content="https://memeiphq.github.io/">
   <meta property="og:image" content="https://memeiphq.github.io/assets/og_image.png">
   <meta property="og:image:type" content="image/png">
@@ -28,8 +28,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@memeiphq">
   <meta name="twitter:creator" content="@memeiphq">
-  <meta name="twitter:title" content="MEMEIPHQ — MIHQ HUB · today’s receipt, the feed &amp; the drop box">
-  <meta name="twitter:description" content="$0/day Solana new-pool weather, PROMISE vs CHAIN receipts, 52 stamped memes, and a tip drop box that verifies before it publishes. No price predictions — stats only.">
+  <meta name="twitter:title" content="MEMEIPHQ — MIHQ HUB · today’s receipt, the feed, coins &amp; private tips">
+  <meta name="twitter:description" content="$0/day Solana new-pool weather, PROMISE vs CHAIN receipts, 52 stamped memes, 6 upcoming locked coins, and a private tip line. No price predictions — stats only.">
   <meta name="twitter:image" content="https://memeiphq.github.io/assets/og_image.png">
   <meta name="twitter:image:alt" content="MEMEIPHQ · MIHQ HUB — the coin weather station that grades its own forecasts">
 
@@ -52,7 +52,7 @@
         <span class="live-dot" aria-hidden="true"></span>
         <strong data-i18n="status_doors_sealed">6 COINS LOCKED · DATE TBD</strong>
         <span class="sep" aria-hidden="true">/</span>
-        <span>@memeiphq · MIHQ HUB v4</span>
+        <span>@memeiphq · MIHQ HUB v4.2</span>
       </div>
       <div class="topbar-right">
         <span id="clock" class="mono">—</span>
@@ -110,9 +110,9 @@
       <ul class="nav-list">
         <li><a class="nav-link" href="#home" data-nav="home" data-i18n="nav_home">Home</a></li>
         <li><a class="nav-link" href="#feed" data-nav="feed" data-i18n="nav_feed">Feed</a></li>
+        <li><a class="nav-link" href="#coins" data-nav="coins" data-i18n="nav_coins">Coins</a></li>
         <li><a class="nav-link" href="#receipts" data-nav="receipts" data-i18n="nav_receipts">Receipts</a></li>
         <li><a class="nav-link" href="#lab" data-nav="lab" data-i18n="nav_lab">Lab</a></li>
-        <li><a class="nav-link nav-drop" href="#drop" data-nav="drop" data-i18n="nav_drop">Drop</a></li>
         <li class="doors-wrap">
           <button class="nav-link doors-btn" id="doors-btn" type="button" aria-expanded="false" aria-controls="doors-menu">
             <span data-i18n="nav_doors">Doors</span><span class="caret" aria-hidden="true">▾</span>
@@ -140,9 +140,9 @@
     <noscript><p class="noscript">This portal needs JavaScript to load memes, receipts and weather data. / 이 포털은 짤·영수증·날씨 데이터를 불러오기 위해 JavaScript가 필요합니다. / 本门户需要 JavaScript 才能加载梗图、收据和天气数据。 / このポータルはミーム・領収書・天気データを読み込むために JavaScript が必要です。</p></noscript>
     <section class="view is-active" id="view-home" data-view="home" aria-label="Home" data-i18n-aria="nav_home"></section>
     <section class="view" id="view-feed" data-view="feed" aria-label="The Feed" data-i18n-aria="nav_feed" hidden></section>
+    <section class="view" id="view-coins" data-view="coins" aria-label="Coins" data-i18n-aria="coins_aria" hidden></section>
     <section class="view" id="view-receipts" data-view="receipts" aria-label="PROMISE vs CHAIN receipts" hidden></section>
     <section class="view" id="view-lab" data-view="lab" aria-label="MIHQ LAB gallery" data-i18n-aria="lab_aria" hidden></section>
-    <section class="view" id="view-drop" data-view="drop" aria-label="Drop box" data-i18n-aria="drop_aria" hidden></section>
     <section class="view" id="view-weather" data-view="weather" aria-label="MIHQ WEATHER" hidden></section>
     <section class="view" id="view-ledger" data-view="ledger" aria-label="Transparent ledger" hidden></section>
     <section class="view" id="view-coin1" data-view="coin1" aria-label="COIN #01" hidden></section>
@@ -159,7 +159,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="assets/hq_stamp.webp" alt="" width="44" height="44">
-          <div><b>MEMEIPHQ · MIHQ HUB</b><span data-i18n="footer_tag">today's meme · receipts · feed · drop box · six doors</span></div>
+          <div><b>MEMEIPHQ · MIHQ HUB</b><span data-i18n="footer_tag">today’s receipt · the feed · coins · private tips</span></div>
         </div>
         <a class="follow-btn" href="https://x.com/memeiphq" target="_blank" rel="noopener noreferrer">
           <svg class="x-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -170,8 +170,9 @@
         <a href="#home" data-nav="home" data-i18n="nav_home">Home</a>
         <a href="#feed" data-nav="feed" data-i18n="nav_feed">Feed</a>
         <a href="#receipts" data-nav="receipts" data-i18n="nav_receipts">Receipts</a>
+        <a href="#coins" data-nav="coins" data-i18n="nav_coins">Coins</a>
         <a href="#lab" data-nav="lab" data-i18n="nav_lab">Lab</a>
-        <a href="#drop" data-nav="drop" data-i18n="nav_drop">Drop</a>
+        <a href="#feed" data-nav="feed" data-anchor="feed-tip" data-i18n="nav_tip">Private tip</a>
         <a href="#weather" data-nav="weather" data-i18n="nav_weather">Weather</a>
         <a href="#ledger" data-nav="ledger" data-i18n="nav_ledger">Ledger</a>
       </div>
@@ -190,13 +191,13 @@
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 12.5h10M7 16h6" stroke="currentColor" stroke-width="2"/></svg>
       <span data-i18n="nav_feed">Feed</span>
     </a>
+    <a class="bn-item" href="#coins" data-nav="coins">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.4v5.2M10.4 11h3.2M10.4 13.4h3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span data-i18n="nav_coins">Coins</span>
+    </a>
     <a class="bn-item" href="#lab" data-nav="lab">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="10" r="1.8" fill="currentColor"/><path d="M5 17l4.5-4 3.2 2.8L16 12l3 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span data-i18n="nav_lab">Lab</span>
-    </a>
-    <a class="bn-item" href="#drop" data-nav="drop">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 4h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5M12 12l-2.2-2.2M12 12l2.2-2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      <span data-i18n="nav_drop">Drop</span>
     </a>
     <button class="bn-item" type="button" id="more-btn" aria-haspopup="dialog" aria-controls="doors-sheet">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
@@ -230,38 +231,40 @@
     </div>
   </dialog>
 
-  <!-- ───────────── DROP A TIP (drawer · login 0 · nothing is sent from this page) ───────────── -->
-  <dialog id="drop-dialog" class="drop-dialog" aria-labelledby="drop-dialog-title">
+  <!-- ───────────── PRIVATE TIP (drawer · login 0 · nothing is sent from this page · no public post intent) ───────────── -->
+  <dialog id="tip-dialog" class="drop-dialog tip-dialog" aria-labelledby="tip-dialog-title">
     <div class="drop-inner">
       <div class="shortcut-head">
-        <h2 id="drop-dialog-title" data-i18n="drop_form_title">Drop a tip</h2>
+        <h2 id="tip-dialog-title" data-i18n="tip_form_title">Private tip</h2>
         <button class="icon-btn" type="button" data-close-dialog aria-label="Close" data-i18n-aria="close">✕</button>
       </div>
-      <p class="drop-form-lead" data-i18n="drop_form_lead">Found something absurd? Paste the public link. MIHQ checks it, then stamps it with your credit. No login, no account.</p>
-      <form id="drop-form" autocomplete="off" novalidate>
+      <p class="tip-channel" role="note"><b data-i18n="tip_channel_b">Private tip channel — being prepared.</b> <span data-i18n="tip_channel_s">Urgent tips go to @memeiphq by private X DM. This page is static and sends nothing.</span></p>
+      <p class="drop-form-lead" data-i18n="tip_form_lead">Write the details below. This static page sends nothing — copy the memo and send it to @memeiphq by private X DM.</p>
+      <form id="tip-form" autocomplete="off" novalidate>
         <fieldset class="drop-fieldset">
           <legend data-i18n="drop_f_cat">Category</legend>
           <div class="drop-radios" role="radiogroup" aria-label="Tip category" data-i18n-aria="drop_f_cat">
-            <label class="radio-chip"><input type="radio" name="drop-cat" value="funny" checked><span data-i18n="cat_funny">Funny Meme</span></label>
-            <label class="radio-chip"><input type="radio" name="drop-cat" value="absurd"><span data-i18n="cat_absurd">Absurd Claim</span></label>
-            <label class="radio-chip"><input type="radio" name="drop-cat" value="clean"><span data-i18n="cat_clean">Clean Builder</span></label>
+            <label class="radio-chip"><input type="radio" name="tip-cat" value="absurd" checked><span data-i18n="cat_absurd">Absurd Claim</span></label>
+            <label class="radio-chip"><input type="radio" name="tip-cat" value="funny"><span data-i18n="cat_funny">Funny Meme</span></label>
+            <label class="radio-chip"><input type="radio" name="tip-cat" value="clean"><span data-i18n="cat_clean">Clean Builder</span></label>
           </div>
         </fieldset>
-        <label class="drop-label" for="drop-url" data-i18n="drop_f_url">Original link (X, news, public page)</label>
-        <input class="drop-input" id="drop-url" type="url" inputmode="url" placeholder="https://x.com/… or https://…" maxlength="400" required>
-        <label class="drop-label" for="drop-note" data-i18n="drop_f_note">One-line description (what happened?)</label>
-        <textarea class="drop-input drop-textarea" id="drop-note" rows="2" maxlength="180" placeholder="—" required></textarea>
-        <label class="drop-label" for="drop-credit" data-i18n="drop_f_credit">Credit name or @handle (optional)</label>
-        <input class="drop-input" id="drop-credit" type="text" maxlength="32" placeholder="@yourhandle">
+        <label class="drop-label" for="tip-url" data-i18n="tip_f_url">Target link (project, post, wallet…)</label>
+        <input class="drop-input" id="tip-url" type="url" inputmode="url" placeholder="https://x.com/… or https://…" maxlength="400">
+        <label class="drop-label" for="tip-note" data-i18n="tip_f_note">What should we look at? (facts, links, timeline)</label>
+        <textarea class="drop-input drop-textarea" id="tip-note" rows="2" maxlength="280" placeholder="—"></textarea>
+        <label class="drop-label" for="tip-contact" data-i18n="tip_f_contact">Your @handle for a reply (optional)</label>
+        <input class="drop-input" id="tip-contact" type="text" maxlength="32" placeholder="@yourhandle">
+        <label class="drop-label" for="tip-memo" data-i18n="tip_memo_label">Private memo — copied to your clipboard, nothing is sent</label>
+        <textarea class="drop-input drop-textarea tip-memo" id="tip-memo" rows="3" readonly aria-readonly="true"></textarea>
         <p class="drop-drawer-note" data-i18n="drop_legal">Public links only · No personal info · No defamation · Reviewed before posting</p>
-        <p class="drop-err" id="drop-err" role="alert"></p>
+        <p class="drop-err" id="tip-err" role="alert"></p>
         <div class="drop-form-actions">
-          <a class="btn btn-primary" id="drop-x-link" href="https://x.com/intent/post?text=%40memeiphq%20DROP" target="_blank" rel="noopener noreferrer" data-i18n="drop_f_x">1 · Open X with this tip</a>
-          <button class="btn" type="button" data-action="drop-copy" data-i18n="drop_f_copy">2 · Copy template</button>
-          <button class="btn" type="button" data-action="drop-save" data-i18n="drop_f_save">3 · Save to My Queue (local)</button>
+          <button class="btn btn-primary" type="button" data-action="tip-copy" data-i18n="tip_f_copy">Copy private memo</button>
+          <a class="btn btn-dark" id="tip-dm-link" href="https://x.com/messages/compose?recipient_id=2133698848925364224" target="_blank" rel="noopener noreferrer" data-i18n="tip_f_dm">Open X DM to @memeiphq ↗</a>
         </div>
-        <p class="meme-feedback" id="drop-feedback" role="status" aria-live="polite"></p>
-        <p class="fineprint" data-i18n="drop_form_fine">This is a static page: nothing is sent anywhere. Your tip reaches MIHQ when you post it on X or copy the template. Saving adds a card to My Queue on this device only — it is not public.</p>
+        <p class="meme-feedback" id="tip-feedback" role="status" aria-live="polite"></p>
+        <p class="fineprint" data-i18n="tip_form_fine">Nothing is sent from this page and no public post is opened. Copy the memo and paste it into a private X DM to @memeiphq — keep the tip out of public threads.</p>
       </form>
     </div>
   </dialog>

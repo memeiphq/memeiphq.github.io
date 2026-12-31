@@ -1,9 +1,9 @@
 /* ══════════════════════════════════════════════════════════════════
    MEMEIPHQ — MIHQ HUB · app.js (clean public build · vanilla JS, no build, no tracking)
-   - TODAY'S RECEIPT hero (PROMISE vs CHAIN) + THE FEED + DROP box
+   - TODAY'S RECEIPT hero (PROMISE vs CHAIN) + THE FEED + PRIVATE TIP (#feed-tip)
    - 52 MEMES IN THE VAULT teaser · MIHQ LAB · SEALED (no meme files shipped)
-   - 6 LOCKED coin cards (COIN #01–#06 · Release date: TBD)
-   - MIHQ WEATHER board · TRANSPARENT LEDGER · PARTICIPATE
+   - COINS tab: 6 LOCKED coin cards (COIN #01–#06 · Release date: TBD)
+   - MIHQ WEATHER board · TRANSPARENT LEDGER · PARTICIPATE · v4.2
    - 4 languages EN · KR · 中文 · 日本語 · Light | Dark · strict CSP · XSS guards
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -13,12 +13,11 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   const X_URL = 'https://x.com/memeiphq';
-  const X_INTENT = 'https://x.com/intent/post?text=';
-  const VIEWS = ['home', 'feed', 'receipts', 'lab', 'drop', 'weather', 'ledger', 'coin1', 'coin2', 'coin3', 'coin4', 'coin5', 'coin6'];
-  const PRIMARY = ['home', 'feed', 'receipts', 'lab', 'drop'];
+  const VIEWS = ['home', 'feed', 'coins', 'receipts', 'lab', 'weather', 'ledger', 'coin1', 'coin2', 'coin3', 'coin4', 'coin5', 'coin6'];
+  const PRIMARY = ['home', 'feed', 'coins', 'receipts', 'lab'];
   const STORE = {
     lang: 'hq_v4_lang', theme: 'hq_v4_theme', lightboxIdx: 'hq_v4_lightbox',
-    queue: 'hq_v4_drop_queue', ticker: 'hq_v4_ticker_paused',
+    ticker: 'hq_v4_ticker_paused',
   };
   const LANGS = ['en', 'ko', 'zh', 'ja'];
   const LANG_HTML = { en: 'en', ko: 'ko', zh: 'zh-Hans', ja: 'ja' };
@@ -74,9 +73,16 @@
   "coin_locked": "LOCKED",
   "coin_no": "COIN #{n}",
   "coin_release": "Release date: TBD",
+  "coins_aria": "Coins — 6 upcoming MIHQ memecoins",
   "coins_badge": "6 COINS LOCKED · DATE TBD",
-  "coins_kicker": "6 COINS LOCKED",
+  "coins_follow_btn": "Follow @memeiphq — release date drops there first",
+  "coins_follow_note": "Names, tickers and the release date are announced on @memeiphq first.",
+  "coins_kicker": "MIHQ MEMECOIN SERIES",
+  "coins_open": "Open Coins",
   "coins_status": "6 coins locked and ready · Release date: TBD",
+  "coins_sub": "Six originals are locked and ready. Names, tickers and characters stay hidden until the release date is set — no silhouettes, no hints, no tickers.",
+  "coins_tape": "COINS · 6 LOCKED",
+  "coins_title": "MIHQ Memecoin Series — 6 Upcoming Originals",
   "cost_ai": "AI credits",
   "cost_ai_d": "Zero on this page — static HTML/CSS/JS",
   "cost_api": "Market data",
@@ -102,78 +108,16 @@
   "def_sub": "how the numbers are made",
   "def_title": "Definition",
   "def_window": "Window",
-  "doc_desc": "MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, and a tip drop box that verifies before it publishes. No price predictions — stats only.",
-  "doc_title": "MEMEIPHQ — MIHQ HUB · today’s receipt, the feed & the drop box",
-  "doors_sheet_title": "Doors & more",
-  "drop_aria": "Drop box",
-  "drop_badge_local": "LOCAL DRAFT · PENDING REVIEW",
-  "drop_badge_review": "UNDER REVIEW",
-  "drop_badge_rule": "REJECTED · RULE",
-  "drop_badge_stamped": "STAMPED BY MIHQ",
-  "drop_board_note": "Seed rows are MIHQ’s own public cases and house examples — no invented users. Real tips arrive via X @memeiphq.",
-  "drop_board_tag": "SEED · EXAMPLES",
-  "drop_board_title": "Tip board",
-  "drop_btn_note": "4 fields · login 0 · 30 sec",
-  "drop_btn_open": "＋ Drop a tip",
-  "drop_cat_all": "All",
-  "drop_cat_label": "Category",
-  "drop_credit": "Credit",
-  "drop_credit_lab": "MIHQ LAB",
-  "drop_credit_rule": "Rule example · MIHQ",
-  "drop_credit_seed": "MIHQ Seed · public post",
-  "drop_crumb": "DROP",
-  "drop_empty_cat": "No rows in this filter yet — be the first to drop a tip.",
+  "doc_desc": "MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, 6 upcoming locked coins, and a private tip line that verifies before it publishes. No price predictions — stats only.",
+  "doc_title": "MEMEIPHQ — MIHQ HUB · today’s receipt, the feed, coins & private tips",
+  "doors_sheet_title": "More",
+  "doors_sub_ledger": "$0.00/day transparent ledger",
+  "doors_sub_receipts": "PROMISE vs CHAIN receipt DB",
+  "doors_sub_tip": "Private — no public queue",
+  "doors_sub_weather": "Daily Solana new-pool weather",
   "drop_f_cat": "Category",
-  "drop_f_copy": "2 · Copy template",
-  "drop_f_credit": "Credit name or @handle (optional)",
-  "drop_f_note": "One-line description (what happened?)",
-  "drop_f_save": "3 · Save to My Queue (local)",
-  "drop_f_url": "Original link (X, news, public page)",
-  "drop_f_x": "1 · Open X with this tip",
-  "drop_form_fine": "This is a static page: nothing is sent anywhere. Your tip reaches MIHQ when you post it on X or copy the template. Saving adds a card to My Queue on this device only — it is not public.",
-  "drop_form_lead": "Found something absurd? Paste the public link. MIHQ checks it, then stamps it with your credit. No login, no account.",
-  "drop_form_title": "Drop a tip",
   "drop_legal": "Public links only · No personal info · No defamation · Reviewed before posting",
-  "drop_legal_2": "MIHQ never publishes anonymous accusations against private people. Claims are quoted, numbers are measured, and a correction gets a date.",
-  "drop_link": "Source",
-  "drop_local_only": "LOCAL ONLY",
-  "drop_my_copy": "Copy template",
-  "drop_my_empty": "Nothing saved yet. Drop a tip and press “Save to My Queue”.",
   "drop_my_nocredit": "anonymous",
-  "drop_my_note": "Tips you saved on this device. They are drafts — nothing here is public until MIHQ reviews it and posts it.",
-  "drop_my_remove": "Remove",
-  "drop_my_removed": "Removed from My Queue.",
-  "drop_my_saved": "Saved to My Queue on this device only (not public).",
-  "drop_my_share": "Post on X",
-  "drop_my_share_text": "MIHQ tip · {cat}\n{note}\n{url}\n— credit: {credit}",
-  "drop_my_tag": "SAVED LOCALLY · NOT PUBLIC",
-  "drop_my_title": "My Queue",
-  "drop_open_case": "Receipt #{id}",
-  "drop_row_001_d": "Public promise vs on-chain numbers at 7.7 hours. Stamped as receipt #001.",
-  "drop_row_001_t": "1000x minimum, $10M target → $1,649 in 7.7h",
-  "drop_row_002_d": "Tracked until the launch window closes. Same template on at least five accounts.",
-  "drop_row_002_t": "434,260 followers, 57 likes, 1000x “INSIDER LAUNCH”",
-  "drop_row_003_d": "A public thread’s allegation — collected and labelled, not a court finding.",
-  "drop_row_003_t": "Three wallets, near-identical buy sizes, 80 seconds",
-  "drop_row_004_d": "Not published. No personal info, no anonymous instant posting — ever. This row shows the rule working.",
-  "drop_row_004_t": "An anonymous tip naming a private person",
-  "drop_row_005_d": "House example: a stamped meme made by MIHQ LAB from a public market moment.",
-  "drop_row_005_t": "MIHQ LAB #19 — “Sigh. Still the intern.”",
-  "drop_st_all": "All",
-  "drop_st_review": "Under Review",
-  "drop_st_rule": "Rejected · Rule",
-  "drop_st_stamped": "Stamped by MIHQ",
-  "drop_status_label": "Status",
-  "drop_step1_d": "Paste a public link and one line. No login. This page cannot send anything by itself — your tip goes to X or into your local queue.",
-  "drop_step1_t": "01 DROP",
-  "drop_step2_d": "MIHQ reads the link, checks the numbers in public data, and marks the card FACT, JOKE or OPINION.",
-  "drop_step2_t": "02 VERIFY",
-  "drop_step3_d": "If it holds up: a receipt card, a meme or a Feed line — with credit to the @handle you gave.",
-  "drop_step3_t": "03 STAMP",
-  "drop_sub": "The MIHQ tip market: bring a public link, MIHQ verifies it, and the stamped card carries your credit. Drop → Verify → Stamp.",
-  "drop_tag": "TIP MARKET",
-  "drop_tape": "TIPS WANTED · CREDIT GIVEN",
-  "drop_title": "DROP",
   "feed_empty": "No feed lines yet.",
   "feed_open_case": "Receipt #{id}",
   "feed_rule_1": "No shilling. No bots. Numbers only.",
@@ -187,7 +131,7 @@
   "feed_title": "THE FEED",
   "follow": "Follow @memeiphq",
   "footer_note": "Static pages · no tracking, no accounts, no cookies — counters live in this browser only (localStorage). Nothing here is financial advice. Data: GeckoTerminal · DexScreener · RugCheck (free public APIs) · api.fxtwitter.com · public Solana RPC · congress.gov.",
-  "footer_tag": "today’s receipt · the feed · drop box · six coins locked",
+  "footer_tag": "today’s receipt · the feed · coins · private tips",
   "grade_row": "Yesterday → today",
   "grade_sub": "self-grading log",
   "grade_tag": "MISSES PUBLISHED",
@@ -208,6 +152,7 @@
   "home_part_kicker_sealed": "PARTICIPATE · NO LOGIN · NO COMMENT BOX",
   "home_receipt_all": "All receipts",
   "home_receipt_counter": "{n} tracked · verified public data only · $0.00/day bill",
+  "home_receipt_deck": "A memecoin receipt desk that prints public promises next to on-chain numbers — updated daily.",
   "home_receipt_kicker": "PROMISE vs CHAIN · TODAY’S RECEIPT",
   "home_receipt_open": "Open the receipt",
   "home_receipt_updated": "Update",
@@ -228,20 +173,21 @@
   "l_title": "TRANSPARENT LEDGER",
   "lab_aria": "MIHQ LAB gallery",
   "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ Open DROP",
+  "lab_sealed_go": "＋ Submit a private tip",
   "lab_sealed_sub": "Our 52 stamped memes stay locked until launch.",
   "lab_sealed_tag": "LOCKED · 52 IN VAULT",
   "lab_sealed_title": "MIHQ LAB · SEALED",
   "lang_group": "Language",
   "meter_live": "LIVE · {t}",
+  "nav_coins": "Coins",
   "nav_doors": "Doors",
-  "nav_drop": "Drop",
   "nav_feed": "Feed",
   "nav_home": "Home",
   "nav_lab": "Lab",
   "nav_ledger": "Ledger",
   "nav_more": "More",
   "nav_receipts": "Receipts",
+  "nav_tip": "Private tip",
   "nav_weather": "Weather",
   "net_label": "MIHQ NETWORK",
   "open_weather": "Open the weather board",
@@ -284,9 +230,9 @@
   "search_ca_sealed": "The token scanner is sealed until release — it does not scan yet.",
   "search_ca_sealed_sub": "6 COINS LOCKED · DATE TBD",
   "search_empty": "“{q}” — no results. Try $NUKE · #001 · chadscabal · weather, or paste a Solana CA.",
-  "search_label": "Search receipts, memes, tips and doors",
+  "search_label": "Search receipts, memes, coins and tips",
   "search_list_label": "Search suggestions",
-  "search_ph": "Search receipts, memes, tips, CA…",
+  "search_ph": "Search receipts, coins…",
   "search_results": "{n} results",
   "shortcuts_btn": "Keyboard shortcuts",
   "shortcuts_note": "Shortcuts pause while you are typing in a field. All controls are also reachable by Tab.",
@@ -353,8 +299,34 @@
   "ticker_tpl_lab_sealed": "MIHQ LAB — 52 memes locked until launch",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ share {share}% · {grade} {miss}",
+  "tip_btn": "＋ Submit a private tip",
+  "tip_channel_b": "Private tip channel — being prepared.",
+  "tip_channel_s": "Urgent tips go to @memeiphq by private X DM. This page is static and sends nothing.",
+  "tip_copied": "Private memo copied. Paste it into a private X DM to @memeiphq — not a public post.",
+  "tip_copy_fail": "Copy failed — select the memo text above and copy it manually.",
+  "tip_err_note": "Add a few words on what to check.",
+  "tip_err_private": "Please remove emails or phone numbers — no personal data.",
+  "tip_err_url": "Enter a link that starts with https://",
+  "tip_f_contact": "Your @handle for a reply (optional)",
+  "tip_f_copy": "Copy private memo",
+  "tip_f_dm": "Open X DM to @memeiphq ↗",
+  "tip_f_note": "What should we look at? (facts, links, timeline)",
+  "tip_f_url": "Target link (project, post, wallet…)",
+  "tip_form_fine": "Nothing is sent from this page and no public post is opened. Copy the memo and paste it into a private X DM to @memeiphq — keep the tip out of public threads.",
+  "tip_form_lead": "Write the details below. This static page sends nothing — copy the memo and send it to @memeiphq by private X DM.",
+  "tip_form_title": "Private tip",
+  "tip_kicker": "PRIVATE TIPS · NO PUBLIC QUEUE",
+  "tip_memo_label": "Private memo — copied to your clipboard, nothing is sent",
+  "tip_memo_tpl": "MIHQ private tip · {cat}\n{note}\n{url}\n— contact: {credit}",
+  "tip_notice": "Tips are reviewed privately. We never publish pending targets so evidence stays intact.",
+  "tip_status_b": "Private tip channel — being prepared.",
+  "tip_status_s": "For urgent tips, DM @memeiphq on X privately. There is no public tip list, and no public post is opened from this page.",
+  "tip_step_1": "Write a private memo — target link and one line on what to check.",
+  "tip_step_2": "Copy it and send it to @memeiphq by private X DM. Never post it publicly.",
+  "tip_step_3": "Reviewed privately. Nothing is published until it is verified.",
+  "tip_title": "Submit a private tip",
   "vault_kicker": "SEALED UNTIL LAUNCH",
-  "vault_note": "Our 52 stamped memes stay locked until launch. Drop funny public memes & absurd coin claims in DROP meanwhile!",
+  "vault_note": "Our 52 stamped memes stay locked until launch. Meanwhile, send funny public memes & absurd coin claims through a private tip!",
   "vault_title": "52 MEMES IN THE VAULT",
   "viz_copy_done": "Copied — paste it into an X post.",
   "viz_copy_fail": "Copy failed — select the text below and copy manually.",
@@ -387,13 +359,7 @@
   "wc2_addr": "TBA at launch — address published here",
   "wc2_tag": "MIHQ Public 1% · public wallet",
   "wc3_addr": "Not connected on-chain (0%)",
-  "wc3_tag": "Personal cold wallet",
-  "why1_d": "Name the credit. MIHQ prints it next to the stamp.",
-  "why1_t": "YOUR @HANDLE ON THE CARD",
-  "why2_d": "MIHQ checks the numbers for you — you just drop the link.",
-  "why2_t": "NO ARGUMENTS",
-  "why3_d": "Link + one line. No login. Two taps on mobile.",
-  "why3_t": "30 SECONDS"
+  "wc3_tag": "Personal cold wallet"
  },
  "ko": {
   "aa_seal": "에어드랍 없음",
@@ -434,9 +400,16 @@
   "coin_locked": "잠김",
   "coin_no": "코인 #{n}",
   "coin_release": "공개 일정: 미정",
+  "coins_aria": "코인 — 준비 중인 MIHQ 밈코인 6종",
   "coins_badge": "코인 6종 잠김 · 공개일 미정",
-  "coins_kicker": "코인 6종 잠김",
+  "coins_follow_btn": "Follow @memeiphq — 공개일은 여기서 가장 먼저",
+  "coins_follow_note": "이름·티커·공개일은 @memeiphq에서 가장 먼저 발표합니다.",
+  "coins_kicker": "MIHQ 밈코인 시리즈",
+  "coins_open": "코인 전체 보기",
   "coins_status": "코인 6종 확정 준비 완료 · 공개 일정: 미정",
+  "coins_sub": "준비된 밈코인 6종이 잠겨 있습니다. 이름·티커·캐릭터는 공개 일정이 정해질 때까지 숨겨 둡니다 — 실루엣·힌트·티커 없음.",
+  "coins_tape": "코인 · 6종 잠김",
+  "coins_title": "MIHQ 준비 중인 밈코인 시리즈 · 6종",
   "cost_ai": "AI 크레딧",
   "cost_ai_d": "이 페이지에는 0 — 정적 HTML/CSS/JS",
   "cost_api": "시장 데이터",
@@ -462,78 +435,16 @@
   "def_sub": "숫자가 만들어지는 방식",
   "def_title": "정의",
   "def_window": "창",
-  "doc_desc": "MEMEIPHQ MIHQ 허브 — 짤 타블로이드 데스크, PROMISE vs CHAIN 영수증 DB, 자기 예보를 스스로 채점하는 $0/day 기상청, 도장 찍은 짤 52장, 검수 후 게시하는 소재 제보함. 가격 예측은 없습니다 — 숫자만.",
-  "doc_title": "MEMEIPHQ — MIHQ 허브 · 오늘의 영수증, 피드 & 제보함",
-  "doors_sheet_title": "도어 & 더보기",
-  "drop_aria": "제보함",
-  "drop_badge_local": "로컬 초안 · 검수 대기",
-  "drop_badge_review": "검수 중",
-  "drop_badge_rule": "규칙 위반 반려",
-  "drop_badge_stamped": "MIHQ 도장 완료",
-  "drop_board_note": "시드 행은 MIHQ 자신의 공개 사건과 하우스 예시입니다 — 지어낸 유저 없음. 실제 제보는 X @memeiphq로 들어옵니다.",
-  "drop_board_tag": "시드 · 예시",
-  "drop_board_title": "제보 게시판",
-  "drop_btn_note": "4칸 · 로그인 0 · 30초",
-  "drop_btn_open": "＋ 제보 넣기",
-  "drop_cat_all": "전체",
-  "drop_cat_label": "카테고리",
-  "drop_credit": "크레딧",
-  "drop_credit_lab": "MIHQ LAB",
-  "drop_credit_rule": "규칙 예시 · MIHQ",
-  "drop_credit_seed": "MIHQ 시드 · 공개 게시물",
-  "drop_crumb": "DROP",
-  "drop_empty_cat": "이 필터에는 아직 행이 없습니다 — 첫 제보를 넣어 보세요.",
+  "doc_desc": "MEMEIPHQ MIHQ 허브 — 짤 타블로이드 데스크, PROMISE vs CHAIN 영수증 DB, 자기 예보를 스스로 채점하는 $0/day 기상청, 도장 찍은 짤 52장, 준비 중인 밈코인 6종, 비공개로 검수하는 제보 창구. 가격 예측은 없습니다 — 숫자만.",
+  "doc_title": "MEMEIPHQ — MIHQ 허브 · 오늘의 영수증, 피드, 코인 & 비공개 제보",
+  "doors_sheet_title": "더보기",
+  "doors_sub_ledger": "$0.00/day 투명 원장",
+  "doors_sub_receipts": "PROMISE vs CHAIN 영수증 DB",
+  "doors_sub_tip": "비공개 — 공개 대기열 없음",
+  "doors_sub_weather": "매일 보는 솔라나 신규 풀 날씨",
   "drop_f_cat": "카테고리",
-  "drop_f_copy": "2 · 문구 복사",
-  "drop_f_credit": "크레딧 이름 또는 @핸들 (선택)",
-  "drop_f_note": "한 줄 설명 (무슨 일이 있었나요?)",
-  "drop_f_save": "3 · 내 대기열에 저장 (로컬)",
-  "drop_f_url": "원문 링크 (X, 뉴스, 공개 페이지)",
-  "drop_f_x": "1 · X에 이 제보 문구로 열기",
-  "drop_form_fine": "이 페이지는 정적 페이지라 아무것도 자동 전송하지 않습니다. 제보는 X에 게시하거나 문구를 복사해 보내면 MIHQ에 닿습니다. 저장은 이 기기의 내 대기열에만 카드를 추가하며 공개되지 않습니다.",
-  "drop_form_lead": "어이없는 걸 찾았나요? 공개 링크를 붙여넣으세요. MIHQ가 확인한 뒤 제보자 크레딧과 함께 도장을 찍습니다. 로그인·계정 없음.",
-  "drop_form_title": "제보 넣기",
   "drop_legal": "공개 링크만 · 개인정보 금지 · 명예훼손 금지 · 게시 전 검수",
-  "drop_legal_2": "MIHQ는 사적 개인에 대한 익명 고발을 게시하지 않습니다. 주장은 인용하고, 숫자는 실측하며, 정정에는 날짜를 남깁니다.",
-  "drop_link": "원문",
-  "drop_local_only": "로컬 전용",
-  "drop_my_copy": "문구 복사",
-  "drop_my_empty": "아직 저장한 제보가 없습니다. 제보를 넣고 “내 대기열에 저장”을 눌러 보세요.",
   "drop_my_nocredit": "익명",
-  "drop_my_note": "이 기기에 저장한 제보입니다. 초안이며, MIHQ가 검수해 게시하기 전에는 공개되지 않습니다.",
-  "drop_my_remove": "삭제",
-  "drop_my_removed": "내 대기열에서 삭제했습니다.",
-  "drop_my_saved": "이 기기의 내 대기열에만 저장했습니다(비공개).",
-  "drop_my_share": "X에 게시",
-  "drop_my_share_text": "MIHQ 제보 · {cat}\n{note}\n{url}\n— 크레딧: {credit}",
-  "drop_my_tag": "이 기기에만 저장 · 비공개",
-  "drop_my_title": "내 대기열",
-  "drop_open_case": "영수증 #{id}",
-  "drop_row_001_d": "공개 약속 vs 7.7시간 시점 온체인 숫자. 영수증 #001로 도장.",
-  "drop_row_001_t": "1000배 최소, $10M 목표 → 7.7시간 만에 $1,649",
-  "drop_row_002_d": "출시 시간대가 닫힐 때까지 추적. 같은 문구가 최소 5개 계정에 등장.",
-  "drop_row_002_t": "팔로워 434,260 · 좋아요 57 · 1000배 “INSIDER LAUNCH”",
-  "drop_row_003_d": "공개 스레드의 주장 — 수집·라벨만 한 것이며 법원 판단이 아니다.",
-  "drop_row_003_t": "지갑 셋 · 거의 같은 매수 크기 · 80초",
-  "drop_row_004_d": "게시하지 않음. 개인정보 0, 익명 즉시 게시 0 — 규칙이 작동함을 보여 주는 행.",
-  "drop_row_004_t": "개인 실명을 적은 익명 제보",
-  "drop_row_005_d": "하우스 예시: 공개된 시장 장면을 MIHQ LAB이 짤로 만든 도장 카드.",
-  "drop_row_005_t": "MIHQ LAB #19 — “한숨. 아직도 인턴이다.”",
-  "drop_st_all": "전체",
-  "drop_st_review": "검수 중",
-  "drop_st_rule": "규칙 위반 반려",
-  "drop_st_stamped": "MIHQ 도장 완료",
-  "drop_status_label": "상태",
-  "drop_step1_d": "공개 링크와 한 줄만 붙여넣으세요. 로그인 0. 이 페이지는 스스로 아무것도 보내지 않습니다 — X 또는 내 로컬 대기열로 갑니다.",
-  "drop_step1_t": "01 DROP",
-  "drop_step2_d": "MIHQ가 링크를 읽고 공개 데이터로 숫자를 확인한 뒤 FACT · JOKE · OPINION 스탬프를 붙입니다.",
-  "drop_step2_t": "02 VERIFY",
-  "drop_step3_d": "근거가 서면 영수증 카드·짤·피드 한 줄로 — 알려 준 @핸들 크레딧과 함께 게시합니다.",
-  "drop_step3_t": "03 STAMP",
-  "drop_sub": "MIHQ 소재 제보 시장: 공개 링크를 가져오면 MIHQ가 검증하고, 도장 찍힌 카드에 제보자 크레딧을 답니다. Drop → Verify → Stamp.",
-  "drop_tag": "소재 제보 시장",
-  "drop_tape": "제보 구함 · 크레딧 드림",
-  "drop_title": "DROP",
   "feed_empty": "아직 피드가 없습니다.",
   "feed_open_case": "영수증 #{id}",
   "feed_rule_1": "흥정 없음. 봇 없음. 숫자만.",
@@ -547,7 +458,7 @@
   "feed_title": "THE FEED",
   "follow": "Follow @memeiphq",
   "footer_note": "정적 페이지 · 추적 없음, 계정 없음, 쿠키 없음 — 카운터는 이 브라우저에만 저장됩니다(localStorage). 이 사이트의 어떤 내용도 투자 조언이 아닙니다. 데이터: GeckoTerminal · DexScreener · RugCheck(무료 공개 API) · api.fxtwitter.com · 공개 Solana RPC · congress.gov.",
-  "footer_tag": "오늘의 영수증 · 피드 · 제보함 · 코인 6종 잠김",
+  "footer_tag": "오늘의 영수증 · 피드 · 코인 · 비공개 제보",
   "grade_row": "어제 예보 → 오늘 채점",
   "grade_sub": "자체 채점 기록",
   "grade_tag": "빗나간 것도 공개",
@@ -568,6 +479,7 @@
   "home_part_kicker_sealed": "참여 · 로그인 0 · 댓글창 0",
   "home_receipt_all": "영수증 전체",
   "home_receipt_counter": "추적 {n}건 · 확인된 공개 데이터만 · 하루 청구서 $0.00",
+  "home_receipt_deck": "공개 약속과 온체인 숫자를 나란히 찍는 밈코인 영수증 데스크 — 매일 갱신",
   "home_receipt_kicker": "PROMISE vs CHAIN · 오늘의 영수증",
   "home_receipt_open": "영수증 열기",
   "home_receipt_updated": "업데이트",
@@ -588,20 +500,21 @@
   "l_title": "TRANSPARENT LEDGER",
   "lab_aria": "MIHQ LAB 갤러리",
   "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ DROP 열기",
+  "lab_sealed_go": "＋ 비공개 제보하기",
   "lab_sealed_sub": "도장 찍은 짤 52장은 발행 전까지 잠겨 있습니다.",
   "lab_sealed_tag": "봉인 · 금고에 52장",
   "lab_sealed_title": "MIHQ LAB · 봉인",
   "lang_group": "언어",
   "meter_live": "라이브 · {t}",
+  "nav_coins": "코인",
   "nav_doors": "도어",
-  "nav_drop": "제보",
   "nav_feed": "피드",
   "nav_home": "홈",
   "nav_lab": "짤방",
   "nav_ledger": "원장",
   "nav_more": "더보기",
   "nav_receipts": "영수증",
+  "nav_tip": "비공개 제보",
   "nav_weather": "날씨",
   "net_label": "MIHQ 네트워크",
   "open_weather": "날씨 보드 열기",
@@ -644,9 +557,9 @@
   "search_ca_sealed": "토큰 스캐너는 공개 전까지 봉인 — 아직 스캔하지 않습니다.",
   "search_ca_sealed_sub": "코인 6종 잠김 · 공개일 미정",
   "search_empty": "“{q}” — 결과 없음. 예: $NUKE · #001 · chadscabal · weather, 또는 Solana CA 붙여넣기.",
-  "search_label": "영수증, 짤, 제보, 도어 검색",
+  "search_label": "영수증, 짤, 코인, 제보 검색",
   "search_list_label": "검색 제안",
-  "search_ph": "영수증 · 짤 · 제보 · CA 검색",
+  "search_ph": "영수증 · 짤 · 코인 · CA 검색",
   "search_results": "결과 {n}개",
   "shortcuts_btn": "키보드 단축키",
   "shortcuts_note": "입력칸에 글자를 치는 동안에는 단축키가 멈춥니다. 모든 조작은 Tab으로도 가능합니다.",
@@ -713,8 +626,34 @@
   "ticker_tpl_lab_sealed": "MIHQ LAB — 짤 52장 발행 전까지 봉인",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ 비율 {share}% · {grade} {miss}",
+  "tip_btn": "＋ 비공개 제보하기",
+  "tip_channel_b": "비공개 제보 채널 준비 중.",
+  "tip_channel_s": "급한 제보는 X @memeiphq 비공개 DM으로. 이 페이지는 정적 페이지라 아무것도 전송하지 않습니다.",
+  "tip_copied": "비공개 메모를 복사했습니다. 공개 게시가 아닌 X @memeiphq 비공개 DM에 붙여넣으세요.",
+  "tip_copy_fail": "복사 실패 — 위 메모를 직접 선택해 복사해 주세요.",
+  "tip_err_note": "무엇을 확인할지 몇 글자 적어 주세요.",
+  "tip_err_private": "이메일·전화번호는 빼 주세요 — 개인정보는 넣지 마세요.",
+  "tip_err_url": "https://로 시작하는 링크를 넣어 주세요.",
+  "tip_f_contact": "회신받을 @핸들 (선택)",
+  "tip_f_copy": "비공개 메모 복사",
+  "tip_f_dm": "X @memeiphq DM 열기 ↗",
+  "tip_f_note": "무엇을 봐야 하나요? (사실·링크·시점)",
+  "tip_f_url": "대상 링크 (프로젝트·게시물·지갑…)",
+  "tip_form_fine": "이 페이지에서는 아무것도 전송되지 않으며 공개 게시글도 열리지 않습니다. 메모를 복사해 X @memeiphq 비공개 DM에 붙여넣으세요 — 제보 내용은 공개 스레드에 올리지 마세요.",
+  "tip_form_lead": "아래에 내용을 적어 주세요. 이 정적 페이지는 아무것도 전송하지 않습니다 — 메모를 복사해 X @memeiphq 비공개 DM으로 보내세요.",
+  "tip_form_title": "비공개 제보",
+  "tip_kicker": "비공개 제보 · 공개 대기열 없음",
+  "tip_memo_label": "비공개 메모 — 클립보드에 복사만 되고 전송되지 않음",
+  "tip_memo_tpl": "MIHQ 비공개 제보 · {cat}\n{note}\n{url}\n— 회신처: {credit}",
+  "tip_notice": "제보 내용은 비공개로 검토합니다. 증거 인멸을 막기 위해 검토 대기 목록은 공개하지 않습니다.",
+  "tip_status_b": "비공개 제보 채널 준비 중.",
+  "tip_status_s": "급한 제보는 X @memeiphq 비공개 DM으로 보내 주세요. 공개 제보 목록은 없으며, 이 페이지에서 공개 게시글이 열리지 않습니다.",
+  "tip_step_1": "비공개 메모 작성 — 대상 링크와 확인할 내용 한 줄.",
+  "tip_step_2": "복사해서 X @memeiphq 비공개 DM으로 보내기. 공개 게시 금지.",
+  "tip_step_3": "비공개로 검토합니다. 검증되기 전에는 아무것도 게시하지 않습니다.",
+  "tip_title": "비공개 제보하기",
   "vault_kicker": "발행 전까지 봉인",
-  "vault_note": "도장 찍은 짤 52장은 발행 전까지 잠겨 있습니다. 그동안 DROP에 웃긴 공개 밈과 어이없는 코인 주장을 제보해 주세요!",
+  "vault_note": "도장 찍은 짤 52장은 발행 전까지 잠겨 있습니다. 그동안 웃긴 공개 밈과 어이없는 코인 주장을 비공개 제보로 보내 주세요!",
   "vault_title": "금고에 52장",
   "viz_copy_done": "복사됨 — X 게시물에 붙여넣으세요.",
   "viz_copy_fail": "복사 실패 — 아래 문장을 직접 선택해 복사하세요.",
@@ -747,13 +686,7 @@
   "wc2_addr": "발행 시 공개 — 이 페이지에 주소 게시",
   "wc2_tag": "MIHQ Public 1% · 공개 지갑",
   "wc3_addr": "온체인 연결 없음 (0%)",
-  "wc3_tag": "개인 콜드월렛",
-  "why1_d": "크레딧을 적으면 MIHQ가 도장 옆에 이름을 박아 줍니다.",
-  "why1_t": "카드에 내 @핸들",
-  "why2_d": "숫자 확인은 MIHQ가 합니다 — 링크만 던지세요.",
-  "why2_t": "말다툼 없음",
-  "why3_d": "링크 + 한 줄. 로그인 0. 모바일 두 번 탭.",
-  "why3_t": "30초"
+  "wc3_tag": "개인 콜드월렛"
  },
  "zh": {
   "aa_seal": "没有空投",
@@ -794,9 +727,16 @@
   "coin_locked": "已锁定",
   "coin_no": "币种 #{n}",
   "coin_release": "发布日期：待定",
+  "coins_aria": "币种 — 即将推出的 MIHQ 模因币 6 种",
   "coins_badge": "6枚币种已锁定 · 发布日期待定",
-  "coins_kicker": "6枚币种已锁定",
+  "coins_follow_btn": "关注 @memeiphq — 发布日期最先在这里公布",
+  "coins_follow_note": "名称、代码和发布日期都会在 @memeiphq 最先公布。",
+  "coins_kicker": "MIHQ 模因币系列",
+  "coins_open": "打开币种",
   "coins_status": "6枚币种已就绪并锁定 · 发布日期：待定",
+  "coins_sub": "六款原创已锁定并就绪。名称、代码和角色在发布日期确定前保持隐藏 — 没有剪影，没有提示，没有代码。",
+  "coins_tape": "币种 · 6 款已锁定",
+  "coins_title": "MIHQ 模因币系列 — 6 款即将推出",
   "cost_ai": "AI 额度",
   "cost_ai_d": "本页为 0 — 纯静态 HTML/CSS/JS",
   "cost_api": "行情数据",
@@ -822,78 +762,16 @@
   "def_sub": "数字是怎么算出来的",
   "def_title": "定义",
   "def_window": "窗口",
-  "doc_desc": "MEMEIPHQ · MIHQ HUB — 梗图小报编辑部、PROMISE vs CHAIN 收据数据库、给自己预测打分的 $0/天 气象站、52 张盖章梗图，以及先核实再发布的素材投递箱。不做价格预测——只给数字。",
-  "doc_title": "MEMEIPHQ — MIHQ HUB · 今日收据、动态与投递箱",
-  "doors_sheet_title": "门与更多",
-  "drop_aria": "投递箱",
-  "drop_badge_local": "本地草稿 · 待审核",
-  "drop_badge_review": "审核中",
-  "drop_badge_rule": "违规退回",
-  "drop_badge_stamped": "MIHQ 已盖章",
-  "drop_board_note": "种子行都是 MIHQ 自己的公开案例和站内示例 — 没有编造的用户。真实投递通过 X @memeiphq 进来。",
-  "drop_board_tag": "种子 · 示例",
-  "drop_board_title": "投递看板",
-  "drop_btn_note": "4 栏 · 登录 0 · 30 秒",
-  "drop_btn_open": "＋ 投递素材",
-  "drop_cat_all": "全部",
-  "drop_cat_label": "分类",
-  "drop_credit": "署名",
-  "drop_credit_lab": "MIHQ LAB",
-  "drop_credit_rule": "规则示例 · MIHQ",
-  "drop_credit_seed": "MIHQ 种子 · 公开帖子",
-  "drop_crumb": "DROP",
-  "drop_empty_cat": "这个筛选下还没有内容 — 来投第一条素材。",
+  "doc_desc": "MEMEIPHQ · MIHQ HUB — 梗图小报编辑部、PROMISE vs CHAIN 收据数据库、给自己预测打分的 $0/天 气象站、52 张盖章梗图、6 款即将推出的锁定币种，以及私下核实后再发布的私密投递通道。不做价格预测——只给数字。",
+  "doc_title": "MEMEIPHQ — MIHQ HUB · 今日收据、动态、币种与私密投递",
+  "doors_sheet_title": "更多",
+  "doors_sub_ledger": "$0.00/天 透明账本",
+  "doors_sub_receipts": "PROMISE vs CHAIN 收据库",
+  "doors_sub_tip": "私密 — 无公开待审列表",
+  "doors_sub_weather": "每日 Solana 新池气象",
   "drop_f_cat": "分类",
-  "drop_f_copy": "2 · 复制文案",
-  "drop_f_credit": "署名或 @账号（可选）",
-  "drop_f_note": "一句话说明（发生了什么？）",
-  "drop_f_save": "3 · 保存到我的队列（本地）",
-  "drop_f_url": "原文链接（X、新闻、公开页面）",
-  "drop_f_x": "1 · 带上这条素材打开 X",
-  "drop_form_fine": "这是静态页面，不会自动发送任何东西。把素材发到 X 或复制文案发出去，MIHQ 才能收到。保存只会在本设备的我的队列里加一张卡，不会公开。",
-  "drop_form_lead": "看到离谱的东西？粘贴公开链接。MIHQ 核实后，会带上你的署名盖章。不用登录，不用账号。",
-  "drop_form_title": "投递素材",
   "drop_legal": "只收公开链接 · 禁止个人资料 · 禁止诽谤 · 发布前审核",
-  "drop_legal_2": "MIHQ 绝不发布针对私人个人的匿名指控。说法会引用，数字会实测，更正一定带日期。",
-  "drop_link": "原文",
-  "drop_local_only": "仅本地",
-  "drop_my_copy": "复制文案",
-  "drop_my_empty": "还没有保存。投递一条，然后按“保存到我的队列”。",
   "drop_my_nocredit": "匿名",
-  "drop_my_note": "保存在本设备上的投递。它们只是草稿 — 在 MIHQ 审核并发布之前都不公开。",
-  "drop_my_remove": "删除",
-  "drop_my_removed": "已从我的队列删除。",
-  "drop_my_saved": "只保存到本设备的我的队列（不公开）。",
-  "drop_my_share": "发到 X",
-  "drop_my_share_text": "MIHQ 投递 · {cat}\n{note}\n{url}\n— 署名：{credit}",
-  "drop_my_tag": "只存本机 · 不公开",
-  "drop_my_title": "我的队列",
-  "drop_open_case": "收据 #{id}",
-  "drop_row_001_d": "公开承诺 vs 7.7 小时后的链上数字。已盖章为收据 #001。",
-  "drop_row_001_t": "最低 1000 倍，$10M 目标 → 7.7 小时只剩 $1,649",
-  "drop_row_002_d": "追踪到发行窗口关闭。同样的模板至少出现在五个账号上。",
-  "drop_row_002_t": "粉丝 434,260 · 点赞 57 · 1000 倍“INSIDER LAUNCH”",
-  "drop_row_003_d": "公开长帖里的说法 — 只做收集和标注，不是法院认定。",
-  "drop_row_003_t": "三个钱包 · 几乎相同的买入规模 · 80 秒",
-  "drop_row_004_d": "不发布。零个人资料，零匿名即时发布 — 永远如此。这一行展示了规则如何生效。",
-  "drop_row_004_t": "点名私人实名的匿名投递",
-  "drop_row_005_d": "站内示例：MIHQ LAB 用一个公开市场瞬间做的盖章梗图。",
-  "drop_row_005_t": "MIHQ LAB #19 — “叹气。还是实习生。”",
-  "drop_st_all": "全部",
-  "drop_st_review": "审核中",
-  "drop_st_rule": "违规退回",
-  "drop_st_stamped": "MIHQ 已盖章",
-  "drop_status_label": "状态",
-  "drop_step1_d": "粘贴公开链接和一句话。不用登录。本页自己不会发送任何东西 — 你的素材会发到 X 或存进本地队列。",
-  "drop_step1_t": "01 DROP",
-  "drop_step2_d": "MIHQ 打开链接，用公开数据核对数字，然后给卡片打上 FACT、JOKE 或 OPINION 戳。",
-  "drop_step2_t": "02 VERIFY",
-  "drop_step3_d": "站得住脚的话：一张收据卡、一张梗图或一条动态 — 并署上你给的 @账号。",
-  "drop_step3_t": "03 STAMP",
-  "drop_sub": "MIHQ 素材投递市场：带来一条公开链接，MIHQ 核实后，盖章卡片上会写上你的署名。Drop → Verify → Stamp。",
-  "drop_tag": "素材投递市场",
-  "drop_tape": "征素材 · 给署名",
-  "drop_title": "DROP",
   "feed_empty": "还没有动态。",
   "feed_open_case": "收据 #{id}",
   "feed_rule_1": "不喊单。没有机器人。只看数字。",
@@ -907,7 +785,7 @@
   "feed_title": "THE FEED",
   "follow": "关注 @memeiphq",
   "footer_note": "静态页面 · 无追踪、无账号、无 Cookie — 计数器只保存在本浏览器（localStorage）。本页任何内容都不是投资建议。数据：GeckoTerminal · DexScreener · RugCheck（免费公开 API）· api.fxtwitter.com · 公开 Solana RPC · congress.gov。",
-  "footer_tag": "今日收据 · 动态 · 投递箱 · 六枚币种已锁定",
+  "footer_tag": "今日收据 · 动态 · 币种 · 私密投递",
   "grade_row": "昨日预测 → 今日打分",
   "grade_sub": "自评分记录",
   "grade_tag": "偏差照登",
@@ -928,6 +806,7 @@
   "home_part_kicker_sealed": "参与 · 不用登录 · 没有评论区",
   "home_receipt_all": "全部收据",
   "home_receipt_counter": "追踪 {n} 条 · 只用已核实的公开数据 · 每天账单 $0.00",
+  "home_receipt_deck": "把公开承诺与链上数字并排刊登的模因币收据台 — 每日更新",
   "home_receipt_kicker": "PROMISE vs CHAIN · 今日收据",
   "home_receipt_open": "打开收据",
   "home_receipt_updated": "更新",
@@ -948,20 +827,21 @@
   "l_title": "透明账本",
   "lab_aria": "MIHQ LAB 画廊",
   "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ 打开 DROP",
+  "lab_sealed_go": "＋ 私密投递",
   "lab_sealed_sub": "我们盖了章的 52 张梗图将在发行前保持锁定。",
   "lab_sealed_tag": "已锁定 · 金库中 52 张",
   "lab_sealed_title": "MIHQ LAB · 封存",
   "lang_group": "语言",
   "meter_live": "实时 · {t}",
+  "nav_coins": "币种",
   "nav_doors": "门",
-  "nav_drop": "投递",
   "nav_feed": "动态",
   "nav_home": "首页",
   "nav_lab": "梗图库",
   "nav_ledger": "账本",
   "nav_more": "更多",
   "nav_receipts": "收据",
+  "nav_tip": "私密投递",
   "nav_weather": "天气",
   "net_label": "MIHQ 网络",
   "open_weather": "打开天气看板",
@@ -1004,9 +884,9 @@
   "search_ca_sealed": "代币扫描器在发行前封存 — 暂不扫描。",
   "search_ca_sealed_sub": "6枚币种已锁定 · 发布日期待定",
   "search_empty": "“{q}” — 没有结果。试试 $NUKE · #001 · chadscabal · weather，或粘贴 Solana CA。",
-  "search_label": "搜索收据、梗图、投递素材与门",
+  "search_label": "搜索收据、梗图、币种与投递",
   "search_list_label": "搜索建议",
-  "search_ph": "搜索收据 · 梗图 · CA…",
+  "search_ph": "搜索收据 · 币种 · 梗图…",
   "search_results": "{n} 条结果",
   "shortcuts_btn": "键盘快捷键",
   "shortcuts_note": "在输入框中打字时快捷键会暂停。所有控件也都可以用 Tab 到达。",
@@ -1073,8 +953,34 @@
   "ticker_tpl_lab_sealed": "MIHQ LAB — 52 张梗图发行前封存",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ 占比 {share}% · {grade} {miss}",
+  "tip_btn": "＋ 私密投递",
+  "tip_channel_b": "私密投递渠道 — 准备中。",
+  "tip_channel_s": "紧急投递请走私信 X @memeiphq。本页是静态页面，不会发送任何内容。",
+  "tip_copied": "私密备忘已复制。请粘贴到 X @memeiphq 的私信中，而不是公开帖子。",
+  "tip_copy_fail": "复制失败 — 请手动选择上面的备忘文字复制。",
+  "tip_err_note": "请写几句需要核实的内容。",
+  "tip_err_private": "请去掉邮箱或电话号码 — 不要包含个人资料。",
+  "tip_err_url": "请输入以 https:// 开头的链接。",
+  "tip_f_contact": "用于回复的 @账号（可选）",
+  "tip_f_copy": "复制私密备忘",
+  "tip_f_dm": "打开 X @memeiphq 私信 ↗",
+  "tip_f_note": "需要核实什么？（事实、链接、时间线）",
+  "tip_f_url": "目标链接（项目、帖子、钱包…）",
+  "tip_form_fine": "本页不会发送任何内容，也不会打开公开帖子。请复制备忘并粘贴到 X @memeiphq 的私信中 — 不要把投递内容发到公开讨论里。",
+  "tip_form_lead": "在下方写下详情。本静态页面不会发送任何内容 — 请复制备忘并通过 X 私信发给 @memeiphq。",
+  "tip_form_title": "私密投递",
+  "tip_kicker": "私密投递 · 不公开待审列表",
+  "tip_memo_label": "私密备忘 — 仅复制到剪贴板，不会发送",
+  "tip_memo_tpl": "MIHQ 私密投递 · {cat}\n{note}\n{url}\n— 联系方式：{credit}",
+  "tip_notice": "投递内容私下审核。为防止证据被销毁，我们不公开待审目标列表。",
+  "tip_status_b": "私密投递渠道 — 准备中。",
+  "tip_status_s": "紧急投递请私信 X @memeiphq。本站没有公开投递列表，也不会从此页打开公开帖子。",
+  "tip_step_1": "写一条私密备忘 — 目标链接和一行说明。",
+  "tip_step_2": "复制后通过 X 私信发给 @memeiphq。切勿公开发布。",
+  "tip_step_3": "私下审核。未核实前不会发布任何内容。",
+  "tip_title": "私密投递",
   "vault_kicker": "发行前封存",
-  "vault_note": "我们盖了章的 52 张梗图将在发行前保持锁定。这段时间欢迎到 DROP 投递好笑的公开梗图和离谱的币圈说法！",
+  "vault_note": "我们盖了章的 52 张梗图将在发行前保持锁定。这段时间欢迎通过私密投递发送好笑的公开梗图和离谱的币圈说法！",
   "vault_title": "金库中封存 52 张",
   "viz_copy_done": "已复制 — 粘贴到 X 帖子里。",
   "viz_copy_fail": "复制失败 — 请手动选中下面的文字复制。",
@@ -1107,13 +1013,7 @@
   "wc2_addr": "发行时公布 — 地址会登在本页",
   "wc2_tag": "MIHQ Public 1% · 公开钱包",
   "wc3_addr": "未连接链上 (0%)",
-  "wc3_tag": "个人冷钱包",
-  "why1_d": "写上署名，MIHQ 会把它印在印章旁边。",
-  "why1_t": "卡片上写你的 @账号",
-  "why2_d": "数字由 MIHQ 帮你核对 — 你只管丢链接。",
-  "why2_t": "不用争论",
-  "why3_d": "链接 + 一句话。不用登录。手机上点两下。",
-  "why3_t": "30 秒"
+  "wc3_tag": "个人冷钱包"
  },
  "ja": {
   "aa_seal": "エアドロップなし",
@@ -1154,9 +1054,16 @@
   "coin_locked": "ロック中",
   "coin_no": "コイン #{n}",
   "coin_release": "公開日：未定",
+  "coins_aria": "コイン — 発売予定の MIHQ ミームコイン6種",
   "coins_badge": "6コイン ロック中 · 公開日未定",
-  "coins_kicker": "6コイン ロック中",
+  "coins_follow_btn": "@memeiphq をフォロー — 公開日はここで最初に発表",
+  "coins_follow_note": "名前・ティッカー・公開日は @memeiphq で真っ先に発表します。",
+  "coins_kicker": "MIHQ ミームコインシリーズ",
+  "coins_open": "コインを開く",
   "coins_status": "6コイン確定・準備完了 · 公開日：未定",
+  "coins_sub": "6種のオリジナルがロック済み。名前・ティッカー・キャラクターは公開日が決まるまで非公開 — シルエットもヒントもティッカーもありません。",
+  "coins_tape": "コイン · 6種ロック中",
+  "coins_title": "MIHQ ミームコインシリーズ — 発売予定の6種",
   "cost_ai": "AI クレジット",
   "cost_ai_d": "このページは 0 — 静的 HTML/CSS/JS",
   "cost_api": "市場データ",
@@ -1182,78 +1089,16 @@
   "def_sub": "数字の作り方",
   "def_title": "定義",
   "def_window": "窓",
-  "doc_desc": "MEMEIPHQ · MIHQ HUB — ミームのタブロイド編集部、PROMISE vs CHAIN 領収書DB、自分の予報を自分で採点する $0/日の気象観測所、スタンプ入りミーム52枚、そして公開前に検証するネタ投入BOX。価格予測はありません — 数字だけ。",
-  "doc_title": "MEMEIPHQ — MIHQ HUB · 今日の領収書、フィード、ドロップボックス",
-  "doors_sheet_title": "ドアとその他",
-  "drop_aria": "ドロップボックス",
-  "drop_badge_local": "ローカル下書き · 審査待ち",
-  "drop_badge_review": "審査中",
-  "drop_badge_rule": "ルール違反で却下",
-  "drop_badge_stamped": "MIHQ スタンプ済み",
-  "drop_board_note": "シード行は MIHQ 自身の公開事例とハウス例です — でっち上げのユーザーはいません。実際の投稿は X @memeiphq に届きます。",
-  "drop_board_tag": "シード · 例",
-  "drop_board_title": "ネタ掲示板",
-  "drop_btn_note": "4項目 · ログイン0 · 30秒",
-  "drop_btn_open": "＋ ネタを送る",
-  "drop_cat_all": "すべて",
-  "drop_cat_label": "カテゴリ",
-  "drop_credit": "クレジット",
-  "drop_credit_lab": "MIHQ LAB",
-  "drop_credit_rule": "ルール例 · MIHQ",
-  "drop_credit_seed": "MIHQ シード · 公開投稿",
-  "drop_crumb": "DROP",
-  "drop_empty_cat": "このフィルターにはまだ何もありません — 最初のネタを送ってみてください。",
+  "doc_desc": "MEMEIPHQ · MIHQ HUB — ミームのタブロイド編集部、PROMISE vs CHAIN 領収書DB、自分の予報を自分で採点する $0/日の気象観測所、スタンプ入りミーム52枚、発売予定のロック済みコイン6種、そして非公開で検証してから公開するタレコミ窓口。価格予測はありません — 数字だけ。",
+  "doc_title": "MEMEIPHQ — MIHQ HUB · 今日の領収書、フィード、コイン、非公開タレコミ",
+  "doors_sheet_title": "その他",
+  "doors_sub_ledger": "$0.00/日の透明台帳",
+  "doors_sub_receipts": "PROMISE vs CHAIN 領収書DB",
+  "doors_sub_tip": "非公開 — 公開待ち一覧なし",
+  "doors_sub_weather": "毎日の Solana 新規プール天気",
   "drop_f_cat": "カテゴリ",
-  "drop_f_copy": "2 · 文面をコピー",
-  "drop_f_credit": "クレジット名または @ハンドル（任意）",
-  "drop_f_note": "一行の説明（何が起きましたか？）",
-  "drop_f_save": "3 · マイキューに保存（ローカル）",
-  "drop_f_url": "原文リンク（X、ニュース、公開ページ）",
-  "drop_f_x": "1 · このネタで X を開く",
-  "drop_form_fine": "このページは静的ページなので、何も自動では送信されません。X に投稿するか文面をコピーして送ると MIHQ に届きます。保存はこの端末のマイキューにカードを追加するだけで、公開されません。",
-  "drop_form_lead": "とんでもないものを見つけましたか？公開リンクを貼ってください。MIHQ が確認し、投稿者のクレジット付きでスタンプを押します。ログイン・アカウント不要。",
-  "drop_form_title": "ネタを送る",
   "drop_legal": "公開リンクのみ · 個人情報禁止 · 名誉毀損禁止 · 公開前に審査",
-  "drop_legal_2": "MIHQ は私人に対する匿名の告発を公開しません。主張は引用し、数字は実測し、訂正には日付を残します。",
-  "drop_link": "原文",
-  "drop_local_only": "ローカルのみ",
-  "drop_my_copy": "文面をコピー",
-  "drop_my_empty": "まだ保存なし。ネタを送って「マイキューに保存」を押してください。",
   "drop_my_nocredit": "匿名",
-  "drop_my_note": "この端末に保存したネタです。下書きであり、MIHQ が審査して公開するまでは公開されません。",
-  "drop_my_remove": "削除",
-  "drop_my_removed": "マイキューから削除しました。",
-  "drop_my_saved": "この端末のマイキューにだけ保存しました（非公開）。",
-  "drop_my_share": "Xに投稿",
-  "drop_my_share_text": "MIHQネタ · {cat}\n{note}\n{url}\n— クレジット：{credit}",
-  "drop_my_tag": "この端末にのみ保存 · 非公開",
-  "drop_my_title": "マイキュー",
-  "drop_open_case": "領収書 #{id}",
-  "drop_row_001_d": "公開された約束 vs 7.7時間時点のオンチェーン数字。領収書 #001 としてスタンプ済み。",
-  "drop_row_001_t": "最低1000倍、$10M目標 → 7.7時間で $1,649",
-  "drop_row_002_d": "ローンチ時間帯が閉じるまで追跡。同じテンプレートが少なくとも5アカウントに出現。",
-  "drop_row_002_t": "フォロワー434,260 · いいね57 · 1000倍「INSIDER LAUNCH」",
-  "drop_row_003_d": "公開スレッドの主張 — 収集とラベル付けのみで、裁判所の判断ではありません。",
-  "drop_row_003_t": "ウォレット3つ · ほぼ同じ購入サイズ · 80秒",
-  "drop_row_004_d": "公開しません。個人情報0、匿名の即時公開0 — いかなる時も。ルールが機能していることを示す行です。",
-  "drop_row_004_t": "個人の実名を書いた匿名ネタ",
-  "drop_row_005_d": "ハウス例：公開された市場の一场面を MIHQ LAB がミームにしたスタンプカード。",
-  "drop_row_005_t": "MIHQ LAB #19 — 「ため息。相変わらずインターン。」",
-  "drop_st_all": "すべて",
-  "drop_st_review": "審査中",
-  "drop_st_rule": "ルール違反で却下",
-  "drop_st_stamped": "MIHQ スタンプ済み",
-  "drop_status_label": "状態",
-  "drop_step1_d": "公開リンクと一行を貼り付けるだけ。ログイン0。このページは自分では何も送信しません — X またはローカルキューに送られます。",
-  "drop_step1_t": "01 DROP",
-  "drop_step2_d": "MIHQ がリンクを読み、公開データで数字を確認し、FACT・JOKE・OPINION のスタンプを付けます。",
-  "drop_step2_t": "02 VERIFY",
-  "drop_step3_d": "根拠が立てば：領収書カード、ミーム、フィードの一行として — 教えてもらった @ハンドルのクレジット付きで。",
-  "drop_step3_t": "03 STAMP",
-  "drop_sub": "MIHQ ネタ投稿マーケット：公開リンクを持ってくると MIHQ が検証し、スタンプ入りカードに投稿者のクレジットを載せます。Drop → Verify → Stamp。",
-  "drop_tag": "ネタ投稿マーケット",
-  "drop_tape": "ネタ募集中 · クレジット進呈",
-  "drop_title": "DROP",
   "feed_empty": "まだフィードがありません。",
   "feed_open_case": "領収書 #{id}",
   "feed_rule_1": "煽りなし。ボットなし。数字だけ。",
@@ -1267,7 +1112,7 @@
   "feed_title": "THE FEED",
   "follow": "@memeiphq をフォロー",
   "footer_note": "静的ページ · 追跡なし、アカウントなし、Cookieなし — カウンターはこのブラウザにだけ保存されます（localStorage）。このサイトの内容はどれも投資助言ではありません。データ：GeckoTerminal · DexScreener · RugCheck（無料公開API）· api.fxtwitter.com · 公開 Solana RPC · congress.gov。",
-  "footer_tag": "今日の領収書 · フィード · ドロップボックス · 6コイン ロック中",
+  "footer_tag": "今日の領収書 · フィード · コイン · 非公開タレコミ",
   "grade_row": "昨日の予報 → 今日の採点",
   "grade_sub": "自己採点ログ",
   "grade_tag": "外れも公開",
@@ -1288,6 +1133,7 @@
   "home_part_kicker_sealed": "参加 · ログイン0 · コメント欄0",
   "home_receipt_all": "すべての領収書",
   "home_receipt_counter": "追跡 {n}件 · 確認済み公開データのみ · 1日の請求書 $0.00",
+  "home_receipt_deck": "公開された約束とオンチェーンの数字を並べて載せるミームコイン領収書デスク — 毎日更新",
   "home_receipt_kicker": "PROMISE vs CHAIN · 今日の領収書",
   "home_receipt_open": "領収書を開く",
   "home_receipt_updated": "更新",
@@ -1308,20 +1154,21 @@
   "l_title": "透明台帳",
   "lab_aria": "MIHQ LAB ギャラリー",
   "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ DROP を開く",
+  "lab_sealed_go": "＋ 非公開でタレコミ",
   "lab_sealed_sub": "スタンプ入りのミーム52枚は発行までロック中です。",
   "lab_sealed_tag": "ロック中 · 金庫に52枚",
   "lab_sealed_title": "MIHQ LAB · 封印",
   "lang_group": "言語",
   "meter_live": "ライブ · {t}",
+  "nav_coins": "コイン",
   "nav_doors": "ドア",
-  "nav_drop": "ドロップ",
   "nav_feed": "フィード",
   "nav_home": "ホーム",
   "nav_lab": "ミーム",
   "nav_ledger": "台帳",
   "nav_more": "その他",
   "nav_receipts": "領収書",
+  "nav_tip": "非公開タレコミ",
   "nav_weather": "天気",
   "net_label": "MIHQ ネットワーク",
   "open_weather": "天気ボードを開く",
@@ -1364,9 +1211,9 @@
   "search_ca_sealed": "トークンスキャナーは公開まで封鎖中 — まだスキャンしません。",
   "search_ca_sealed_sub": "6コイン ロック中 · 公開日未定",
   "search_empty": "「{q}」— 結果なし。例：$NUKE · #001 · chadscabal · weather、または Solana CA を貼り付け。",
-  "search_label": "領収書・ミーム・ネタ・ドアを検索",
+  "search_label": "領収書・ミーム・コイン・タレコミを検索",
   "search_list_label": "検索候補",
-  "search_ph": "領収書 · ミーム · CA…",
+  "search_ph": "領収書 · コイン · ミーム…",
   "search_results": "{n} 件の結果",
   "shortcuts_btn": "キーボードショートカット",
   "shortcuts_note": "入力欄に文字を打っている間はショートカットが止まります。すべての操作は Tab でも可能です。",
@@ -1433,8 +1280,34 @@
   "ticker_tpl_lab_sealed": "MIHQ LAB — ミーム52枚は発行まで封印",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ 比率 {share}% · {grade} {miss}",
+  "tip_btn": "＋ 非公開でタレコミ",
+  "tip_channel_b": "非公開タレコミ窓口 — 準備中。",
+  "tip_channel_s": "急ぎのタレコミは X の @memeiphq へ非公開 DM で。このページは静的ページで、何も送信しません。",
+  "tip_copied": "非公開メモをコピーしました。公開投稿ではなく、X の @memeiphq への非公開 DM に貼り付けてください。",
+  "tip_copy_fail": "コピーに失敗しました — 上のメモを選択して手動でコピーしてください。",
+  "tip_err_note": "何を確認するのか数文字書いてください。",
+  "tip_err_private": "メールアドレスや電話番号は消してください — 個人情報は入れないでください。",
+  "tip_err_url": "https:// で始まるリンクを入力してください。",
+  "tip_f_contact": "返信を受け取る @ハンドル（任意）",
+  "tip_f_copy": "非公開メモをコピー",
+  "tip_f_dm": "X @memeiphq の DM を開く ↗",
+  "tip_f_note": "何を確認すべきですか？（事実・リンク・時系列）",
+  "tip_f_url": "対象リンク（プロジェクト・投稿・ウォレット…）",
+  "tip_form_fine": "このページからは何も送信されず、公開投稿も開きません。メモをコピーして X の @memeiphq へ非公開 DM に貼り付けてください — 内容は公開の場に出さないでください。",
+  "tip_form_lead": "下に内容を書いてください。この静的ページは何も送信しません — メモをコピーして X の @memeiphq へ非公開 DM で送ってください。",
+  "tip_form_title": "非公開タレコミ",
+  "tip_kicker": "非公開タレコミ · 公開待ち一覧なし",
+  "tip_memo_label": "非公開メモ — クリップボードにコピーするだけで送信されません",
+  "tip_memo_tpl": "MIHQ 非公開タレコミ · {cat}\n{note}\n{url}\n— 連絡先：{credit}",
+  "tip_notice": "タレコミは非公開で審査します。証拠隠滅を防ぐため、審査待ちの対象一覧は公開しません。",
+  "tip_status_b": "非公開タレコミ窓口 — 準備中。",
+  "tip_status_s": "急ぎのタレコミは X の @memeiphq へ非公開 DM で。公開のタレコミ一覧はなく、このページから公開投稿が開くこともありません。",
+  "tip_step_1": "非公開メモを書く — 対象リンクと確認してほしい点を一行。",
+  "tip_step_2": "コピーして X の @memeiphq へ非公開 DM で送る。公開投稿はしない。",
+  "tip_step_3": "非公開で審査。検証されるまで何も公開しません。",
+  "tip_title": "非公開でタレコミする",
   "vault_kicker": "発行まで封印",
-  "vault_note": "スタンプ入りのミーム52枚は発行までロック中。それまではDROPで面白い公開ミームやトンチンカンなコイン主張を送ってください！",
+  "vault_note": "スタンプ入りのミーム52枚は発行までロック中。それまでは面白い公開ミームやトンチンカンなコイン主張を非公開タレコミで送ってください！",
   "vault_title": "金庫に52枚",
   "viz_copy_done": "コピーしました — Xの投稿に貼り付けてください。",
   "viz_copy_fail": "コピー失敗 — 下の文章を選択して手動でコピーしてください。",
@@ -1467,13 +1340,7 @@
   "wc2_addr": "発行時に公開 — このページにアドレス掲載",
   "wc2_tag": "MIHQ Public 1% · 公開ウォレット",
   "wc3_addr": "オンチェーン未接続 (0%)",
-  "wc3_tag": "個人コールドウォレット",
-  "why1_d": "クレジットを書けば、MIHQ がスタンプの横に刻みます。",
-  "why1_t": "カードにあなたの @ハンドル",
-  "why2_d": "数字の確認は MIHQ がやります — リンクを投げるだけ。",
-  "why2_t": "言い争いなし",
-  "why3_d": "リンク + 一行。ログイン0。スマホで2タップ。",
-  "why3_t": "30秒"
+  "wc3_tag": "個人コールドウォレット"
  }
 };
 
@@ -1482,7 +1349,7 @@
     weather: null, receipts: null, feed: null, live: null, loaded: false,
     receiptFilter: 'ALL', receiptQuery: '',
     searchIndex: [], searchResults: [], searchActive: -1, searchFor: '',
-    lightboxIdx: null, dropCat: 'all', dropStatus: 'all', tickerPaused: false,
+    lightboxIdx: null, tickerPaused: false,
   };
   const renderedKey = {};
 
@@ -1639,18 +1506,33 @@
     return snaps.length ? snaps[snaps.length - 1] : null;
   }
   function gradedForecast() {
-    return ((state.weather && state.weather.forecasts) || []).find((f) => f.grade !== 'OPEN') || null;
+    const graded = ((state.weather && state.weather.forecasts) || [])
+      .filter((f) => f.grade && f.grade !== 'OPEN')
+      .sort((a, b) => String(a.graded_at || '').localeCompare(String(b.graded_at || '')));
+    return graded.length ? graded[graded.length - 1] : null;
   }
 
   /* ───────────── coin menu / sheet / footer ───────────── */
   function renderDoorsMenu() {
     const menu = $('#doors-menu'); if (!menu) return;
-    menu.innerHTML = COINS.map((c) => `<li><button class="door-link door-link-locked" type="button" data-action="coin-locked" data-coin="${c.n}"><span class="status status-sealed">${esc(t('coin_locked'))}</span><span>${esc(t('coin_no', { n: c.n }))}<span class="door-link-sub">${esc(t('coin_release'))}</span></span></button></li>`).join('');
+    const coinItems = COINS.map((c) => `<li><button class="door-link door-link-locked" type="button" data-nav="coins" data-anchor="coin-card-${c.n}"><span class="status status-sealed">${esc(t('coin_locked'))}</span><span>${esc(t('coin_no', { n: c.n }))}<span class="door-link-sub">${esc(t('coin_release'))}</span></span></button></li>`).join('');
+    const item = (nav, labelKey, subKey, anchor) => `<li><button class="door-link" type="button" data-nav="${nav}"${anchor ? ` data-anchor="${anchor}"` : ''}><span>${esc(t(labelKey))}<span class="door-link-sub">${esc(t(subKey))}</span></span></button></li>`;
+    menu.innerHTML = coinItems
+      + '<li class="door-sep" role="separator" aria-hidden="true"></li>'
+      + item('weather', 'nav_weather', 'doors_sub_weather')
+      + item('ledger', 'nav_ledger', 'doors_sub_ledger')
+      + item('feed', 'nav_tip', 'doors_sub_tip', 'feed-tip');
   }
 
   function renderSheet() {
     const list = $('#doors-sheet-list'); if (!list) return;
-    list.innerHTML = COINS.map((c) => `<button class="sheet-item sheet-coin" type="button" data-action="coin-locked" data-coin="${c.n}"><span class="status status-sealed">${esc(t('coin_locked'))}</span><span>${esc(t('coin_no', { n: c.n }))}<span class="door-link-sub">${esc(t('coin_release'))}</span></span></button>`).join('');
+    const row = (nav, labelKey, subKey, anchor) => `<button class="sheet-item" type="button" data-nav="${nav}"${anchor ? ` data-anchor="${anchor}"` : ''}><span>${esc(t(labelKey))}<span class="door-link-sub">${esc(t(subKey))}</span></span></button>`;
+    list.innerHTML = [
+      row('receipts', 'nav_receipts', 'doors_sub_receipts'),
+      row('weather', 'nav_weather', 'doors_sub_weather'),
+      row('ledger', 'nav_ledger', 'doors_sub_ledger'),
+      row('feed', 'nav_tip', 'doors_sub_tip', 'feed-tip'),
+    ].join('');
   }
 
   function renderFooterNet() {
@@ -1792,7 +1674,7 @@
     const out = JSON.parse(JSON.stringify(state.weather || {}));
     out.snapshots = weatherSnapshotsAsc();
     out.exported_at = new Date().toISOString();
-    out.exported_from = 'MEMEIPHQ · MIHQ HUB v3';
+    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.2';
     return JSON.stringify(out, null, 2) + '\n';
   }
   function downloadText(filename, mime, text) {
@@ -1823,7 +1705,6 @@
   }
 
   /* ═════════════════════════ v4 HELPERS ═════════════════════════ */
-  function xIntent(text) { return X_INTENT + encodeURIComponent(text); }
 
   /* ── ticker ── */
   function tickerTexts() {
@@ -1900,11 +1781,17 @@
         </div>
       </article>`;
   }
-  function coinCardHtml(n) {
-    return `<div class="coin-card" role="listitem" aria-label="${esc(t('coin_aria', { n }))}">
+  function coinCardHtml(n, opts) {
+    opts = opts || {};
+    const inner = `
         <span class="coin-badge">${esc(t('coin_locked'))}</span>
         <span class="coin-face"><span class="coin-lock" aria-hidden="true">${LOCK_SM}</span><span class="coin-stamp">${esc(t('coin_locked'))}</span></span>
-        <span class="coin-meta"><b class="coin-no">${esc(t('coin_no', { n }))}</b><span class="coin-release">${esc(t('coin_release'))}</span></span>
+        <span class="coin-meta"><b class="coin-no">${esc(t('coin_no', { n }))}</b><span class="coin-release">${esc(t('coin_release'))}</span></span>`;
+    if (opts.link) {
+      return `<button class="coin-card coin-card-btn" type="button" data-nav="coins" data-anchor="coin-card-${n}" aria-label="${esc(t('coin_aria', { n }))}">${inner}
+      </button>`;
+    }
+    return `<div class="coin-card" role="listitem" id="coin-card-${n}" aria-label="${esc(t('coin_aria', { n }))}">${inner}
       </div>`;
   }
   function coinsSectionHtml() {
@@ -1912,9 +1799,9 @@
     <section class="coins-locked" aria-labelledby="coins-title">
       <div class="sec-head">
         <h2 class="sec-title" id="coins-title">${esc(t('coins_kicker'))}</h2>
-        <span class="panel-tag">${esc(t('coins_badge'))}</span>
+        <span class="sec-head-tools"><span class="panel-tag">${esc(t('coins_badge'))}</span><button class="link-btn" type="button" data-nav="coins">${esc(t('coins_open'))} <span aria-hidden="true">→</span></button></span>
       </div>
-      <div class="coin-grid" role="list">${COIN_NUMS.map(coinCardHtml).join('')}</div>
+      <div class="coin-grid coin-grid-home">${COIN_NUMS.map((n) => coinCardHtml(n, { link: true })).join('')}</div>
       <p class="coins-status">${esc(t('coins_status'))}</p>
     </section>`;
   }
@@ -1926,7 +1813,7 @@
         <span class="vault-kicker">${esc(t('vault_kicker'))}</span>
         <h2 class="vault-title" id="vault-title">${esc(t('vault_title'))}</h2>
         <p class="vault-note">${esc(t('vault_note'))}</p>
-        <button class="btn btn-primary" type="button" data-nav="drop">${esc(labMode ? t('lab_sealed_go') : t('drop_btn_open'))} <span aria-hidden="true">→</span></button>
+        <button class="btn btn-primary" type="button" data-nav="feed" data-anchor="feed-tip">${esc(labMode ? t('lab_sealed_go') : t('tip_btn'))} <span aria-hidden="true">→</span></button>
       </div>
     </section>`;
   }
@@ -1946,6 +1833,7 @@
         <div>
           <div class="hero-kicker"><span class="tape">${esc(t('home_receipt_kicker'))}</span><span class="kicker-note">${esc(t('home_receipt_counter', { n: cases.length }))}</span></div>
           <h1 class="meme-h1" id="h-home">${esc(t('hero_receipt_h1'))}</h1>
+          <p class="home-deck">${esc(t('home_receipt_deck'))}</p>
         </div>
         <button class="btn btn-plain" type="button" data-nav="receipts">${esc(t('home_receipt_all'))} <span aria-hidden="true">→</span></button>
       </div>
@@ -2051,7 +1939,8 @@
         <li>${esc(t('feed_rule_2'))}</li>
         <li>${esc(t('feed_rule_3'))}</li>
       </ol>
-    </section>`;
+    </section>
+    ${feedTipHtml()}`;
   }
 
   /* ═════════════════════════ v4 LAB VIEW (sealed) ═════════════════════════ */
@@ -2067,108 +1956,53 @@
     ${vaultTeaserHtml(true)}`;
   }
 
-  /* ═════════════════════════ v4 DROP VIEW ═════════════════════════ */
-  const DROP_SEEDS = [
-    { id: 'seed-001', status: 'stamped', cat: 'absurd', titleKey: 'drop_row_001_t', descKey: 'drop_row_001_d', creditKey: 'drop_credit_seed', caseId: '001', link: 'https://x.com/memeiphq/status/2137721517995925577', date: '2026-12-29' },
-    { id: 'seed-002', status: 'review', cat: 'absurd', titleKey: 'drop_row_002_t', descKey: 'drop_row_002_d', creditKey: 'drop_credit_seed', caseId: '002', link: 'https://x.com/RealAlphaWhale/status/2137926969631339004', date: '2026-12-30' },
-    { id: 'seed-003', status: 'stamped', cat: 'absurd', titleKey: 'drop_row_003_t', descKey: 'drop_row_003_d', creditKey: 'drop_credit_seed', caseId: '003', link: 'https://x.com/Dionysus_crypto/status/2137895770908975167', date: '2026-12-30' },
-    { id: 'seed-004', status: 'rule', cat: 'absurd', titleKey: 'drop_row_004_t', descKey: 'drop_row_004_d', creditKey: 'drop_credit_rule', date: '—' },
-    { id: 'seed-005', status: 'stamped', cat: 'funny', titleKey: 'drop_row_005_sealed_t', descKey: 'drop_row_005_sealed_d', creditKey: 'drop_credit_lab', labChip: true, date: '2026-12-23' },
-  ];
+  /* ═════════════════════════ v4.2 COINS VIEW (6 upcoming originals · LOCKED) ═════════════════════════ */
+  function renderCoins() {
+    return `
+    <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('nav_coins'))}</span></nav>
+    <div class="view-head coins-head">
+      <div>
+        <div class="hero-kicker"><span class="tape">${esc(t('coins_tape'))}</span><span class="kicker-note">${esc(t('coins_badge'))}</span></div>
+        <h1 class="view-title coins-h1" id="h-coins">${esc(t('coins_title'))}</h1>
+        <p class="view-sub">${esc(t('coins_sub'))}</p>
+      </div>
+    </div>
+    <section class="coins-locked coins-page" aria-label="${esc(t('coins_aria'))}">
+      <div class="coin-grid" role="list">${COIN_NUMS.map((n) => coinCardHtml(n)).join('')}</div>
+      <p class="coins-status">${esc(t('coins_status'))}</p>
+      <div class="coins-follow">
+        <a class="btn btn-primary" href="${X_URL}" target="_blank" rel="noopener noreferrer">${X_SVG} ${esc(t('coins_follow_btn'))} ↗</a>
+        <p class="coins-follow-note">${esc(t('coins_follow_note'))}</p>
+      </div>
+    </section>`;
+  }
+
+  /* ═════════════════════════ v4.2 PRIVATE TIP (Feed → #feed-tip · no public queue) ═════════════════════════ */
+  function feedTipHtml() {
+    return `
+    <section class="panel feed-tip" id="feed-tip" aria-labelledby="feed-tip-title">
+      <div class="feed-tip-top">
+        <div class="feed-tip-copy">
+          <div class="hero-kicker"><span class="tape">${esc(t('tip_kicker'))}</span></div>
+          <h2 class="feed-tip-title" id="feed-tip-title">${esc(t('tip_title'))}</h2>
+          <p class="feed-tip-notice">${esc(t('tip_notice'))}</p>
+        </div>
+        <button class="btn btn-primary btn-big tip-open-btn" type="button" data-action="tip-open">${esc(t('tip_btn'))}</button>
+      </div>
+      <ol class="tip-steps">
+        <li class="tip-step"><span class="tip-step-no">01</span><p>${esc(t('tip_step_1'))}</p></li>
+        <li class="tip-step"><span class="tip-step-no">02</span><p>${esc(t('tip_step_2'))}</p></li>
+        <li class="tip-step"><span class="tip-step-no">03</span><p>${esc(t('tip_step_3'))}</p></li>
+      </ol>
+      <p class="tip-status" role="note"><b>${esc(t('tip_status_b'))}</b> ${esc(t('tip_status_s'))}</p>
+    </section>`;
+  }
+
   function catLabel(cat) {
     if (cat === 'absurd') return t('cat_absurd');
     if (cat === 'clean') return t('cat_clean');
     return t('cat_funny');
   }
-  function dropQueue() {
-    const q = storeGet(STORE.queue, []);
-    return Array.isArray(q) ? q.filter((x) => x && x.url && x.note) : [];
-  }
-  function saveDropQueue(q) { storeSet(STORE.queue, q.slice(0, 20)); }
-  function tipTemplate(cat, url, note, credit) {
-    return t('drop_my_share_text', { cat: catLabel(cat), note, url, credit: credit || t('drop_my_nocredit') });
-  }
-  function tipShareHref(tip) { return xIntent('@memeiphq ' + tipTemplate(tip.cat, tip.url, tip.note, tip.credit)); }
-  function dropRowHtml(row) {
-    const badgeKey = row.local ? 'drop_badge_local' : row.status === 'stamped' ? 'drop_badge_stamped' : row.status === 'rule' ? 'drop_badge_rule' : 'drop_badge_review';
-    const badgeCls = row.local ? 'stamp-local' : row.status === 'stamped' ? 'stamp-fact' : row.status === 'rule' ? 'stamp-rule' : 'stamp-review';
-    const links = [];
-    if (row.local) {
-      links.push(`<span class="drop-url mono">${esc(row.url)}</span>`);
-      links.push(`<a class="ext-link" href="${esc(tipShareHref(row))}" target="_blank" rel="noopener noreferrer">${esc(t('drop_my_share'))}</a>`);
-      links.push(`<button class="btn btn-sm" type="button" data-action="drop-queue-copy" data-id="${esc(row.id)}">${esc(t('drop_my_copy'))}</button>`);
-      links.push(`<button class="btn btn-sm" type="button" data-action="drop-queue-remove" data-id="${esc(row.id)}">${esc(t('drop_my_remove'))}</button>`);
-    } else {
-      if (row.link) links.push(`<a class="ext-link" href="${esc(safeUrl(row.link))}" target="_blank" rel="noopener noreferrer">${esc(t('drop_link'))}</a>`);
-      if (row.caseId) links.push(`<button class="ext-link" type="button" data-action="open-case" data-case="${esc(row.caseId)}">${esc(t('drop_open_case', { id: row.caseId }))}</button>`);
-      if (row.labChip) links.push(`<span class="chip">${esc(t('lab_sealed_title'))}</span>`);
-    }
-    return `<li class="drop-row${row.local ? ' is-local' : ''}${row.status === 'rule' ? ' is-rule' : ''}">
-      <div class="drop-row-badges"><span class="stamp ${badgeCls}">${esc(t(badgeKey))}</span><span class="chip">${esc(catLabel(row.cat))}</span><span class="case-date">${esc(row.date || '')}</span></div>
-      <h3 class="drop-row-title">${esc(row.title)}</h3>
-      ${row.desc ? `<p class="drop-row-desc">${esc(row.desc)}</p>` : ''}
-      <div class="drop-row-meta"><span class="muted small"><b>${esc(t('drop_credit'))}</b> ${esc(row.credit)}</span></div>
-      <div class="drop-row-links">${links.join('')}</div>
-    </li>`;
-  }
-  function renderDrop() {
-    const q = dropQueue();
-    const cats = [['all', t('drop_cat_all')], ['funny', t('cat_funny')], ['absurd', t('cat_absurd')], ['clean', t('cat_clean')]];
-    const sts = [['all', t('drop_st_all')], ['review', t('drop_st_review')], ['stamped', t('drop_st_stamped')], ['rule', t('drop_st_rule')]];
-    const catChips = cats.map(([k, label]) => `<button class="fchip drop-chip" type="button" id="dcat-${k}" data-dcat="${k}" aria-pressed="${state.dropCat === k}">${esc(label)}</button>`).join('');
-    const stChips = sts.map(([k, label]) => `<button class="fchip drop-chip" type="button" id="dst-${k}" data-dstatus="${k}" aria-pressed="${state.dropStatus === k}">${esc(label)}</button>`).join('');
-    const drafts = q.filter((d) => (state.dropCat === 'all' || d.cat === state.dropCat) && (state.dropStatus === 'all' || state.dropStatus === 'review'))
-      .map((d) => dropRowHtml({ id: d.id, local: true, cat: d.cat, title: d.note, desc: '', credit: d.credit || t('drop_my_nocredit'), date: d.at ? String(d.at).slice(0, 10) : '', url: d.url, _raw: d }));
-    const seeds = DROP_SEEDS.map((s) => {
-      return { id: s.id, status: s.status, cat: s.cat, title: t(s.titleKey), desc: t(s.descKey), credit: t(s.creditKey), caseId: s.caseId, link: s.link, labChip: s.labChip, date: s.date, local: false };
-    })
-      .filter((s) => (state.dropCat === 'all' || s.cat === state.dropCat) && (state.dropStatus === 'all' || s.status === state.dropStatus))
-      .map(dropRowHtml);
-    const rows = drafts.concat(seeds).join('');
-    const board = rows ? `<ul class="drop-board">${rows}</ul>` : `<p class="empty-state">${esc(t('drop_empty_cat'))}</p>`;
-    const queueHint = q.length ? '' : `<p class="drop-my-empty muted small">${esc(t('drop_my_empty'))}</p>`;
-    return `
-    <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('drop_crumb'))}</span></nav>
-    <div class="view-head drop-view-head">
-      <div>
-        <div class="hero-kicker"><span class="tape">${esc(t('drop_tape'))}</span><span class="kicker-note">${esc(t('drop_btn_note'))}</span></div>
-        <h1 class="view-title" id="h-drop">${esc(t('drop_title'))} <span class="tag tag-navy">${esc(t('drop_tag'))}</span></h1>
-        <p class="view-sub">${esc(t('drop_sub'))}</p>
-      </div>
-      <div class="view-actions">
-        <button class="btn btn-primary btn-big drop-open-btn" type="button" data-action="drop-open">${esc(t('drop_btn_open'))}</button>
-      </div>
-    </div>
-    <div class="drop-why">
-      <div class="drop-why-card"><b>${esc(t('why1_t'))}</b><span>${esc(t('why1_d'))}</span></div>
-      <div class="drop-why-card"><b>${esc(t('why2_t'))}</b><span>${esc(t('why2_d'))}</span></div>
-      <div class="drop-why-card"><b>${esc(t('why3_t'))}</b><span>${esc(t('why3_d'))}</span></div>
-    </div>
-    <ol class="drop-steps" aria-label="Drop → Verify → Stamp">
-      <li class="drop-step"><span class="drop-step-no">${esc(t('drop_step1_t'))}</span><p>${esc(t('drop_step1_d'))}</p></li>
-      <li class="drop-step"><span class="drop-step-no">${esc(t('drop_step2_t'))}</span><p>${esc(t('drop_step2_d'))}</p></li>
-      <li class="drop-step"><span class="drop-step-no">${esc(t('drop_step3_t'))}</span><p>${esc(t('drop_step3_d'))}</p></li>
-    </ol>
-    <p class="drop-legal" role="note"><b>${esc(t('drop_legal'))}</b> ${esc(t('drop_legal_2'))}</p>
-    <section class="panel drop-my" aria-labelledby="drop-my-title">
-      <div class="panel-head"><h2 class="panel-title" id="drop-my-title">${esc(t('drop_my_title'))} <small>${esc(t('drop_my_tag'))}</small></h2><span class="panel-tag">${esc(t('drop_local_only'))}</span></div>
-      <p class="muted small drop-my-note">${esc(t('drop_my_note'))}</p>
-      ${queueHint}
-      <p class="meme-feedback" id="drop-feedback" role="status" aria-live="polite"></p>
-    </section>
-    <section class="panel drop-board-panel" aria-labelledby="drop-board-title">
-      <div class="panel-head"><h2 class="panel-title" id="drop-board-title">${esc(t('drop_board_title'))} <small>${esc(t('drop_board_note'))}</small></h2><span class="panel-tag">${esc(t('drop_board_tag'))}</span></div>
-      <div class="drop-filters">
-        <div class="drop-filter-row"><span class="filter-label">${esc(t('drop_cat_label'))}</span><div class="fchips" role="group" aria-label="${esc(t('drop_cat_label'))}">${catChips}</div></div>
-        <div class="drop-filter-row"><span class="filter-label">${esc(t('drop_status_label'))}</span><div class="fchips" role="group" aria-label="${esc(t('drop_status_label'))}">${stChips}</div></div>
-      </div>
-      ${board}
-    </section>`;
-  }
-
-  /* ── drop form ── */
-  function dropFormVal(id) { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
-  function dropFormCat() { const el = document.querySelector('#drop-form input[name="drop-cat"]:checked'); return el ? el.value : 'funny'; }
   function hasPrivateDetails(text) {
     const s = String(text || '');
     if (/[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/.test(s)) return true;
@@ -2177,39 +2011,37 @@
     if (/\b\d{6}-\d{7}\b/.test(s)) return true;
     return false;
   }
-  function validateDrop() {
-    const url = dropFormVal('drop-url'); const note = dropFormVal('drop-note');
-    if (!/^https:\/\/\S{4,}$/i.test(url) || url.length > 400) return { ok: false, key: 'drop_err_url' };
-    if (note.length < 4) return { ok: false, key: 'drop_err_note' };
-    if (hasPrivateDetails(note) || hasPrivateDetails(url)) return { ok: false, key: 'drop_err_private' };
-    return { ok: true, url, note, cat: dropFormCat(), credit: dropFormVal('drop-credit').slice(0, 32) };
+  function tipFormVal(id) { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function tipFormCat() { const el = document.querySelector('#tip-form input[name="tip-cat"]:checked'); return el ? el.value : 'absurd'; }
+  function tipMemoText() {
+    const note = tipFormVal('tip-note'); const url = tipFormVal('tip-url'); const credit = tipFormVal('tip-contact');
+    return t('tip_memo_tpl', { cat: catLabel(tipFormCat()), note: note || '—', url: url || '—', credit: credit || t('drop_my_nocredit') });
   }
-  function setDropMessage(key, isErr) {
-    const err = $('#drop-err'); const fb = $('#drop-feedback');
+  function updateTipMemo() {
+    const el = $('#tip-memo'); if (el) el.value = tipMemoText();
+  }
+  function validateTip() {
+    const url = tipFormVal('tip-url'); const note = tipFormVal('tip-note');
+    if (url && (!/^https:\/\/\S{4,}$/i.test(url) || url.length > 400)) return { ok: false, key: 'tip_err_url' };
+    if (note.length < 4) return { ok: false, key: 'tip_err_note' };
+    if (hasPrivateDetails(note) || hasPrivateDetails(url) || hasPrivateDetails(tipFormVal('tip-contact'))) return { ok: false, key: 'tip_err_private' };
+    return { ok: true };
+  }
+  function setTipMessage(key, isErr) {
+    const err = $('#tip-err'); const fb = $('#tip-feedback');
     const msg = key ? t(key) : '';
-    if (err) { err.textContent = isErr ? msg : ''; }
-    if (fb) { fb.textContent = msg; fb.classList.toggle('is-err', !!isErr); }
+    if (err) err.textContent = isErr ? msg : '';
+    if (fb) { fb.textContent = msg; fb.classList.toggle('is-err', !!isErr); if (msg && !isErr) { try { fb.scrollIntoView({ block: 'nearest' }); } catch (e) { /* noop */ } } }
     if (msg) announce(msg);
   }
-  function updateDropIntent() {
-    const link = $('#drop-x-link'); if (!link) return;
-    const url = dropFormVal('drop-url'); const note = dropFormVal('drop-note'); const credit = dropFormVal('drop-credit'); const cat = dropFormCat();
-    link.href = xIntent('@memeiphq ' + tipTemplate(cat, url || 'https://', note || '—', credit));
-  }
-  function resetDropForm() {
-    const form = $('#drop-form'); if (!form) return;
-    form.reset();
-    const radio = form.querySelector('input[name="drop-cat"][value="funny"]'); if (radio) radio.checked = true;
-    setDropMessage('', false);
-    const err = $('#drop-err'); if (err) err.textContent = '';
-    const fb = $('#drop-feedback'); if (fb) { fb.textContent = ''; fb.classList.remove('is-err'); }
-    updateDropIntent();
-  }
-  function openDropDialog() {
-    const dlg = $('#drop-dialog'); if (!dlg) return;
-    resetDropForm();
+  function openTipDialog() {
+    const dlg = $('#tip-dialog'); if (!dlg) return;
+    const form = $('#tip-form'); if (form) form.reset();
+    const radio = form ? form.querySelector('input[name="tip-cat"][value="absurd"]') : null; if (radio) radio.checked = true;
+    setTipMessage('', false);
+    updateTipMemo();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    const url = $('#drop-url'); if (url) url.focus();
+    const note = $('#tip-note'); if (note) note.focus();
   }
 
   /* ═════════════════════════ WEATHER ═════════════════════════ */
@@ -2398,6 +2230,8 @@
       : '';
     const tabloid = c.tabloid ? caseTabloid(c) : '';
     const updLine = updateLineFor(c);
+    const dLang = state.lang !== 'en' && c['disclaimer_' + state.lang] ? state.lang : 'en';
+    const dText = dLang === 'en' ? (c.disclaimer || '') : c['disclaimer_' + dLang];
     return `
     <article class="case-card" id="case-${esc(c.id)}" tabindex="-1" aria-labelledby="case-h-${esc(c.id)}">
       <header class="case-head">
@@ -2440,7 +2274,7 @@
       </div>
       <footer class="case-foot">
         <div class="case-links">${links}${scanBtn}</div>
-        <p class="case-disclaimer" lang="en">${esc(c.disclaimer || '')}</p>
+        <p class="case-disclaimer" lang="${LANG_HTML[dLang]}">${esc(dText)}</p>
       </footer>
     </article>`;
   }
@@ -2574,7 +2408,7 @@
 
   /* ───────────── view rendering / navigation ───────────── */
   const VIEW_RENDERERS = {
-    home: renderHome, feed: renderFeed, receipts: renderReceipts, lab: renderLab, drop: renderDrop,
+    home: renderHome, feed: renderFeed, coins: renderCoins, receipts: renderReceipts, lab: renderLab,
     weather: renderWeather, ledger: renderLedger,
     coin1: renderCoin, coin2: renderCoin, coin3: renderCoin, coin4: renderCoin, coin5: renderCoin, coin6: renderCoin,
   };
@@ -2600,6 +2434,19 @@
     invalidateAll();
     if (!state.loaded) return;
     VIEWS.forEach((v) => { if (v === state.view || had.includes(v)) renderView(v, true); });
+  }
+
+  function scrollToId(id, focus) {
+    const el = document.getElementById(id); if (!el) return false;
+    try { el.scrollIntoView({ block: 'start', behavior: 'instant' }); } catch (e) { try { el.scrollIntoView({ block: 'start' }); } catch (e2) { /* noop */ } }
+    if (focus) {
+      const target = el.matches('h1, h2, h3, button, a, div[tabindex]') ? el : el.querySelector('h2, h3, h1, button, a');
+      if (target) {
+        if (!target.hasAttribute('tabindex') && !/^(BUTTON|A)$/.test(target.tagName)) target.setAttribute('tabindex', '-1');
+        try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) { /* noop */ } }
+      }
+    }
+    return true;
   }
 
   function setView(view, opts) {
@@ -2663,7 +2510,8 @@
       { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_ledger')} — ${t('l_title')}`, view: 'ledger', keys: 'ledger 원장 cost 비용 헌법 constitution jupiter lock public wallet 투명 账本 台帳' },
       { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_feed')} — THE FEED`, view: 'feed', keys: 'feed 피드 the feed lines links 소식 动态 フィード' },
       { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_lab')} — ${t('lab_sealed_title')}`, view: 'lab', keys: 'lab 짤 짤방 meme memes gallery 갤러리 hq mihq memeiphq lab 52 梗图 ミーム 画廊' },
-      { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_drop')} — DROP`, view: 'drop', keys: 'drop 제보 tip tips drop box 제보함 tip market 소재 投递 投遞 ネタ ドロップ' },
+      { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_coins')} — ${t('coins_title')}`, view: 'coins', keys: 'coins coin 코인 밈코인 memecoin coin series upcoming locked 6 공개 미정 币种 模因币 コイン ミームコイン locked coins' },
+      { type: 'page', typeLabel: t('tag_page'), label: `${t('tip_title')} — ${t('nav_feed')}`, view: 'feed', anchor: 'feed-tip', keys: 'private tip tips 제보 비공개 제보하기 submit tip feed tip 제보함 私密投递 投递 非公開 タレコミ ネタ' },
     ];
     COINS.forEach((c) => {
       items.push({
@@ -2765,11 +2613,17 @@
   function activateResult(r) {
     if (!r) return;
     if (r.type === 'info') { announce(r.label); closeSuggest(); return; }
-    if (r.type === 'coin') { announce(t('coin_announce', { n: r.n })); closeSuggest(); return; }
+    if (r.type === 'coin') {
+      announce(t('coin_announce', { n: r.n })); closeSuggest();
+      const input = $('#portal-search'); if (input) input.blur();
+      setView('coins', { focus: false });
+      scrollToId('coin-card-' + r.n, true);
+      return;
+    }
     closeSuggest();
     const input = $('#portal-search'); if (input) input.blur();
     if (r.type === 'case') { openCase(r.caseId); return; }
-    if (r.view) setView(r.view, { focus: false });
+    if (r.view) { setView(r.view, { focus: false }); if (r.anchor) scrollToId(r.anchor, true); }
   }
 
   function submitSearch() {
@@ -2913,6 +2767,7 @@
         e.preventDefault();
         closeDoorsMenu(false); closeDialogs(); closeSuggest();
         setView(navEl.dataset.nav, { focus: true });
+        if (navEl.dataset.anchor) scrollToId(navEl.dataset.anchor, true);
         return;
       }
       /* language */
@@ -2941,11 +2796,7 @@
       /* receipt filter chips */
       const fchip = e.target.closest('.fchip[data-filter]');
       if (fchip) { state.receiptFilter = fchip.dataset.filter; renderReceiptList(); return; }
-      /* v4: drop filters · ticker */
-      const dcat = e.target.closest('.drop-chip[data-dcat]');
-      if (dcat) { state.dropCat = dcat.dataset.dcat; renderView('drop', true); const el = $('#dcat-' + state.dropCat); if (el) el.focus(); return; }
-      const dst = e.target.closest('.drop-chip[data-dstatus]');
-      if (dst) { state.dropStatus = dst.dataset.dstatus; renderView('drop', true); const el = $('#dst-' + state.dropStatus); if (el) el.focus(); return; }
+      /* v4: ticker */
       if (e.target.closest('#ticker-pause')) { toggleTicker(); return; }
       /* weather live */
       if (e.target.closest('#weather-live-btn')) { fetchLiveWeather(); return; }
@@ -2984,40 +2835,17 @@
           showCopyFeedback(t('viz_download_done', { f: fn }), false);
           return;
         }
-        /* ── v4 actions ── */
+        /* ── v4.2 actions ── */
         if (a === 'coin-locked') { announce(t('coin_announce', { n: act.dataset.coin || '01' })); closeDoorsMenu(false); return; }
-        if (a === 'drop-open') { openDropDialog(); return; }
-        if (a === 'drop-copy') {
-          const v = validateDrop();
-          if (!v.ok) { setDropMessage(v.key, true); return; }
-          copyText(tipTemplate(v.cat, v.url, v.note, v.credit)).then((ok) => setDropMessage(ok ? 'drop_my_copied' : 'drop_my_copy_fail', !ok));
-          return;
-        }
-        if (a === 'drop-save') {
-          const v = validateDrop();
-          if (!v.ok) { setDropMessage(v.key, true); return; }
-          const q = dropQueue();
-          q.unshift({ id: 'q-' + Date.now().toString(36) + Math.floor(Math.random() * 1000), cat: v.cat, url: v.url, note: v.note, credit: v.credit, at: new Date().toISOString() });
-          saveDropQueue(q);
-          const dlg = $('#drop-dialog'); if (dlg && dlg.open) dlg.close();
-          if (state.view === 'drop') renderView('drop', true);
-          announce(t('drop_my_saved'));
-          return;
-        }
-        if (a === 'drop-queue-copy') {
-          const d = dropQueue().find((x) => x.id === act.dataset.id); if (!d) return;
-          copyText(tipTemplate(d.cat, d.url, d.note, d.credit)).then((ok) => {
-            const msg = t(ok ? 'drop_my_copied' : 'drop_my_copy_fail');
-            const fb = $('#drop-feedback'); if (fb) { fb.textContent = msg; fb.classList.toggle('is-err', !ok); }
-            announce(msg);
+        if (a === 'tip-open') { openTipDialog(); return; }
+        if (a === 'tip-copy') {
+          const v = validateTip();
+          if (!v.ok) { setTipMessage(v.key, true); return; }
+          updateTipMemo();
+          copyText(tipMemoText()).then((ok) => {
+            setTipMessage(ok ? 'tip_copied' : 'tip_copy_fail', !ok);
+            if (!ok) { const memo = $('#tip-memo'); if (memo) { memo.focus(); try { memo.select(); } catch (err) { /* noop */ } } }
           });
-          return;
-        }
-        if (a === 'drop-queue-remove') {
-          const q = dropQueue().filter((x) => x.id !== act.dataset.id);
-          saveDropQueue(q);
-          if (state.view === 'drop') renderView('drop', true);
-          announce(t('drop_my_removed'));
           return;
         }
       }
@@ -3026,7 +2854,7 @@
     });
 
     /* dialog backdrop closer */
-    ['lightbox', 'doors-sheet', 'shortcuts-dialog', 'drop-dialog'].forEach((id) => {
+    ['lightbox', 'doors-sheet', 'shortcuts-dialog', 'tip-dialog'].forEach((id) => {
       const dlg = document.getElementById(id);
       if (!dlg) return;
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
@@ -3103,20 +2931,26 @@
     /* receipt local search + form submit */
     document.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'receipt-search') { state.receiptQuery = e.target.value; renderReceiptList(); }
-      if (e.target && e.target.closest && e.target.closest('#drop-form')) { updateDropIntent(); const err = $('#drop-err'); if (err) err.textContent = ''; }
+      if (e.target && e.target.closest && e.target.closest('#tip-form') && e.target.id !== 'tip-memo') { updateTipMemo(); const err = $('#tip-err'); if (err) err.textContent = ''; }
     });
     document.addEventListener('change', (e) => {
       if (e.target && e.target.id === 'lang-select') { setLang(e.target.value); return; }
-      if (e.target && e.target.closest && e.target.closest('#drop-form')) { updateDropIntent(); const err = $('#drop-err'); if (err) err.textContent = ''; }
+      if (e.target && e.target.closest && e.target.closest('#tip-form')) { updateTipMemo(); const err = $('#tip-err'); if (err) err.textContent = ''; }
     });
     document.addEventListener('submit', (e) => {
       if (e.target && e.target.id === 'receipt-search-form') e.preventDefault();
-      if (e.target && e.target.id === 'drop-form') { e.preventDefault(); updateDropIntent(); }
+      if (e.target && e.target.id === 'tip-form') { e.preventDefault(); updateTipMemo(); }
     });
 
-    /* hash change */
+    /* hash change — legacy #drop and #feed-tip both open Feed → private tip */
     window.addEventListener('hashchange', () => {
       const v = (window.location.hash || '').replace('#', '');
+      if (v === 'drop' || v === 'feed-tip') {
+        if (state.view !== 'feed') setView('feed', { keepHash: true, focus: false });
+        scrollToId('feed-tip', true);
+        try { window.history.replaceState(null, '', '#feed'); } catch (e) { /* noop */ }
+        return;
+      }
       if (VIEWS.includes(v) && v !== state.view) setView(v, { keepHash: true, focus: false });
     });
   }
@@ -3173,8 +3007,10 @@
     renderChrome();
 
     const initial = (window.location.hash || '').replace('#', '');
-    const startView = VIEWS.includes(initial) ? initial : 'home';
+    const tipHash = initial === 'drop' || initial === 'feed-tip';
+    const startView = tipHash ? 'feed' : (VIEWS.includes(initial) ? initial : 'home');
     setView(startView, { keepHash: true, noScroll: true, focus: false });
+    if (tipHash) scrollToId('feed-tip', false);
     // make sure the home view is rendered (it may be off-screen) so switching back is instant
     renderView('home', false);
     updateNavCurrent();

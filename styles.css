@@ -687,7 +687,7 @@ html[data-lang="ko"] .view-title, html[data-lang="ko"] .door-title, html[data-la
 .m-tile { border: 2px solid var(--border); border-radius: 9px; background: var(--bg); padding: 8px 10px; min-width: 0; }
 .m-tile span { display: block; font-size: 0.6875rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .m-tile b { display: block; font-family: var(--mono); font-size: 1.0625rem; font-weight: 800; color: var(--strong); line-height: 1.25; letter-spacing: -0.02em; word-break: break-word; }
-.m-tile small { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.m-tile small { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; word-break: break-word; }
 
 .case-extra { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
 .timeline { margin-top: 4px; }
@@ -1523,7 +1523,7 @@ html[data-lang="ko"] .drop-why-card span { word-break: keep-all; }
 @media (max-width: 600px) {
   .meme-hero { padding-top: 12px; }
   .meme-hero-head { margin-bottom: 8px; gap: 4px; }
-  .meme-hero-head .hero-kicker { margin-bottom: 6px; }
+  .meme-hero-head .hero-kicker { margin-bottom: 10px; }
   .meme-hero-head .kicker-note { display: none; }
   .meme-h1 { font-size: 1.75rem; }
   .meme-hero-head .btn-plain { display: none; }
@@ -1643,4 +1643,75 @@ html[data-theme="dark"] .coin-badge { background: #03080E; color: #FFD400; borde
   .masthead-tools { gap: 4px; }
   .lang-select { max-width: 84px; padding-left: 4px; font-size: 0.75rem; }
   .theme-btn { min-width: 44px; padding: 0 4px; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   v4.2 — independent COINS tab (6 upcoming originals · LOCKED) ·
+   PRIVATE TIP at the bottom of THE FEED (no public pending queue)
+   ══════════════════════════════════════════════════════════════════ */
+.sec-head-tools { display: inline-flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+
+/* home coin cards are buttons → Coins view */
+button.coin-card { width: 100%; padding: 0; font-family: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform 0.1s, box-shadow 0.1s; }
+button.coin-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow-color); }
+button.coin-card:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--shadow-color); }
+
+/* Coins view head */
+.coins-head { align-items: flex-start; }
+.coins-h1 { display: block; font-size: clamp(1.5rem, 1rem + 1.9vw, 2.25rem); line-height: 1.14; }
+.coins-page.coins-locked { margin-top: 4px; }
+
+/* Feed → private tip section (bottom of Feed) */
+.feed-tip { margin-top: 22px; border-width: 3px; }
+.feed-tip-top { display: flex; align-items: center; justify-content: space-between; gap: 16px 22px; flex-wrap: wrap; }
+.feed-tip-copy { min-width: 0; flex: 1 1 260px; }
+.feed-tip-copy .hero-kicker { margin-bottom: 14px; }
+.feed-tip-title { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); line-height: 1.12; color: var(--strong); }
+.feed-tip-notice { margin-top: 8px; font-size: 0.9375rem; font-weight: 700; color: var(--body); line-height: 1.6; max-width: 64ch; }
+.tip-open-btn { flex: none; }
+.tip-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 12px; }
+.tip-step { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface-2); padding: 10px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.tip-step-no { display: inline-block; background: var(--yellow); color: var(--on-yellow); border: 2px solid var(--border); font-family: var(--mono); font-size: 0.75rem; font-weight: 900; letter-spacing: 0.05em; padding: 1px 7px; border-radius: 5px; }
+.tip-step p { font-size: 0.8125rem; color: var(--body); line-height: 1.55; }
+.tip-status { border: 2px solid var(--border); border-radius: 10px; background: var(--amber-bg); color: var(--on-yellow); padding: 10px 12px; font-size: 0.8125rem; line-height: 1.55; box-shadow: var(--shadow-sm); }
+.tip-status b { font-weight: 900; }
+
+/* private tip dialog (reuses .drop-dialog / .drop-inner / .drop-input shell) */
+.tip-channel { border: 2px solid var(--border); border-radius: 10px; background: var(--amber-bg); color: var(--on-yellow); padding: 9px 12px; font-size: 0.8125rem; line-height: 1.55; margin-bottom: 8px; }
+.tip-channel b { font-weight: 900; }
+.tip-memo { min-height: 96px; background: var(--bg); font-family: var(--mono); font-size: 0.8125rem; color: var(--ink); line-height: 1.5; }
+
+@media (max-width: 899px) {
+  .tip-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .feed-tip-top { flex-direction: column; align-items: stretch; }
+  .feed-tip-copy { flex: 0 0 auto; }
+  .tip-open-btn { width: 100%; }
+  .coins-h1 { font-size: 1.5rem; }
+}
+html[lang="zh-Hans"] .feed-tip-title, html[lang="ja"] .feed-tip-title,
+html[lang="zh-Hans"] .feed-tip-notice, html[lang="ja"] .feed-tip-notice,
+html[lang="zh-Hans"] .tip-step p, html[lang="ja"] .tip-step p,
+html[lang="zh-Hans"] .tip-status, html[lang="ja"] .tip-status,
+html[lang="zh-Hans"] .tip-channel, html[lang="ja"] .tip-channel { line-break: strict; overflow-wrap: break-word; }
+#feed-tip, #view-coins .coin-card { scroll-margin-top: 76px; }
+@media (max-width: 899px) { #feed-tip, #view-coins .coin-card { scroll-margin-top: 12px; } }
+
+/* ══════════════════════════════════════════════════════════════════
+   v4.2 FINAL — pre-deploy P0+P1 fixes
+   ══════════════════════════════════════════════════════════════════ */
+.home-deck { margin-top: 8px; font-size: 0.9375rem; font-weight: 700; color: var(--body); line-height: 1.55; max-width: 62ch; }
+.coins-follow { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.coins-follow .btn { gap: 8px; }
+.coins-follow .x-ico { flex: none; }
+.coins-follow-note { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+.doors-menu .door-sep { height: 0; margin: 5px 4px; border-top: 2px dashed var(--line); list-style: none; }
+@media (max-width: 600px) {
+  .home-deck { margin-top: 6px; font-size: 0.875rem; }
+  .coins-follow .btn { width: 100%; justify-content: center; text-align: center; }
+}
+@media (max-width: 359px) {
+  .brand-text { display: none; }
 }

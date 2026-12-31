@@ -1,7 +1,7 @@
 {
   "name": "MEMEIPHQ — MIHQ HUB",
   "short_name": "MIHQ HUB",
-  "description": "Today's receipt, PROMISE vs CHAIN receipts, the feed, a vault of 52 stamped memes, and a tip drop box that verifies before it publishes. $0/day.",
+  "description": "Today's receipt, PROMISE vs CHAIN receipts, the feed, 6 upcoming MIHQ coins (locked · date TBD), a vault of 52 stamped memes, and a private tip line. $0/day.",
   "id": "./",
   "start_url": "./?utm_source=pwa",
   "scope": "./",
@@ -51,10 +51,10 @@
       ]
     },
     {
-      "name": "DROP",
-      "short_name": "Drop",
-      "description": "The MIHQ tip market — drop a public link, MIHQ verifies it",
-      "url": "./#drop",
+      "name": "Coins — MIHQ Memecoin Series",
+      "short_name": "Coins",
+      "description": "6 upcoming MIHQ originals — locked, release date TBD",
+      "url": "./#coins",
       "icons": [
         {
           "src": "assets/icon-192.png",

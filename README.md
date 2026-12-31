@@ -1,14 +1,15 @@
-# MEMEIPHQ — MIHQ HUB · 클린 배포본 (v4 public)
+# MEMEIPHQ — MIHQ HUB · 클린 배포본 (v4.2 public)
 
 `@memeiphq` 단일 허브 정적 사이트의 **외부 배포용 클린 빌드**입니다.
 서버 0 · 빌드 0 · 추적 0 · 로그인 0 · 댓글 0 · 운영비 **$0.00/day**.
 
 ## 이 폴더에 담긴 것
 
-- **홈**: `TODAY'S RECEIPT` 히어로(실측 영수증 `#001`~`#003`, `#002 $SPUNK VERIFIED` 포함) → `52 MEMES IN THE VAULT` 봉인 티저 → `THE FEED` 3줄 → `PARTICIPATE` → `6 COINS LOCKED · DATE TBD` 자물쇠 카드 6장 → `MIHQ WEATHER`·`TRANSPARENT LEDGER` 미니 카드
+- **홈**: `TODAY'S RECEIPT` 히어로(실측 영수증 `#001`~`#003`, `#002 $SPUNK VERIFIED` 포함) → `52 MEMES IN THE VAULT` 봉인 티저 → `THE FEED` 3줄 → `PARTICIPATE` → `MIHQ MEMECOIN SERIES` 자물쇠 카드 6장(클릭 시 `Coins` 탭으로 이동) → `MIHQ WEATHER`·`TRANSPARENT LEDGER` 미니 카드
+- **`Coins` 독립 탭 (v4.2)**: 데스크톱 상단 내비 `Home · Feed · Coins · Receipts · Lab · Doors ▾`, 모바일 하단 5칸 `Home · Feed · Coins · Lab · More`. 뷰 제목 `MIHQ Memecoin Series — 6 Upcoming Originals` 아래 대각선 크림 빗금 `LOCKED` 카드 6장(`COIN #01~#06` · `Release date: TBD` · 실루엣 0 · 힌트 0 · 티커 0).
 - **MIHQ LAB**: `MIHQ LAB · SEALED` 봉인 안내만 표시 (짤 이미지·메타데이터 파일은 이 빌드에 포함되지 않음)
-- **코인 페이지**: `COIN #01`~`COIN #06` — `LOCKED` · `Release date: TBD` 페이지만 존재
-- **`DROP` 소재 제보 시장**: `Drop → Verify → Stamp` 3단계, 법적 배지, X 인텐트 링크, 기기 로컬 대기열
+- **코인 상세 페이지**: `#coin1`~`#coin6` — `COIN #01`~`#06` `LOCKED` · `Release date: TBD` 페이지만 존재(직접 링크용, 내비에서는 `Coins` 탭으로 통합)
+- **비공개 제보 (v4.2 · `THE FEED` 맨 아래 `#feed-tip`)**: `+ 비공개 제보하기` 섹션 → 제보 폼 → 비공개 메모 복사 + X `@memeiphq` DM 링크. 공개 제보 대기 목록·공개 트윗 인텐트 없음(정적 페이지라 서버 전송 없음). 옛 `DROP` 뷰·기기 로컬 대기열은 제거.
 - **`MIHQ WEATHER`** 일일 마켓 날씨 보드(무료 공개 API) · **`TRANSPARENT LEDGER`** · **`THE FEED`**
 - **4개국어** `EN | KR | 中文 | 日本語` · **라이트 / 다크** 모드
 
@@ -21,8 +22,10 @@ python3 -m http.server 8000
 # http://localhost:8000/?lang=ko    → 한국어
 # http://localhost:8000/?lang=zh    → 中文(简体)
 # http://localhost:8000/?lang=ja    → 日本語
+# http://localhost:8000/#coins      → Coins (6 upcoming originals)
+# http://localhost:8000/#feed       → THE FEED (맨 아래 #feed-tip 비공개 제보)
+# http://localhost:8000/#drop       → 옛 DROP 링크 → THE FEED #feed-tip 으로 리다이렉트
 # http://localhost:8000/#lab        → MIHQ LAB (SEALED)
-# http://localhost:8000/#drop       → DROP
 # http://localhost:8000/#weather    → MIHQ WEATHER
 ```
 
@@ -32,10 +35,10 @@ python3 -m http.server 8000
 
 ```
 site_memeiphq_v4_public/
-├─ index.html                    # 셸 + CSP + OG/Twitter + manifest + 티커 + 라이트박스/드롭/단축키 dialog
+├─ index.html                    # 셸 + CSP + OG/Twitter + manifest + 티커 + 라이트박스/비공개 제보/단축키 dialog
 ├─ theme-init.js                 # 페인트 전 테마 결정 (hq_v4_theme → OS → light)
-├─ styles.css                    # 토큰/컴포넌트 + 타블로이드 스탬프·티커·봉인 코인 카드·드롭
-├─ app.js                        # 렌더러 (홈·Feed·Receipts·Lab 봉인·Drop·Weather·Ledger·COIN #01~#06)
+├─ styles.css                    # 토큰/컴포넌트 + 타블로이드 스탬프·티커·봉인 코인 카드·비공개 제보
+├─ app.js                        # 렌더러 (홈·Feed+비공개 제보·Coins·Receipts·Lab 봉인·Weather·Ledger·COIN #01~#06)
 ├─ manifest.webmanifest · robots.txt · sitemap.xml
 ├─ data/
 │  ├─ config.json                # LAB_PUBLIC_OPEN (false 고정 · 발행 전 잠금 스위치)
@@ -46,7 +49,7 @@ site_memeiphq_v4_public/
 │  ├─ fonts/ · hq_logo · hq_stamp · favicon/앱 아이콘 · og_image
 │  └─ receipt_001.webp ~ receipt_003.webp
 ├─ scripts/snapshot_weather.py   # 날씨 스냅샷 로컬 스크립트 (stdlib, $0)
-├─ .github/workflows/snapshot.yml # 하루 2회 스냅샷 템플릿 (미등록)
+├─ .github/workflows/snapshot.yml.example # 하루 2회 스냅샷 템플릿 (미등록 — .example 확장자라 GitHub Actions가 실행하지 않음)
 └─ README.md
 ```
 
@@ -63,7 +66,7 @@ site_memeiphq_v4_public/
    - `robots.txt`: `Sitemap:` · `sitemap.xml`: `<loc>`
 2. **정적 호스팅**: GitHub Pages / Cloudflare Pages 무료 티어. `manifest.webmanifest`가 `application/manifest+json`으로 서빙되는지 확인.
 3. **OG 실측**: 배포 후 X Card Validator에서 `og_image.png`·제목·설명 확인.
-4. **스냅샷 워크플로**: `.github/workflows/snapshot.yml`을 저장소 `.github/workflows/`에 올리면 하루 2회(00:00·14:00 UTC) 날씨 스냅샷을 커밋합니다. (미등록)
+4. **스냅샷 워크플로**: `.github/workflows/snapshot.yml.example`은 미등록 템플릿입니다. 실제로 돌리려면 `.yml`로 이름을 바꿔 저장소 `.github/workflows/`에 올리면 하루 2회(00:00·14:00 UTC) 날씨 스냅샷을 커밋합니다. (미등록)
 
 ## 동작 메모
 
