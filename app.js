@@ -3,7 +3,7 @@
    - TODAY'S RECEIPT hero (PROMISE vs CHAIN) + THE FEED + PRIVATE TIP (#feed-tip)
    - 52 MEMES IN THE VAULT teaser · MIHQ LAB · SEALED (no meme files shipped)
    - COINS tab: 6 LOCKED coin cards (COIN #01–#06 · Release date: TBD)
-   - MIHQ WEATHER board · TRANSPARENT LEDGER · 24H SCOREBOARD · v4.3
+   - MIHQ WEATHER board · TRANSPARENT LEDGER · 24H SCOREBOARD · v4.4
    - 4 languages EN · KR · 中文 · 日本語 · Light | Dark · strict CSP · XSS guards
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -107,6 +107,9 @@
   "def_sub": "how the numbers are made",
   "def_title": "Definition",
   "def_window": "Window",
+  "desk_grade_on": "{d} {t} — {id} graded",
+  "desk_grade_tonight": "Tonight {t} — {id} graded",
+  "desk_grade_tomorrow": "Tomorrow {t} — {id} graded",
   "doc_desc": "MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, 6 upcoming locked coins, and a private tip line that verifies before it publishes. No price predictions — stats only.",
   "doc_title": "MEMEIPHQ — MIHQ HUB · today’s receipt, the feed, coins & private tips",
   "doors_sheet_title": "More",
@@ -266,7 +269,8 @@
   "st_verified": "VERIFIED",
   "st_vol": "Median 24h volume",
   "st_vol_sub": "24h volume · median",
-  "status_doors_sealed": "6 COINS LOCKED · DATE TBD",
+  "status_next": "NEXT · 09:00 KST SCOREBOARD",
+  "status_today": "TODAY · #002 $SPUNK 0.64% OF TARGET",
   "sum_median": "median FDV",
   "sum_nocalls": "no price calls",
   "sum_pools": "{n} new Solana pools",
@@ -438,6 +442,9 @@
   "def_sub": "숫자가 만들어지는 방식",
   "def_title": "정의",
   "def_window": "창",
+  "desk_grade_on": "{d} {t} — {id} 채점",
+  "desk_grade_tonight": "오늘 {t} — {id} 채점",
+  "desk_grade_tomorrow": "내일 {t} — {id} 채점",
   "doc_desc": "MEMEIPHQ MIHQ 허브 — 짤 타블로이드 데스크, PROMISE vs CHAIN 영수증 DB, 자기 예보를 스스로 채점하는 $0/day 기상청, 도장 찍은 짤 52장, 준비 중인 밈코인 6종, 비공개로 검수하는 제보 창구. 가격 예측은 없습니다 — 숫자만.",
   "doc_title": "MEMEIPHQ — MIHQ 허브 · 오늘의 영수증, 피드, 코인 & 비공개 제보",
   "doors_sheet_title": "더보기",
@@ -597,7 +604,8 @@
   "st_verified": "검증됨",
   "st_vol": "거래량 중앙값",
   "st_vol_sub": "24h 거래량 · 중앙값",
-  "status_doors_sealed": "코인 6종 잠김 · 공개일 미정",
+  "status_next": "다음 · 09:00 KST 성적표",
+  "status_today": "오늘 · #002 $SPUNK 목표의 0.64%",
   "sum_median": "FDV 중앙값",
   "sum_nocalls": "가격 예측 없음",
   "sum_pools": "솔라나 신규 풀 {n}개",
@@ -769,6 +777,9 @@
   "def_sub": "数字是怎么算出来的",
   "def_title": "定义",
   "def_window": "窗口",
+  "desk_grade_on": "{d} {t} — {id} 打分",
+  "desk_grade_tonight": "今晚 {t} — {id} 打分",
+  "desk_grade_tomorrow": "明晚 {t} — {id} 打分",
   "doc_desc": "MEMEIPHQ · MIHQ HUB — 梗图小报编辑部、PROMISE vs CHAIN 收据数据库、给自己预测打分的 $0/天 气象站、52 张盖章梗图、6 款即将推出的锁定币种，以及私下核实后再发布的私密投递通道。不做价格预测——只给数字。",
   "doc_title": "MEMEIPHQ — MIHQ HUB · 今日收据、动态、币种与私密投递",
   "doors_sheet_title": "更多",
@@ -928,7 +939,8 @@
   "st_verified": "已核实",
   "st_vol": "24h 成交额中位数",
   "st_vol_sub": "24h 成交额 · 中位数",
-  "status_doors_sealed": "6枚币种已锁定 · 发布日期待定",
+  "status_next": "下次 · 09:00 KST 成绩单",
+  "status_today": "今日 · #002 $SPUNK 目标的 0.64%",
   "sum_median": "FDV 中位数",
   "sum_nocalls": "不做价格预测",
   "sum_pools": "Solana 新池 {n} 个",
@@ -1100,6 +1112,9 @@
   "def_sub": "数字の作り方",
   "def_title": "定義",
   "def_window": "窓",
+  "desk_grade_on": "{d} {t} — {id} 採点",
+  "desk_grade_tonight": "今夜 {t} — {id} 採点",
+  "desk_grade_tomorrow": "明日 {t} — {id} 採点",
   "doc_desc": "MEMEIPHQ · MIHQ HUB — ミームのタブロイド編集部、PROMISE vs CHAIN 領収書DB、自分の予報を自分で採点する $0/日の気象観測所、スタンプ入りミーム52枚、発売予定のロック済みコイン6種、そして非公開で検証してから公開するタレコミ窓口。価格予測はありません — 数字だけ。",
   "doc_title": "MEMEIPHQ — MIHQ HUB · 今日の領収書、フィード、コイン、非公開タレコミ",
   "doors_sheet_title": "その他",
@@ -1259,7 +1274,8 @@
   "st_verified": "検証済み",
   "st_vol": "24h出来高 中央値",
   "st_vol_sub": "24h出来高 · 中央値",
-  "status_doors_sealed": "6コイン ロック中 · 公開日未定",
+  "status_next": "次回 · 09:00 KST 成績表",
+  "status_today": "今日 · #002 $SPUNK 目標の0.64%",
   "sum_median": "FDV中央値",
   "sum_nocalls": "価格予測なし",
   "sum_pools": "Solana 新規プール {n}件",
@@ -1394,8 +1410,7 @@
   function tagLabel(tag) { const k = 'r_stamp_' + String(tag || '').toLowerCase(); const v = t(k); return v === k ? tag : v; }
   function statusLabel(s) { const k = 'st_' + String(s || '').toLowerCase(); const v = t(k); return v === k ? s : v; }
   function updateStatusBar() {
-    const el = document.querySelector('.topbar-left [data-i18n="status_doors_sealed"]');
-    if (el) el.textContent = t('status_doors_sealed');
+    $$('.topbar-left [data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   }
 
   function storeGet(key, fallback) {
@@ -1526,6 +1541,25 @@
       .filter((f) => f.grade && f.grade !== 'OPEN')
       .sort((a, b) => String(a.graded_at || '').localeCompare(String(b.graded_at || '')));
     return graded.length ? graded[graded.length - 1] : null;
+  }
+
+  /* next OPEN weather forecast → one line for the home weather card ("Tonight 23:00 — F-002 graded") */
+  function nextGradingLine() {
+    const open = ((state.weather && state.weather.forecasts) || [])
+      .filter((f) => f && f.grade === 'OPEN' && f.graded_at)
+      .sort((a, b) => String(a.graded_at).localeCompare(String(b.graded_at)));
+    if (!open.length) return '';
+    const fc = open[0];
+    const d = new Date(fc.graded_at);
+    if (isNaN(d.getTime())) return '';
+    const p = kstParts(d);
+    const now = kstParts(new Date());
+    const hm = `${p.hour}:${p.minute}`;
+    const dayDiff = Math.round((Date.UTC(+p.year, +p.month - 1, +p.day) - Date.UTC(+now.year, +now.month - 1, +now.day)) / 86400000);
+    if (dayDiff < 0) return '';
+    if (dayDiff === 0) return t('desk_grade_tonight', { t: hm, id: fc.id });
+    if (dayDiff === 1) return t('desk_grade_tomorrow', { t: hm, id: fc.id });
+    return t('desk_grade_on', { d: `${+p.month}/${+p.day}`, t: hm, id: fc.id });
   }
 
   /* ───────────── coin menu / sheet / footer ───────────── */
@@ -1690,7 +1724,7 @@
     const out = JSON.parse(JSON.stringify(state.weather || {}));
     out.snapshots = weatherSnapshotsAsc();
     out.exported_at = new Date().toISOString();
-    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.3';
+    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.4';
     return JSON.stringify(out, null, 2) + '\n';
   }
   function downloadText(filename, mime, text) {
@@ -1897,6 +1931,7 @@
     const c = todaysReceipt();
     const feedItems = ((state.feed && state.feed.items) || []).slice(0, 3);
     const briefLang = LANG_HTML[state.lang];
+    const nextGrade = nextGradingLine();
 
     const sealedHeroHtml = `
     <section class="receipt-feature receipt-hero" aria-labelledby="h-home">
@@ -1950,6 +1985,7 @@
           ${sparklineHtml(weatherSeries())}
         </div>
         <div class="side-grade">${gradeHtml}</div>
+        ${nextGrade ? `<p class="desk-next-grade">${esc(nextGrade)}</p>` : ''}
         <button class="btn" type="button" data-nav="weather">${esc(t('open_weather'))} <span aria-hidden="true">→</span></button>
       </section>
       <section class="desk-card desk-ledger" aria-labelledby="desk-l-title">

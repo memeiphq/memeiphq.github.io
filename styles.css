@@ -166,8 +166,10 @@ main:focus, h1:focus, article:focus { outline: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 36px;
 }
-.topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .topbar-left strong { letter-spacing: 0.04em; }
+.topbar-today { color: var(--yellow); }
+.topbar-next { color: var(--cream); font-weight: 700; }
 .topbar .sep { opacity: 0.55; }
 .topbar-right { white-space: nowrap; color: var(--on-dark-muted); }
 
@@ -1197,6 +1199,9 @@ progress.cbar-red::-moz-progress-bar { background: var(--red-solid); }
   .topbar-in { font-size: 0.625rem; }
   .topbar-right { gap: 4px; }
   .topbar-left span:last-child { display: none; }
+  .topbar-right #clock { display: none; }
+  .topbar-left strong.topbar-today { letter-spacing: 0.01em; }
+  .topbar-next { flex: 1 0 100%; padding-left: 13px; box-sizing: border-box; }
 }
 
 .copy-proxy { position: fixed; left: -9999px; top: 0; opacity: 0; pointer-events: none; }
@@ -1356,6 +1361,7 @@ html[data-theme="dark"] .meme-h1 { background: none; color: var(--yellow); paddi
   padding: 14px 18px 16px; min-width: 0; display: flex; flex-direction: column; gap: 8px;
 }
 .desk-card .sec-head { margin: 0 0 2px; }
+.desk-next-grade { margin: 0; padding-left: 8px; border-left: 4px solid var(--yellow); font-size: 0.8125rem; font-weight: 800; color: var(--strong); line-height: 1.35; }
 .desk-w-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
 .desk-big { display: flex; flex-direction: column; }
 .desk-big b { font-family: var(--mono); font-size: 2rem; font-weight: 800; color: var(--strong); line-height: 1; letter-spacing: -0.03em; }

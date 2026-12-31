@@ -1,4 +1,4 @@
-# MEMEIPHQ — MIHQ HUB · 클린 배포본 (v4.3 public)
+# MEMEIPHQ — MIHQ HUB · 클린 배포본 (v4.4 public)
 
 `@memeiphq` 단일 허브 정적 사이트의 **외부 배포용 클린 빌드**입니다.
 서버 0 · 빌드 0 · 추적 0 · 로그인 0 · 댓글 0 · 운영비 **$0.00/day**.
@@ -12,6 +12,7 @@
 - **비공개 제보 (v4.2 · `THE FEED` 맨 아래 `#feed-tip`)**: `+ 비공개 제보하기` 섹션 → 제보 폼 → 비공개 메모 복사 + X `@memeiphq` DM 링크. 공개 제보 대기 목록·공개 트윗 인텐트 없음(정적 페이지라 서버 전송 없음). 옛 `DROP` 뷰·기기 로컬 대기열은 제거.
 - **`24H SCOREBOARD` (v4.3)**: `data/scoreboard.json`의 `rows`(티커 · 고점 대비 % · 현재 시총)를 홈 카드로 렌더. 기준은 매일 09:00 KST 고정 스냅샷(`meta.reference_time_kst`)이고, 첫 회차처럼 09:00이 아닌 실측 시각은 `meta.as_of_kst`·`meta.first_round`로 정직하게 표기한다. 각 행의 선택 필드 `promo_capture`(같은 사이트 상대경로 `assets/scoreboard/…`만 허용 · 외부 URL은 CSP로 차단)와 `promo_note`(홍보 원글 1줄 요약)가 있으면 그 행 아래에 홍보 원글 캡처가 붙고, 비어 있으면 그 칸이 자동으로 숨는다. 사실·공익 목적 면책 1줄(4개국어) 포함.
 - **`MIHQ WEATHER`** 일일 마켓 날씨 보드(무료 공개 API) · **`TRANSPARENT LEDGER`** · **`THE FEED`**
+- **맨 윗줄 · 공유 카드 · 정합성 (v4.4)**: topbar 첫 줄은 `TODAY · #002 $SPUNK 0.64% OF TARGET` + `NEXT · 09:00 KST SCOREBOARD`(4개국어, 모바일에서는 시계를 숨겨 2줄로 깔끔하게), 홈 `MIHQ WEATHER` 카드에 다음 채점 시각 1줄(`Tonight 23:00 — F-002 graded`, `data/weather_history.json`의 OPEN 예보 `graded_at`에서 자동 계산). `assets/og_image.png`(1200×630)는 `02` MIHQ 2단 원형 배지 + `434,260 followers · 57 likes · 0.013%` + `memeiphq.github.io` 고대비 공유 카드이고 `og:title`·`og:description`·`og:image:alt`·`twitter:image:alt`도 같은 문구. `#002` 머리 숫자는 `77 likes · 18,588 views (as of 12/31 08:39 KST; 57 likes at posting)`로 최신 실측 반영, `THE FEED` F1은 `4 other accounts`로 통일.
 - **4개국어** `EN | KR | 中文 | 日本語` · **라이트 / 다크** 모드
 
 ## 로컬에서 보기
