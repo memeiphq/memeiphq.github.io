@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "series": "THE FEED",
+    "version": 4,
+    "updated_at": "2026-12-31T08:40:00+09:00",
+    "note": "Links only — no images copied. FACT = numbers measured from public sources. JOKE = our own joke, not news. No real politicians, no personal data. Localised: EN / KO / ZH-Hans / JA (tags shown in the reader's language).",
+    "rules": [
+      "No shilling. No bots. Numbers only.",
+      "Link the original post. Nobody has to take our word for it.",
+      "If we got a number wrong, tell us on X — corrections get a date."
+    ]
+  },
+  "items": [
+    {
+      "id": "F1",
+      "tag": "FACT",
+      "date": "2026-12-30",
+      "source": "@RealAlphaWhale · X",
+      "en": "A 1000x “INSIDER LAUNCH” post from a 434,260-follower account collected 57 likes. The same template appeared on at least five other accounts.",
+      "ko": "팔로워 434,260 계정의 1000배 “INSIDER LAUNCH” 게시물, 좋아요는 57개. 같은 문구가 최소 5개 계정에서 확인됐다.",
+      "url": "https://x.com/RealAlphaWhale/status/2137926969631339004",
+      "link_label": "Original post",
+      "case": "002",
+      "zh": "一个粉丝 434,260 的账号发布 1000x“INSIDER LAUNCH”帖子，只拿到 57 个赞。同样的模板至少出现在另外五个账号上。",
+      "ja": "フォロワー434,260のアカウントによる1000倍「INSIDER LAUNCH」投稿のいいねは57。同じテンプレートが少なくとも5つの別アカウントにも現れた。",
+      "link_label_ko": "원문 게시물",
+      "link_label_zh": "原帖",
+      "link_label_ja": "元の投稿"
+    },
+    {
+      "id": "F2",
+      "tag": "FACT",
+      "date": "2026-12-29",
+      "source": "@Dionysus_crypto · X",
+      "en": "A thread naming three wallets and their near-identical buy sizes drew 7,431 views. Balances were re-read on-chain the next day: 0.001–0.003 SOL each.",
+      "ko": "지갑 3개와 거의 같은 매수 크기를 적은 스레드가 7,431뷰. 다음 날 온체인에서 다시 읽은 잔고는 각각 0.001~0.003 SOL.",
+      "url": "https://x.com/Dionysus_crypto/status/2137895770908975167",
+      "link_label": "Original thread",
+      "case": "003",
+      "zh": "一条点名三个钱包、指出其买入规模几乎相同的长帖获得 7,431 次浏览。次日链上重新读取余额：每个仅 0.001–0.003 SOL。",
+      "ja": "3つのウォレットとほぼ同じ購入サイズを挙げたスレッドは7,431ビュー。翌日オンチェーンで残高を読み直すと、各0.001–0.003 SOLだった。",
+      "link_label_ko": "원문 스레드",
+      "link_label_zh": "原帖",
+      "link_label_ja": "元のスレッド"
+    },
+    {
+      "id": "F3",
+      "tag": "JOKE",
+      "date": "2026-12-29",
+      "source": "@memeiphq · X",
+      "en": "Four promises. Seven hours. One receipt. The chain does not do PR.",
+      "ko": "약속 넷, 7시간, 영수증 하나. 체인은 홍보를 해 주지 않는다.",
+      "url": "https://x.com/memeiphq/status/2137721517995925577",
+      "link_label": "MEMEIPHQ post",
+      "case": "001",
+      "zh": "四个承诺，七小时，一张收据。链上不做公关。",
+      "ja": "約束四つ、7時間、領収書一枚。チェーンは広報をしてくれない。",
+      "link_label_ko": "MEMEIPHQ 게시글",
+      "link_label_zh": "MEMEIPHQ 帖子",
+      "link_label_ja": "MEMEIPHQの投稿"
+    }
+  ]
+}

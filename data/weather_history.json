@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "series": "MIHQ WEATHER",
+    "version": 1,
+    "unit": "Solana new pools (GeckoTerminal new_pools, pages 1-3 = 60 pools) + DexScreener public API",
+    "definition": {
+      "sample": "First 3 pages of GeckoTerminal /networks/solana/new_pools (20 pools per page, 60 pools total).",
+      "window_seconds": "Newest pool_created_at minus oldest pool_created_at inside the 60-pool sample.",
+      "pools_per_minute": "60 / (window_seconds / 60).",
+      "bucket_volume": "volume_usd.h24 for each pool (a brand-new pool's 24h volume is all of its volume).",
+      "median_fdv": "Median of fdv_usd across the 60-pool sample (pools with a numeric FDV).",
+      "forecast": "One numeric statistic for the next day's 60-pool sample, written at 23:00 KST. Graded the next day at 23:00 KST. No price predictions.",
+      "miss": "measured_pct - predicted_pct (percentage points) and ratio = measured / predicted. Self-graded; misses are published."
+    },
+    "sources": [
+      {
+        "name": "GeckoTerminal new_pools (free, CORS *)",
+        "url": "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1"
+      },
+      {
+        "name": "DexScreener tokens (free, CORS *)",
+        "url": "https://api.dexscreener.com/latest/dex/tokens/{addresses}"
+      }
+    ],
+    "seed_note": "Seed snapshot = manual sample taken 2026-12-30 ~21:30 KST (pool window 12:29:08-12:30:19 UTC). Refreshed by scripts/snapshot_weather.py.",
+    "basis_sources": [
+      "pump.fun daily launches/graduations (2026-12-21): 44,690 launches -> 603 graduations",
+      "Cumulative: 24.5M launches -> 334,748 graduations; 538 tokens above $100K now; 160 above $1M",
+      "August 2026 graduates: 9.1% peaked above $100K; median peak $31,251"
+    ]
+  },
+  "basis": {
+    "pumpfun_daily_2026_12_21": {
+      "launches": 44690,
+      "graduations": 603,
+      "graduation_rate_pct": 1.35
+    },
+    "cumulative": {
+      "launches": 24500000,
+      "graduations": 334748,
+      "graduation_rate_pct": 1.37,
+      "above_100k_now": 538,
+      "above_1m_now": 160,
+      "share_above_100k_of_graduates_pct": 0.16
+    },
+    "august_2026_graduates": {
+      "peak_above_100k_pct": 9.1,
+      "median_peak_usd": 31251
+    }
+  },
+  "snapshots": [
+    {
+      "id": "2026-12-30T21:30:00+09:00",
+      "captured_at": "2026-12-30T21:30:00+09:00",
+      "source": "seed-manual",
+      "pools_sampled": 60,
+      "window_seconds": 71,
+      "window_start": "2026-12-30T12:29:08Z",
+      "window_end": "2026-12-30T12:30:19Z",
+      "pools_per_minute": 50.7,
+      "buckets": {
+        "volume_usd_24h": {
+          "gte_100": 28,
+          "gte_1000": 14,
+          "gte_10000": 5
+        }
+      },
+      "shares_pct": {
+        "gte_100": 46.7,
+        "gte_1000": 23.3,
+        "gte_10000": 8.3
+      },
+      "medians": {
+        "volume_usd_24h": 61.8,
+        "fdv_usd": 2986
+      },
+      "survival": {
+        "h1_pct": null,
+        "h24_pct": null
+      }
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "F-001",
+      "issued_at": "2026-12-29T23:00:00+09:00",
+      "metric": "share of new pools with 24h volume >= $10,000",
+      "statement": "Under 1 in 20 new pools clears $10K.",
+      "predicted_pct": 5.0,
+      "is_ceiling": true,
+      "graded_at": "2026-12-30T23:00:00+09:00",
+      "graded_snapshot_id": "2026-12-30T21:30:00+09:00",
+      "measured_pct": 8.3,
+      "measured_fraction": "5 / 60",
+      "measured_one_in": 12,
+      "miss_pp": 3.3,
+      "ratio": 1.67,
+      "grade": "MISS",
+      "grade_note": "Measured 8.3% vs forecast ceiling 5.0% -> +3.3pp, 1.67x the ceiling."
+    },
+    {
+      "id": "F-002",
+      "issued_at": "2026-12-30T23:00:00+09:00",
+      "metric": "share of new pools with 24h volume >= $10,000",
+      "statement": "Next 60-pool sample: $10K+ share stays under 1 in 10.",
+      "predicted_pct": 10.0,
+      "is_ceiling": true,
+      "graded_at": "2026-12-31T23:00:00+09:00",
+      "graded_snapshot_id": null,
+      "measured_pct": null,
+      "measured_fraction": null,
+      "measured_one_in": null,
+      "miss_pp": null,
+      "ratio": null,
+      "grade": "OPEN",
+      "grade_note": "Graded 2026-12-31 23:00 KST against the next 60-pool sample."
+    }
+  ]
+}

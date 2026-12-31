@@ -1,0 +1,415 @@
+{
+  "meta": {
+    "series": "PROMISE vs CHAIN",
+    "updated_at": "2026-12-30T23:00:00+09:00",
+    "policy": "Public promises vs on-chain numbers. Facts, dates, links only — no verdict words, no price predictions, no financial advice. Status: VERIFIED (numbers checked) · TRACKING (launch window still open) · PLAYBOOK (public allegation collected from a post, not a court finding). Localised briefs: EN / KO / ZH-Hans / JA — original quotes, tickers, numbers and links stay unchanged.",
+    "version": 4
+  },
+  "cases": [
+    {
+      "id": "001",
+      "status": "VERIFIED",
+      "date": "2026-12-29",
+      "subject": "@chadscabal",
+      "token": "$NUKE",
+      "token_name": "World War III",
+      "headline": "$10M target → $1,649 in 7.7h",
+      "summary": "Posted Dec 28, 1000x minimum / zero dumps / 40% airdrop / $10M target. 7.7 hours after the pair was created, market cap was $1,649 and the post and account returned HTTP 404.",
+      "image": "assets/receipt_001.webp",
+      "checked_at": "2026-12-29 08:36–09:22 KST · re-checked 2026-12-30 14:39 KST",
+      "claim_label": "The promise — @chadscabal, 2026-12-28 02:36 KST",
+      "claims": [
+        "“1000x MINIMUM”",
+        "“Zero farming, zero dumps”",
+        "“targeting $10M mcap”",
+        "“Airdropping 40% of supply to holders”",
+        "Launch at 4 PM UTC, Dec 28 (01:00 KST, Dec 29)"
+      ],
+      "measured": [
+        {
+          "label": "Market cap",
+          "value": "$1,649",
+          "sub": "0.016% of the $10M target"
+        },
+        {
+          "label": "24h change",
+          "value": "-95.15%",
+          "sub": "08:36 KST, Dec 29"
+        },
+        {
+          "label": "Liquidity",
+          "value": "$1,666.92",
+          "sub": "5.23 SOL"
+        },
+        {
+          "label": "24h volume",
+          "value": "$198,296.95",
+          "sub": "≈ all volume of a 7.7h-old pair"
+        },
+        {
+          "label": "1h volume",
+          "value": "$28.22",
+          "sub": "buys 1 · sells 5"
+        },
+        {
+          "label": "Post / account",
+          "value": "HTTP 404",
+          "sub": "09:21–09:23 KST · 10 consecutive checks"
+        }
+      ],
+      "recheck": "Dec 30, 14:39 KST (DexScreener): market cap $1,588 · liquidity $1,612.74 · 24h volume $341.25 · 24h -21.4%.",
+      "timeline": [
+        {
+          "when": "Dec 28, 02:36 KST",
+          "what": "Post published. @chadscabal had 43,409 followers; 57,443 views, 2,015 likes, 1,827 reposts."
+        },
+        {
+          "when": "Dec 28, 23:01:46 KST",
+          "what": "@memeiphq archive reply posted — 1h 54m before the pair existed."
+        },
+        {
+          "when": "Dec 29, 00:56:19 KST",
+          "what": "$NUKE PumpSwap pair created — 3m 41s before the promised 01:00 KST."
+        },
+        {
+          "when": "Dec 29, 08:36 KST",
+          "what": "Measured: market cap $1,649 · -95.15% · liquidity $1,666.92 · 24h volume $198,296.95."
+        },
+        {
+          "when": "Dec 29, 09:22 KST",
+          "what": "Post: HTTP 404 NOT_FOUND. Account: HTTP 404 User not found (10 checks in a row)."
+        }
+      ],
+      "wallet": "CA AAtofrY3UA3YDqPJtdgUJPzbLFW31kexAY6dtuo5pump",
+      "links": [
+        {
+          "label": "Archive reply (Dec 28, 23:01 KST)",
+          "url": "https://x.com/memeiphq/status/2137549573468078180"
+        },
+        {
+          "label": "PROMISE vs CHAIN #001 post",
+          "url": "https://x.com/memeiphq/status/2137721517995925557"
+        },
+        {
+          "label": "DexScreener pair",
+          "url": "https://dexscreener.com/solana/9jk1yfzalvq4pjep2iruvttndhmepjgw1gogpatk8qnx"
+        },
+        {
+          "label": "Solscan — $NUKE token",
+          "url": "https://solscan.io/token/AAtofrY3UA3YDqPJtdgUJPzbLFW31kexAY6dtuo5pump"
+        }
+      ],
+      "disclaimer": "Numbers only, measured at the times shown (DexScreener public API, api.fxtwitter.com). No verdict is given.",
+      "lesson": "Follower count is not a receipt. The chain is.",
+      "i18n": {
+        "ko": {
+          "headline": "$10M 목표 → 7.7시간 만에 $1,649",
+          "summary": "12월 28일 게시물은 “1000x MINIMUM”, 제로 덤핑, 40% 에어드랍, $10M 목표를 약속했다. 페어가 생성된 지 7.7시간 뒤 시가총액은 $1,649였고, 게시물과 계정은 HTTP 404를 반환했다.",
+          "lesson": "팔로워 수는 영수증이 아니다. 체인이 영수증이다."
+        },
+        "zh": {
+          "headline": "$10M 目标 → 7.7小时只剩 $1,649",
+          "summary": "12月28日的帖子承诺“1000x MINIMUM”、零砸盘、40% 空投、$10M 目标。交易对创建 7.7 小时后，市值为 $1,649，帖子和账号均返回 HTTP 404。",
+          "lesson": "粉丝数不是收据。链上记录才是。"
+        },
+        "ja": {
+          "headline": "$10M目標 → 7.7時間で $1,649",
+          "summary": "12月28日の投稿は「1000x MINIMUM」、ダンプゼロ、40%エアドロップ、$10M目標を約束した。ペア作成から7.7時間後、時価総額は$1,649で、投稿とアカウントはHTTP 404を返した。",
+          "lesson": "フォロワー数は領収書ではない。チェーンが領収書だ。"
+        }
+      },
+      "tabloid": {
+        "en": "Four promises. Seven hours. One receipt.",
+        "ko": "약속 넷, 7시간, 영수증 하나.",
+        "zh": "四个承诺。七小时。一张收据。",
+        "ja": "約束四つ、7時間、領収書一枚。"
+      },
+      "stamp": "FACT",
+      "update": {
+        "en": "Re-check Dec 30, 14:39 KST: market cap $1,588 · 24h volume $341.25.",
+        "ko": "12-30 14:39 KST 재확인: 시가총액 $1,588 · 24h 거래량 $341.25.",
+        "zh": "12-30 14:39 KST 复查：市值 $1,588 · 24h 成交量 $341.25。",
+        "ja": "12-30 14:39 KST 再確認：時価総額 $1,588 · 24h出来高 $341.25。"
+      }
+    },
+    {
+      "id": "002",
+      "status": "VERIFIED",
+      "date": "2026-12-30",
+      "subject": "@RealAlphaWhale",
+      "token": "$SPUNK",
+      "token_name": null,
+      "headline": "434,260 followers · 57 likes · 0.013%",
+      "summary": "“INSIDER LAUNCH” post promised 1000x minimum, a $10M target and a 40% airdrop at 4 PM UTC Dec 30 (01:00 KST Dec 31). At 08:50 KST Dec 31 the token $SPUNK traded at a $64,319 market cap — 0.64% of the $10M target.",
+      "image": "assets/receipt_002.webp",
+      "checked_at": "2026-12-30 14:45 KST (api.fxtwitter.com)",
+      "claim_label": "The promise — @RealAlphaWhale, 2026-12-30 00:01 KST",
+      "claims": [
+        "“INSIDER LAUNCH A MEMECOIN — 4 PM UTC, DECEMBER 30TH”",
+        "“1000x MINIMUM”",
+        "“targeting $10M mcap”",
+        "“Airdropping 40% of supply to holders”",
+        "“Drop your solana address for a free airdrop”"
+      ],
+      "measured": [
+        {
+          "label": "Followers",
+          "value": "434,260",
+          "sub": "account created 2019-04-17"
+        },
+        {
+          "label": "Likes",
+          "value": "57",
+          "sub": "0.0131% of followers"
+        },
+        {
+          "label": "Views",
+          "value": "13,851",
+          "sub": "3.2% of followers"
+        },
+        {
+          "label": "Reposts / replies / bookmarks / quotes",
+          "value": "10 / 36 / 10 / 0",
+          "sub": "14:45 KST, Dec 30"
+        },
+        {
+          "label": "Replies that are only a Solana address",
+          "value": "9",
+          "sub": "of ~24 readable replies"
+        },
+        {
+          "label": "Template match",
+          "value": "22 / 24 lines",
+          "sub": "same text on ≥5 accounts: @PR0H0S · @Cryptodiane · @fluffycrypt · @Jaydotcrypto · @sled_o"
+        },
+        {
+          "label": "Live market cap",
+          "value": "$64,319",
+          "sub": "0.64% of the $10M target · 08:50 KST, Dec 31"
+        },
+        {
+          "label": "Live post",
+          "value": "08:50 KST",
+          "sub": "x.com/memeiphq/status/2138425472832995401"
+        }
+      ],
+      "timeline": [
+        {
+          "when": "Dec 29, 01:20 KST",
+          "what": "Teaser: “Something big is coming on 30 December” — 29,576 views, 365 likes."
+        },
+        {
+          "when": "Dec 30, 00:01 KST",
+          "what": "“INSIDER LAUNCH” post published. 13,851 views · 57 likes · 36 replies (14:45 KST)."
+        },
+        {
+          "when": "Dec 30, 11:04 KST",
+          "what": "“Call time - 4PM UTC TODAY.” — 7,349 views · 39 likes."
+        },
+        {
+          "when": "Dec 30, 16:00 UTC (Dec 31, 01:00 KST)",
+          "what": "Launch window. Numbers will be added to this card after the window closes."
+        },
+        {
+          "when": "Dec 31, 08:50 KST",
+          "what": "PROMISE vs CHAIN #002 live post published: $SPUNK market cap $64,319 — 0.64% of the $10M target."
+        }
+      ],
+      "links": [
+        {
+          "label": "PROMISE vs CHAIN #002 post (Dec 31, 08:50 KST)",
+          "url": "https://x.com/memeiphq/status/2138425472832995401"
+        },
+        {
+          "label": "Original post",
+          "url": "https://x.com/RealAlphaWhale/status/2137926969631339004"
+        },
+        {
+          "label": "Same template — @PR0H0S (Dec 28)",
+          "url": "https://x.com/PR0H0S/status/2137592160698441862"
+        },
+        {
+          "label": "Prior round — case #001",
+          "url": "https://x.com/memeiphq/status/2137721517995925557"
+        }
+      ],
+      "disclaimer": "Counts measured at 14:45 KST, Dec 30. The same account's recent posts also show 7–365 likes (0.002–0.084% of followers) — this card records numbers, not conclusions. The $PONS / $CATE / $ANSEM multiples in the post are the poster's claims and are not verified here.",
+      "lesson": "Same words, different account. Check who copied whom before the launch window closes.",
+      "i18n": {
+        "ko": {
+          "headline": "팔로워 434,260 · 좋아요 57 · 0.013%",
+          "summary": "“INSIDER LAUNCH” 게시물은 “1000x MINIMUM”, “$10M” 목표, “40%” 에어드랍을 12월 30일 16:00 UTC(12월 31일 01:00 KST)에 내걸었다. 12월 31일 08:50 KST, 토큰 $SPUNK의 시가총액은 $64,319 — $10M 목표의 0.64%였다.",
+          "lesson": "같은 문구, 다른 계정 — 누가 누구를 베꼈는지 먼저 보라."
+        },
+        "zh": {
+          "headline": "粉丝 434,260 · 点赞 57 · 0.013%",
+          "summary": "“INSIDER LAUNCH”帖子承诺“1000x MINIMUM”、$10M 目标与 40% 空投，时间定在 12月30日 16:00 UTC（12月31日 01:00 KST）。12月31日 08:50 KST，该代币 $SPUNK 市值为 $64,319 —— 仅为 $10M 目标的 0.64%。",
+          "lesson": "同样的文案，不同的账号——先查清谁抄了谁。"
+        },
+        "ja": {
+          "headline": "フォロワー 434,260 · いいね 57 · 0.013%",
+          "summary": "「INSIDER LAUNCH」の投稿は「1000x MINIMUM」、$10M目標、40%エアドロップを12月30日16:00 UTC（12月31日01:00 KST）に掲げた。12月31日08:50 KST、トークン$SPUNKの時価総額は$64,319——$10M目標の0.64%だった。",
+          "lesson": "同じ文言、別のアカウント——誰が誰を真似たか先に確かめろ。"
+        }
+      },
+      "tabloid": {
+        "en": "434,260 followers. 57 likes. 1000x minimum.",
+        "ko": "팔로워 434,260 · 좋아요 57 · 1000배 최소.",
+        "zh": "粉丝 434,260。点赞 57。最低 1000 倍。",
+        "ja": "フォロワー434,260。いいね57。最低1000倍。"
+      },
+      "stamp": "FACT",
+      "update": {
+        "en": "Live #002 posted Dec 31, 08:50 KST: market cap $64,319 = 0.64% of the $10M target.",
+        "ko": "12-31 08:50 KST 라이브 #002 게시: 시가총액 $64,319 = $10M 목표의 0.64%.",
+        "zh": "12-31 08:50 KST 发布 #002 实况：市值 $64,319 = $10M 目标的 0.64%。",
+        "ja": "12-31 08:50 KST ライブ #002 公開：時価総額 $64,319 = $10M目標の0.64%。"
+      },
+      "recheck": "Updated Dec 31, 08:50 KST: live post published — market cap $64,319 (0.64% of the $10M target)."
+    },
+    {
+      "id": "003",
+      "status": "PLAYBOOK",
+      "date": "2026-12-30",
+      "subject": "@Dionysus_crypto",
+      "token": null,
+      "token_name": null,
+      "headline": "3 wallets · 1.695 / 1.498 / 1.38 SOL",
+      "summary": "A public thread lays out a repeatable launch playbook: a fresh dev wallet, the same 3 wallets buying at ~$1.8k–$2.5k mcap in near-identical sizes, and a 20–50% move in under 80 seconds. Allegation from the post — collected and labelled here.",
+      "image": "assets/receipt_003.webp",
+      "checked_at": "2026-12-30 14:35–14:40 KST (api.fxtwitter.com, public Solana RPC)",
+      "claim_label": "The playbook — @Dionysus_crypto, 2026-12-29 21:57 KST",
+      "claims": [
+        "“always a fresh dev wallet funded with 0.5 SOL”",
+        "“same 3 wallets sweep at ~$1.8k-$2.5k mcap”",
+        "“almost identical buy sizes every time: 1.695 / 1.498 / 1.38 SOL”",
+        "“chart jumps ~20%-50% in under 80 seconds”",
+        "“They're clearing ~$30k/month doing this.”"
+      ],
+      "measured": [
+        {
+          "label": "Post views",
+          "value": "7,431",
+          "sub": "44 likes · 63 bookmarks · 5 reposts · 1 quote · 7 replies"
+        },
+        {
+          "label": "Wallets named",
+          "value": "3",
+          "sub": "public addresses from the author's reply"
+        },
+        {
+          "label": "SOL balance now",
+          "value": "0.0031 / 0.0024 / 0.0014",
+          "sub": "public Solana RPC, 14:40 KST, Dec 30"
+        },
+        {
+          "label": "Buy sizes in attached chart",
+          "value": "1.695 / 1.498 / 1.379–1.389",
+          "sub": "matched in 3 of 4 panels; 4th panel 1.895 / 1.598 / 1.479"
+        },
+        {
+          "label": "Third-party reply claim",
+          "value": "9/9 · 10/10 · 10/10",
+          "sub": "from a @mooncoin58 reply (third-party database capture) — NOT independently verified"
+        },
+        {
+          "label": "Last wallet activity",
+          "value": "14:33 / 14:29 / 14:10 KST",
+          "sub": "Dec 30, public Solana RPC"
+        }
+      ],
+      "wallets": [
+        {
+          "short": "Bnxrora1…unZo",
+          "address": "Bnxrora1igkZPUoGxLH6WAmgpXaTHAeQvU4HNmMVunZo",
+          "balance_sol": "0.003057",
+          "last_active": "2026-12-30 14:33 KST"
+        },
+        {
+          "short": "EvbPo7e…teN2",
+          "address": "EvbPo7eCCmLxb95WSbS4P7JZvc6mxLxyG8CJUBydteN2",
+          "balance_sol": "0.002417",
+          "last_active": "2026-12-30 14:29 KST"
+        },
+        {
+          "short": "Etishewf…LvxU",
+          "address": "EtishewfPpdydKkjaSxes1JjeGsSmULyg982fq11LvxU",
+          "balance_sol": "0.001394",
+          "last_active": "2026-12-30 14:10 KST"
+        }
+      ],
+      "timeline": [
+        {
+          "when": "Dec 29, 21:57 KST",
+          "what": "Thread posted with a 4-panel chart screenshot — 7,431 views (Dec 30, 14:35 KST)."
+        },
+        {
+          "when": "Dec 29, 21:57:27 KST",
+          "what": "Author's reply lists the 3 wallets — 511 views."
+        },
+        {
+          "when": "Dec 30, 00:46 KST",
+          "what": "Author adds a referral link in the thread."
+        },
+        {
+          "when": "Dec 30, 14:40 KST",
+          "what": "Public Solana RPC: each wallet holds 0.001–0.003 SOL; last activity 14:10–14:33 KST."
+        }
+      ],
+      "links": [
+        {
+          "label": "Original thread",
+          "url": "https://x.com/Dionysus_crypto/status/2137895770908975167"
+        },
+        {
+          "label": "Wallet list reply",
+          "url": "https://x.com/Dionysus_crypto/status/2137895775132921863"
+        },
+        {
+          "label": "Solscan — wallet 1",
+          "url": "https://solscan.io/account/Bnxrora1igkZPUoGxLH6WAmgpXaTHAeQvU4HNmMVunZo"
+        },
+        {
+          "label": "Solscan — wallet 2",
+          "url": "https://solscan.io/account/EvbPo7eCCmLxb95WSbS4P7JZvc6mxLxyG8CJUBydteN2"
+        },
+        {
+          "label": "Solscan — wallet 3",
+          "url": "https://solscan.io/account/EtishewfPpdydKkjaSxes1JjeGsSmULyg982fq11LvxU"
+        }
+      ],
+      "disclaimer": "An allegation from a public post (@Dionysus_crypto, 2026-12-29 21:57 KST) — not a court finding. Balances and activity were read directly from public Solana RPC at 14:40 KST, Dec 30. Who moved the funds is not established.",
+      "lesson": "Three wallets, near-identical sizes. Pattern is evidence; a verdict is not.",
+      "i18n": {
+        "ko": {
+          "headline": "지갑 3개 · 1.695 / 1.498 / 1.38 SOL",
+          "summary": "공개 스레드가 반복 가능한 출시 플레이북을 제시한다: 새 개발자 지갑, 거의 같은 크기로 ~$1.8k–$2.5k 시총 구간에서 매수하는 같은 3개 지갑, 그리고 80초 안의 20–50% 움직임. 게시물의 주장이며, 여기서는 라벨을 붙여 수집만 한다.",
+          "lesson": "지갑 셋, 거의 같은 매수 크기. 패턴은 증거지만 판정은 아니다."
+        },
+        "zh": {
+          "headline": "3 个钱包 · 1.695 / 1.498 / 1.38 SOL",
+          "summary": "一条公开长帖给出了一套可复制的发行剧本：全新开发者钱包、同样 3 个钱包在约 $1.8k–$2.5k 市值区间以几乎相同的规模买入，以及 80 秒内 20–50% 的波动。这是帖子中的说法——此处仅收集并标注。",
+          "lesson": "三个钱包，几乎相同的买入规模。模式是证据，不是判决。"
+        },
+        "ja": {
+          "headline": "ウォレット3つ · 1.695 / 1.498 / 1.38 SOL",
+          "summary": "公開スレッドが再現可能なローンチの手口を提示している：新しい開発者ウォレット、ほぼ同じサイズで約$1.8k–$2.5kの時価総額帯で買う同じ3ウォレット、そして80秒以内の20–50%の値動き。投稿の主張であり、ここではラベルを付けて収集するだけ。",
+          "lesson": "ウォレット3つ、ほぼ同じ購入サイズ。パターンは証拠だが、判決ではない。"
+        }
+      },
+      "tabloid": {
+        "en": "Three wallets. Same sizes. 80 seconds.",
+        "ko": "지갑 셋, 같은 크기, 80초.",
+        "zh": "三个钱包。同样的规模。80 秒。",
+        "ja": "ウォレット3つ、同じサイズ、80秒。"
+      },
+      "stamp": "FACT",
+      "update": {
+        "en": "No correction filed. Last check 2026-12-30 14:40 KST.",
+        "ko": "정정 없음. 마지막 확인 2026-12-30 14:40 KST.",
+        "zh": "无更正。最后核对 2026-12-30 14:40 KST。",
+        "ja": "訂正なし。最終確認 2026-12-30 14:40 KST。"
+      }
+    }
+  ]
+}
