@@ -1,0 +1,52 @@
+# MEMEIPHQ · MIHQ HUB — ₩0 daily snapshot template (prepared, NOT registered/pushed)
+# Runs twice a day: 09:00 KST and 23:00 KST (00:00 and 14:00 UTC).
+# Works whether this folder is the repository root or lives in site_memeiphq_v4_public/.
+name: MIHQ weather snapshot
+
+on:
+  schedule:
+    - cron: "0 0,14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hq-weather-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Locate site directory
+        run: |
+          if [ -f site_memeiphq_v4_public/scripts/snapshot_weather.py ]; then
+            echo "SITE_DIR=site_memeiphq_v4_public" >> "$GITHUB_ENV"
+          else
+            echo "SITE_DIR=." >> "$GITHUB_ENV"
+          fi
+
+      - name: Append MIHQ WEATHER snapshot (stdlib only, $0)
+        run: python "$SITE_DIR/scripts/snapshot_weather.py"
+
+      - name: Commit updated weather_history.json (only if changed)
+        run: |
+          git config user.name "hq-weather-bot"
+          git config user.email "hq-weather-bot@users.noreply.github.com"
+          git add "$SITE_DIR/data/weather_history.json"
+          if git diff --cached --quiet; then
+            echo "No snapshot change."
+          else
+            git commit -m "data(hq-weather): snapshot $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git push
+          fi
