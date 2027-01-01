@@ -1,5 +1,0 @@
-{
-  "LAB_PUBLIC_OPEN": false,
-  "note": "Launch lock for the 52 MIHQ LAB memes. false = sealed until launch; the clean build ships no meme image files, so keep this false until launch-day assets are added.",
-  "updated_at": "2026-12-31T12:00:00+09:00"
-}
