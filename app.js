@@ -5,6 +5,7 @@
    - MIHQ COINS: 6 LOCKED cards (COIN #01–#06) → inline detail panel + meme vault (opens at launch)
    - MIHQ WEATHER board · TRANSPARENT LEDGER · 4 tabs (Home · Feed · MIHQ Coins · More) · v4.7
    - v4.7: full audit — dynamic topbar, promo_url links, today's picks, grade badge fix, dead CSS/JS/i18n pruned
+   - v5.0: X share buttons (scoreboard + receipts, intent/post · Web Share · copy link) · live 1s countdown to the next 09:00 KST scoreboard · slogan marquee moved right under the header · hero target % enlarged · daily scoreboard OG card
    - 4 languages EN · KR · 中文 · 日本語 · Light | Dark · strict CSP · XSS guards
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -14,6 +15,8 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   const X_URL = 'https://x.com/memeiphq';
+  const SITE_BASE = 'https://memeiphq.github.io/';
+  const X_INTENT = 'https://x.com/intent/post?text=';
   const VIEWS = ['home', 'feed', 'scoreboard', 'coins', 'weather', 'ledger'];
   const PRIMARY = ['home', 'feed', 'scoreboard', 'coins'];
   const STORE = {
@@ -64,11 +67,140 @@
     const days = Math.floor((Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) - Date.UTC(2026, 11, 31)) / 86400000);
     return Math.max(1, days + 1);
   }
+  /* v5.0 · hero today line — lead sentence + enlarged target % chip (keeps “목표의 0.64%” wording) */
   function heroTodayHtml() {
     const c = todaysReceipt();
     const h = hookFor(c);
     if (!h || !h.ticker || !h.heroMcap) return esc(t('hero_sub'));
-    return esc(t('hero_today', { target: t('hk_target'), ticker: h.ticker, mcap: h.heroMcap, pct: h.heroPct }));
+    const lead = esc(t('hero_today_lead', { target: t('hk_target'), ticker: h.ticker, mcap: h.heroMcap }));
+    const tpl = t('hero_today_pct', { num: '\u0001NUM\u0001' });
+    const parts = tpl.split('\u0001NUM\u0001').map((s) => esc(s));
+    const numHtml = '<b class="v50-big-num">' + esc(h.heroPct) + '</b>';
+    const chip = parts.length === 2 ? parts[0] + numHtml + parts[1] : numHtml;
+    return '<span class="v50-sub-lead">' + lead + '</span> <span class="v50-bigpct">' + chip + '</span>';
+  }
+
+  /* ═════════════ v5.0 · share (X intent / Web Share / copy link) · countdown · toast ═════════════ */
+  function shareLinkFor(kind) {
+    return SITE_BASE + (kind === 'score' ? '#scoreboard' : '#feed');
+  }
+  function xIntentUrl(text, url) {
+    return X_INTENT + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
+  /* share text = data only (published scoreboard rows / receipt hook) + measured time + disclaimer. No predictions. */
+  function shareTextFor(kind, c) {
+    if (kind === 'score') {
+      const sb = state.scoreboard;
+      const meta = (sb && sb.meta) || {};
+      const rows = (sb && Array.isArray(sb.rows)) ? sb.rows.filter((r) => r && r.ticker).slice(0, 3) : [];
+      if (!rows.length) return '';
+      const n = String(scoreboardRound(meta)).padStart(3, '0');
+      const caption = t('sb_caption', { n: rows.length }).replace(/[.。]\s*$/, '');
+      const list = rows.map((r) => String(r.ticker) + ' ' + String(r.from_high_pct || '—')).join(' · ');
+      const raw = String(meta.as_of_kst || '').trim();
+      const asof = raw ? (raw.length >= 16 ? raw.slice(5, 16) : raw) + ' KST' : '—';
+      return t('sh_score_tpl', { n, caption, rows: list, asof });
+    }
+    const h = hookFor(c);
+    if (!h) return '';
+    const id = String((c && c.id) || '');
+    if (h.tone === 'play') {
+      const title = h.titleKey ? t(h.titleKey).replace(/<[^>]*>/g, '') : (h.titleText || '');
+      const big = h.bigKey ? t(h.bigKey) : (h.big || '');
+      const sub = h.bigSubKey ? t(h.bigSubKey) : '';
+      return t('sh_receipt_play_tpl', { id, title, big, sub });
+    }
+    return t('sh_receipt_tpl', {
+      id,
+      ticker: h.ticker || '',
+      target: t('hk_target'),
+      actual: h.actualValKey ? t(h.actualValKey) : (h.actualVal || ''),
+      pct: h.big || '',
+    });
+  }
+  function shareBarHtml(kind, c, cls) {
+    const text = shareTextFor(kind, c);
+    if (!text) return '';
+    const url = shareLinkFor(kind);
+    const href = xIntentUrl(text, url);
+    const label = t(kind === 'score' ? 'sh_score_btn' : 'sh_receipt_btn');
+    const caseAttr = (kind !== 'score' && c) ? ' data-case="' + esc(c.id) + '"' : '';
+    return `<div class="v50-share${cls ? ' ' + cls : ''}">` +
+      `<a class="v50-share-btn x" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-share-x="${esc(kind)}"${caseAttr}>${esc(label)}</a>` +
+      `<button class="v50-share-btn copy" type="button" data-action="share-copy" data-share-url="${esc(url)}">${esc(t('sh_copy_btn'))}</button>` +
+      `</div>`;
+  }
+  let toastTimer = null;
+  function showToast(msg, isErr) {
+    const el = $('#v50-toast');
+    if (!el) { announce(msg); return; }
+    el.textContent = msg;
+    el.classList.toggle('is-err', !!isErr);
+    el.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => { el.hidden = true; }, 1500);
+    announce(msg);
+  }
+  /* next scoreboard = every day at meta.reference_time_kst (09:00 KST). After that time, until today’s scoreboard data lands → “measuring”. Never negative. */
+  function scoreboardCountdownState(nowMs) {
+    const meta = (state.scoreboard && state.scoreboard.meta) || {};
+    const ref = String(meta.reference_time_kst || '09:00').match(/^(\d{1,2}):(\d{2})$/);
+    const hh = ref ? Number(ref[1]) : 9, mm = ref ? Number(ref[2]) : 0;
+    const p = kstParts(new Date(nowMs));
+    const today = p.year + '-' + p.month + '-' + p.day;
+    const asofRaw = String(meta.as_of_kst || '').trim();
+    const asofDate = /^\d{4}-\d{2}-\d{2}/.test(asofRaw) ? asofRaw.slice(0, 10) : '';
+    const tm = /^\d{4}-\d{2}-\d{2}\s+(\d{2}:\d{2})/.exec(asofRaw);
+    const usual = tm ? tm[1] : '09:13';
+    let cand = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), hh - 9, mm);
+    if (nowMs >= cand) {
+      if (asofDate && asofDate < today) return { measuring: true, usual };
+      cand += 86400000;
+    }
+    return { measuring: false, target: cand, usual };
+  }
+  function fmtCountdown(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    const pad = (x) => String(x).padStart(2, '0');
+    return pad(h) + ':' + pad(m) + ':' + pad(sec);
+  }
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function countdownInner(cd, reduce) {
+    if (cd.measuring) return '<span class="v50-cd-k">' + esc(t('cd_measuring', { time: cd.usual })) + '</span>';
+    if (reduce) {
+      const diff = Math.max(0, cd.target - Date.now());
+      const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000);
+      return '<span class="v50-cd-k">' + esc(t('cd_prefix')) + '</span> <b class="v50-cd-t">' + esc(t('cd_static', { h, m })) + '</b>';
+    }
+    return '<span class="v50-cd-k">' + esc(t('cd_prefix')) + '</span> <b class="v50-cd-t">' + esc(fmtCountdown(cd.target - Date.now())) + '</b>';
+  }
+  function heroCountdownHtml() {
+    const cd = scoreboardCountdownState(Date.now());
+    return '<span class="v50-cd" id="hero-countdown">' + countdownInner(cd, prefersReducedMotion()) + '</span>';
+  }
+  let cdTimer = null;
+  function startCountdown() {
+    if (cdTimer) { window.clearInterval(cdTimer); cdTimer = null; }
+    if (prefersReducedMotion()) return; /* static text stays as rendered */
+    const tick = () => {
+      const el = $('#hero-countdown');
+      if (!el) return;
+      const cd = scoreboardCountdownState(Date.now());
+      if (cd.measuring) {
+        if (!el.classList.contains('is-measuring')) { el.classList.add('is-measuring'); el.innerHTML = countdownInner(cd, true); }
+        return;
+      }
+      if (el.classList.contains('is-measuring')) { el.classList.remove('is-measuring'); el.innerHTML = countdownInner(cd, false); return; }
+      const tm = el.querySelector('.v50-cd-t');
+      const txt = fmtCountdown(cd.target - Date.now());
+      if (tm) { if (tm.textContent !== txt) tm.textContent = txt; }
+      else el.innerHTML = countdownInner(cd, false);
+    };
+    tick();
+    cdTimer = window.setInterval(tick, 1000);
   }
   function hookBadgeText(c, h) {
     const d = String(c.date || '');
@@ -129,6 +261,7 @@
             <div class="rc-val${h.actualMd ? ' md' : ''}">${esc(aVal)}</div>${aNote ? `\n            <div class="rc-note">${esc(aNote)}</div>` : ''}
           </div>
         </div>
+        ${shareBarHtml('receipt', c, 'rc-share')}
         <div class="rc-actions">
           <a class="rc-btn orig" href="${esc(origHref)}" target="_blank" rel="noopener noreferrer">${esc(t('hk_orig'))}</a>
           ${moreBtn}
@@ -160,6 +293,9 @@
   "cat_absurd": "Absurd Claim",
   "cat_clean": "Clean Builder",
   "cat_funny": "Funny Meme",
+  "cd_measuring": "Measuring · usually out by {time} KST",
+  "cd_prefix": "Next scoreboard in",
+  "cd_static": "{h}h {m}m",
   "ci1": "<b>1% Jupiter Lock — 12 months.</b> One percent of every launch is locked in Jupiter Lock for 12 months.",
   "ci2": "<b>1% Public Wallet.</b> One percent goes to a public wallet — the address is published on this page.",
   "ci3": "<b>98% market.</b> The remaining 98% can be used for market liquidity or buyback-and-burn. Only the locked 1% cannot move.",
@@ -252,7 +388,8 @@
   "hero_live": "LIVE · Last measured {asof} KST",
   "hero_receipt_h1": "TODAY’S RECEIPT",
   "hero_sub": "2% kept · 0 airdrops · 98% yours.",
-  "hero_today": "They promised “{target}.” {ticker} sits at {mcap} — {pct} of it.",
+  "hero_today_lead": "They promised “{target}.” {ticker} sits at {mcap} —",
+  "hero_today_pct": "{num} of target",
   "hk001_actual_note": "0.016% of target",
   "hk001_who_main": "An account with <b>43K</b> followers",
   "hk001_who_sub": "“1000x MINIMUM” post",
@@ -380,6 +517,14 @@
   "shortcuts_btn": "Keyboard shortcuts",
   "shortcuts_note": "Shortcuts pause while you are typing in a field. All controls are also reachable by Tab.",
   "shortcuts_title": "Keyboard shortcuts",
+  "sh_copy_btn": "Copy link",
+  "sh_copied": "Copied ✓",
+  "sh_copy_fail": "Copy failed",
+  "sh_receipt_btn": "𝕏 Post this receipt",
+  "sh_receipt_play_tpl": "MIHQ Receipt #{id} · {title} — {big} · {sub} · public numbers on record · Not financial advice",
+  "sh_receipt_tpl": "MIHQ Receipt #{id} · {ticker} → {actual} against the “{target}” ({pct} of target) · public numbers on record · Not financial advice",
+  "sh_score_btn": "𝕏 Post this result",
+  "sh_score_tpl": "MIHQ Scorecard #{n} · {caption} → {rows} · measured {asof} · Not financial advice",
   "skip": "Skip to content",
   "snap_live": "live",
   "snap_script": "script",
@@ -530,6 +675,9 @@
   "cat_absurd": "とんでも主張",
   "cat_clean": "誠実なプロジェクト",
   "cat_funny": "面白ミーム",
+  "cd_measuring": "測定中 · 通常 {time} KST 公開",
+  "cd_prefix": "次の成績表まで",
+  "cd_static": "{h}時間{m}分",
   "ci1": "<b>1% Jupiter Lock — 12ヶ月。</b> 発行ごとに1%を Jupiter Lock へ12ヶ月ロックします。",
   "ci2": "<b>1% 公開ウォレット。</b> 1%は公開ウォレットへ — アドレスはこのページに公開します。",
   "ci3": "<b>98% 市場。</b> 残り98%は市場流動性や買い戻し・焼却に使えます。ロックされた1%だけが動かせません。",
@@ -622,7 +770,8 @@
   "hero_live": "LIVE · 最終測定 {asof} KST",
   "hero_receipt_h1": "今日の領収書",
   "hero_sub": "2%だけ保有 · エアドロップ 0 · 98% は市場へ",
-  "hero_today": "「{target}」と謳った {ticker}、いまは {mcap}——目標の {pct}。",
+  "hero_today_lead": "「{target}」と謳った {ticker}、いまは {mcap}——",
+  "hero_today_pct": "目標の {num}",
   "hk001_actual_note": "目標の0.016%",
   "hk001_who_main": "フォロワー<b>4.3万</b>のアカウント",
   "hk001_who_sub": "「1000x MINIMUM」の投稿",
@@ -750,6 +899,14 @@
   "shortcuts_btn": "キーボードショートカット",
   "shortcuts_note": "入力欄に文字を打っている間はショートカットが止まります。すべての操作は Tab でも可能です。",
   "shortcuts_title": "キーボードショートカット",
+  "sh_copy_btn": "リンクをコピー",
+  "sh_copied": "コピーしました ✓",
+  "sh_copy_fail": "コピー失敗",
+  "sh_receipt_btn": "𝕏 この領収書を投稿",
+  "sh_receipt_play_tpl": "MIHQ 領収書 #{id} · {title} — {big} · {sub} · 公開数字の記録 · 投資助言ではありません",
+  "sh_receipt_tpl": "MIHQ 領収書 #{id} · {ticker} → 「{target}」に対し {actual}（目標の {pct}）· 公開数字の記録 · 投資助言ではありません",
+  "sh_score_btn": "𝕏 この結果を投稿",
+  "sh_score_tpl": "MIHQ 成績表 #{n} · {caption} → {rows} · 測定 {asof} · 投資助言ではありません",
   "skip": "本文へスキップ",
   "snap_live": "ライブ",
   "snap_script": "スクリプト",
@@ -900,6 +1057,9 @@
   "cat_absurd": "어이없는 주장",
   "cat_clean": "정직한 프로젝트",
   "cat_funny": "웃긴 짤",
+  "cd_measuring": "측정 중 · 보통 {time} KST 공개",
+  "cd_prefix": "다음 성적표까지",
+  "cd_static": "{h}시간 {m}분",
   "ci1": "<b>1% Jupiter Lock — 12개월.</b> 발행 즉시 1%를 Jupiter Lock으로 12개월 락업합니다.",
   "ci2": "<b>1% 공개 지갑.</b> 1%는 공개 지갑으로 분리 — 주소를 이 페이지에 공개합니다.",
   "ci3": "<b>98% 시장.</b> 나머지 98%는 시장 유통·바이백 소각에 쓰일 수 있습니다. 락된 1%만 움직일 수 없습니다.",
@@ -992,7 +1152,8 @@
   "hero_live": "LIVE · 최종 측정 {asof} KST",
   "hero_receipt_h1": "오늘의 영수증",
   "hero_sub": "2%만 보유 · 에어드랍 0 · 98%는 시장 몫",
-  "hero_today": "“{target}”라던 {ticker}, 지금 {mcap} — 목표의 {pct}",
+  "hero_today_lead": "“{target}”라던 {ticker}, 지금 {mcap} —",
+  "hero_today_pct": "목표의 {num}",
   "hk001_actual_note": "목표의 0.016%",
   "hk001_who_main": "팔로워 <b>4.3만</b> 계정",
   "hk001_who_sub": "“1000x MINIMUM” 게시물",
@@ -1120,6 +1281,14 @@
   "shortcuts_btn": "키보드 단축키",
   "shortcuts_note": "입력칸에 글자를 치는 동안에는 단축키가 멈춥니다. 모든 조작은 Tab으로도 가능합니다.",
   "shortcuts_title": "키보드 단축키",
+  "sh_copy_btn": "링크 복사",
+  "sh_copied": "복사됨 ✓",
+  "sh_copy_fail": "복사 실패",
+  "sh_receipt_btn": "𝕏 이 영수증 올리기",
+  "sh_receipt_play_tpl": "MIHQ 영수증 #{id} · {title} — {big} · {sub} · 공개 숫자 기록 · 투자 조언 아님",
+  "sh_receipt_tpl": "MIHQ 영수증 #{id} · {ticker} → “{target}” 대비 {actual} (목표의 {pct}) · 공개 숫자 기록 · 투자 조언 아님",
+  "sh_score_btn": "𝕏 이 결과 올리기",
+  "sh_score_tpl": "MIHQ 성적표 #{n} · {caption} → {rows} · 측정 {asof} · 투자 조언 아님",
   "skip": "본문으로 건너뛰기",
   "snap_live": "실시간",
   "snap_script": "스크립트",
@@ -1270,6 +1439,9 @@
   "cat_absurd": "离谱说法",
   "cat_clean": "正规项目",
   "cat_funny": "搞笑梗图",
+  "cd_measuring": "测量中 · 通常 {time} KST 公布",
+  "cd_prefix": "距下次成绩单",
+  "cd_static": "{h}小时{m}分",
   "ci1": "<b>1% Jupiter Lock — 12 个月。</b> 每次发行的 1% 锁进 Jupiter Lock 12 个月。",
   "ci2": "<b>1% 公开钱包。</b> 1% 进入公开钱包 — 地址会公布在本页。",
   "ci3": "<b>98% 市场。</b> 剩下 98% 可用于市场流动性或回购销毁。只有锁定的 1% 不能动。",
@@ -1362,7 +1534,8 @@
   "hero_live": "LIVE · 最近测量 {asof} KST",
   "hero_receipt_h1": "今日收据",
   "hero_sub": "仅留 2% · 空投 0 · 98% 归市场",
-  "hero_today": "号称“{target}”的 {ticker}，现在市值 {mcap}——目标的 {pct}。",
+  "hero_today_lead": "号称“{target}”的 {ticker}，现在市值 {mcap}——",
+  "hero_today_pct": "目标的 {num}",
   "hk001_actual_note": "目标的 0.016%",
   "hk001_who_main": "粉丝 <b>4.3 万</b>的账号",
   "hk001_who_sub": "“1000x MINIMUM”帖子",
@@ -1490,6 +1663,14 @@
   "shortcuts_btn": "键盘快捷键",
   "shortcuts_note": "在输入框中打字时快捷键会暂停。所有控件也都可以用 Tab 到达。",
   "shortcuts_title": "键盘快捷键",
+  "sh_copy_btn": "复制链接",
+  "sh_copied": "已复制 ✓",
+  "sh_copy_fail": "复制失败",
+  "sh_receipt_btn": "𝕏 发布这张收据",
+  "sh_receipt_play_tpl": "MIHQ 收据 #{id} · {title} — {big} · {sub} · 公开数字记录 · 非投资建议",
+  "sh_receipt_tpl": "MIHQ 收据 #{id} · {ticker} → 对比“{target}”为 {actual}（目标的 {pct}）· 公开数字记录 · 非投资建议",
+  "sh_score_btn": "𝕏 发布这个成绩",
+  "sh_score_tpl": "MIHQ 成绩单 #{n} · {caption} → {rows} · 测量 {asof} · 非投资建议",
   "skip": "跳到正文",
   "snap_live": "实时",
   "snap_script": "脚本",
@@ -2257,6 +2438,7 @@
       <p class="v49-cap">${esc(t('sb_caption', { n: rows.length }))}</p>
     </header>
     ${scoreResultTilesHtml(rows)}
+    ${shareBarHtml('score', null, 'v50-share-sb')}
     <section class="v49-ribbon" aria-label="${esc(t('pledge_line'))}">
       <p class="v49-ribbon-text">${esc(t('pledge_line'))}</p>
       <a class="v49-ribbon-cta" href="#coins" data-nav="coins">${esc(t('pledge_cta'))}</a>
@@ -2281,7 +2463,10 @@
     const heroHtml = `
     <section class="v48-hero v49-hero" aria-labelledby="h-home">
       <div class="v48-hero-copy">
-        <span class="v48-live"><span class="v48-dot" aria-hidden="true"></span>${esc(t('hero_live', { asof: asof || '—' }))}</span>
+        <div class="v50-live-row">
+          <span class="v48-live"><span class="v48-dot" aria-hidden="true"></span>${esc(t('hero_live', { asof: asof || '—' }))}</span>
+          ${heroCountdownHtml()}
+        </div>
         <h1 class="v48-h1" id="h-home">${t('hero_headline')}</h1>
         <p class="v48-sub v49-sub">${heroTodayHtml()}</p>
         <div class="v48-cta-row">
@@ -2297,7 +2482,7 @@
       </div>
     </section>`;
 
-    const marqueeHtml = `<div class="v48-marquee v49-marquee-after" aria-hidden="true"><div class="v48-mq-track"><span class="v48-mq-copy">${mqCopy}</span><span class="v48-mq-copy">${mqCopy}</span></div></div>`;
+    const marqueeHtml = `<div class="v48-marquee v50-marquee-top" aria-hidden="true"><div class="v48-mq-track"><span class="v48-mq-copy">${mqCopy}</span><span class="v48-mq-copy">${mqCopy}</span></div></div>`;
 
     const receiptHtml = c ? `
     <section class="receipt-feature receipt-hero v49-home-receipt" aria-labelledby="h-receipt">
@@ -2317,7 +2502,7 @@
       </ul>
     </section>`;
 
-    return `${heroHtml}${homeScorePreviewHtml()}${marqueeHtml}${receiptHtml}${stripHtml}`;
+    return `${marqueeHtml}${heroHtml}${homeScorePreviewHtml()}${receiptHtml}${stripHtml}`;
   }
   function feedItemForCase(id) {
     return ((state.feed && state.feed.items) || []).find((f) => f && String(f.case) === String(id)) || null;
@@ -2781,7 +2966,7 @@
 
   function afterRender(view) {
     if (view === 'feed') renderFeedList();
-    if (view === 'home') initCountUps();
+    if (view === 'home') { initCountUps(); startCountdown(); }
   }
 
   function invalidateAll() { Object.keys(renderedKey).forEach((k) => { delete renderedKey[k]; }); }
@@ -3178,6 +3363,21 @@
       if (e.target.closest('#ticker-pause')) { toggleTicker(); return; }
       /* weather live */
       if (e.target.closest('#weather-live-btn')) { fetchLiveWeather(); return; }
+      /* v5.0 · X share — Web Share on touch devices first; otherwise the intent/post link opens in a new tab */
+      const shareX = e.target.closest('a[data-share-x]');
+      if (shareX) {
+        const kind = shareX.dataset.shareX;
+        const cases = (state.receipts && state.receipts.cases) || [];
+        const c = kind === 'score' ? null : cases.find((x) => x && String(x.id) === String(shareX.dataset.case));
+        const text = shareTextFor(kind, c);
+        const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        if (text && typeof navigator.share === 'function' && coarse) {
+          e.preventDefault();
+          try { navigator.share({ text: text, url: shareLinkFor(kind) }).catch(() => { /* dismissed */ }); } catch (err) { /* fall back to the href */ }
+          return;
+        }
+        return;
+      }
       /* data-action buttons */
       const act = e.target.closest('[data-action]');
       if (act) {
@@ -3219,6 +3419,12 @@
         }
         if (a === 'copy-x') {
           copyText(weatherSummaryLine()).then((ok) => showCopyFeedback(ok ? t('viz_copy_done') : t('viz_copy_fail'), !ok));
+          return;
+        }
+        if (a === 'share-copy') {
+          const url = act.dataset.shareUrl || '';
+          if (!url) return;
+          copyText(url).then((ok) => showToast(ok ? t('sh_copied') : t('sh_copy_fail'), !ok));
           return;
         }
         if (a === 'download-json') {

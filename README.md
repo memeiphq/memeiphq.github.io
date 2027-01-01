@@ -1,9 +1,28 @@
-# MEMEIPHQ — MIHQ HUB · 공개 배포본 (v4.9)
+# MEMEIPHQ — MIHQ HUB · 공개 배포본 (v5.0)
 
 `@memeiphq` 단일 허브 정적 사이트의 **외부 배포용 클린 빌드**입니다.
 서버 0 · 빌드 0 · 추적 0 · 로그인 0 · 댓글 0 · 운영비 **$0.00/day**.
 
-## 이번 버전(v4.9)에 담긴 것 — 전 페이지 「1초 후킹」
+## 이번 버전(v5.0)에 담긴 것 — 공유·초시계·OG·확대
+
+- **Top 1 · `𝕏 이 결과 올리기` 공유 버튼 + `링크 복사`**
+  - 배치: ① `#scoreboard` 큰 결과 타일 바로 아래(리본 위) ② `#feed`(및 홈 오늘의 영수증) 카드 앞면 — 공유 줄(`𝕏 이 영수증 올리기` + `링크 복사`)을 기존 `[원글 보기 ↗]`·`[자세히 보기 ▾]` 줄 위에 분리 배치(390/360/320px 한 줄, 겹침 0).
+  - 동작: 터치 기기(`pointer: coarse`)에서 `navigator.share` 가능하면 Web Share 우선 호출, 그 외에는 `https://x.com/intent/post?text=…&url=…` 새 탭(`rel="noopener noreferrer"`). `링크 복사` = 클립보드 복사 + `복사됨 ✓` 토스트 1.5초.
+  - 문구 자동 조립(4개국어 KR·EN·ZH·JA, 데이터 기반): 성적표는 `scoreboard.json`의 회차·`sb_caption`·행(`ticker from_high_pct`)·측정 시각, 영수증은 `receipts.json`+훅 데이터. 전부 `투자 조언 아님`(Not financial advice / 投資助言ではありません / 非投资建议) 포함, 단정어·전망·수익 표현 0, 6대장 0. X 가중치 최대 179(280 이내).
+  - 예(KR 성적표): `MIHQ 성적표 #002 · 어제 09:00에 소개한 3개, 24시간 뒤 → $RAT -73% · $MM -94~95% · $PNN -94% · 측정 01-01 09:13 KST · 투자 조언 아님` + `https://memeiphq.github.io/#scoreboard`
+  - 예(KR 영수증): `MIHQ 영수증 #002 · $SPUNK → “$10M 목표” 대비 $64K (목표의 0.64%) · 공개 숫자 기록 · 투자 조언 아님` + `https://memeiphq.github.io/#feed`
+- **Top 2 · `다음 성적표까지 HH:MM:SS` 실시간 초시계 + 마퀴 헤더 직하 이동**
+  - 히어로 `LIVE` 칩 옆에 `다음 성적표까지 17:xx:xx` — `scoreboard.json`의 `meta.reference_time_kst`(09:00 KST) 기준 매일 다음 09:00까지 1초마다 감소. 0이 되면(오늘 데이터가 아직 안 올라왔을 때) `측정 중 · 보통 09:13 KST 공개` — 음수 표시 없음. 오늘 성적표가 이미 들어오면 다음 날 09:00으로 넘어감.
+  - `prefers-reduced-motion`에서는 정적 텍스트(`다음 성적표까지 17시간 10분` / `Next scoreboard in 17h 10m`)만 표시.
+  - 노란 슬로건 마퀴(`v48marq`)를 홈 최상단(헤더·내비 바로 아래, 첫 뷰포트 안)으로 이동 — 문구·다크/라이트 대비·모션 그대로.
+- **Top 3 · 오늘자 성적표 OG 미리보기 `assets/og_scoreboard.png` (1200×630) + `?d=2027-01-01`**
+  - 오늘(2027-01-01) 실제 성적표 `#002 · $RAT -73% · $MM -94~95% · $PNN -94% · 측정 2027-01-01 09:13 KST` + 02번 MIHQ 배지 + `투자 조언 아님 · Not financial advice` + `memeiphq.github.io`.
+  - `index.html` `og:image` / `twitter:image` → `https://memeiphq.github.io/assets/og_scoreboard.png?d=2027-01-01` (X 카드 캐시 우회). `og:title`·`og:description`·`twitter:title`·`twitter:description`·`alt`도 오늘 성적표 기준으로 정합화.
+- **보너스 · 히어로 `0.64%` 확대** — 홈 서브 줄의 `0.64%`를 30~40px(모바일 30.4~32.8px · 데스크톱 39.2px) 노란 강조 숫자 칩으로 키우고 `목표의 0.64%`(`{pct} of target` / `目標の 0.64%` / `目标的 0.64%`) 모수 병기를 유지.
+- **버전 표기**: `@memeiphq · MIHQ HUB v5.0`.
+- **QA (Playwright)**: 로컬 1280×900 + 390/360/320 × 4개국어 × 다크/라이트 × 6뷰 = 193페이지 issue 0, 콘솔·페이지 에러 0, 가로 넘침 0, 겹침 0. 추가 검증 — 초시계 1초 감소(4개국어) · reduced-motion 정적 표시 · 09:00 직후 `측정 중` 전환(모의 시계) · `intent/post` 팝업 URL · Web Share(터치) 호출 · 링크 복사 클립보드 값·`복사됨 ✓` 토스트 1.5초 · OG 메타·이미지 200.
+
+## v4.9에서 담긴 것 — 전 페이지 「1초 후킹」
 
 **공식: `큰 숫자 하나` + `그 숫자가 뭔지 8~12단어` + `누를 버튼 하나`. 나머지는 전부 `[자세히 보기 ▾]` 안으로.**
 
@@ -87,7 +106,7 @@ site_memeiphq_v4_public/
 │  ├─ scoreboard.json            # 24H SCOREBOARD (rows · today_picks + promo_capture·promo_note·promo_url)
 │  └─ weather_history.json       # 실측 날씨 스냅샷 · 자체 채점 예보
 ├─ assets/
-│  ├─ 02_memeiphq_stacked_badge.png · fonts/ · hq_logo.webp · hq_stamp.webp · favicon/앱 아이콘 · og_image.png
+│  ├─ 02_memeiphq_stacked_badge.png · fonts/ · hq_logo.webp · hq_stamp.webp · favicon/앱 아이콘 · og_image.png · og_scoreboard.png (v5.0 · 매일 09:00 성적표 카드)
 │  ├─ receipt_001.webp ~ receipt_003.webp
 │  └─ scoreboard/2027-01-01-*.png # today_picks 홍보 원글 캡처 3장
 ├─ scripts/snapshot_weather.py   # 날씨 스냅샷 로컬 스크립트 (stdlib, $0)

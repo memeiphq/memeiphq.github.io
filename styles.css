@@ -1846,3 +1846,60 @@ html[data-lang="en"] .v49-noair, html[data-lang="zh-Hans"] .v49-noair, html[data
   .masthead-tools .theme-btn { min-width: 34px; }
   .search-toggle { width: 32px; height: 32px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   v5.0 — X share buttons · live countdown to next scoreboard ·
+   slogan marquee right under the header · enlarged hero target % · copy toast
+   ══════════════════════════════════════════════════════════════════ */
+
+/* slogan marquee now sits directly under the header (home, first viewport) */
+.v50-marquee-top { margin: 0 0 2px; }
+
+/* hero: LIVE chip + countdown chip row */
+.v50-live-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.v50-cd { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 212, 0, 0.10); border: 1px solid rgba(255, 212, 0, 0.55); color: #FFE45C; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.v50-cd-t { font-family: var(--mono); font-weight: 900; font-size: 0.92rem; letter-spacing: 0.02em; color: #FFD400; }
+html[data-theme="light"] .v50-cd { background: #FFD400; border: 2px solid #0F2740; color: #0F2740; box-shadow: 2px 2px 0 #0F2740; }
+html[data-theme="light"] .v50-cd-t { color: #0F2740; }
+
+/* hero target % — 30–40px highlighted number chip (keeps “목표의 0.64%” wording) */
+.v50-sub-lead { display: block; }
+.v50-bigpct { display: inline-flex; align-items: baseline; gap: 0.3em; white-space: nowrap; padding: 3px 12px 4px; border-radius: 12px; font-size: 0.82em; font-weight: 900; line-height: 1.1; margin-top: 6px; background: rgba(255, 212, 0, 0.12); border: 1.5px solid rgba(255, 212, 0, 0.62); color: #FFE45C; box-shadow: 0 0 22px rgba(255, 212, 0, 0.22); }
+.v50-bigpct .v50-big-num { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 6vw, 2.45rem); line-height: 0.95; color: #FFD400; text-shadow: 0 0 24px rgba(255, 212, 0, 0.6); letter-spacing: 0.01em; }
+html[data-theme="light"] .v50-bigpct { background: #FFD400; border: 2px solid #0F2740; color: #0F2740; box-shadow: 3px 3px 0 #0F2740; }
+html[data-theme="light"] .v50-bigpct .v50-big-num { color: #0F2740; text-shadow: none; }
+
+/* X share bar (scoreboard under the big tiles · receipt cards front) */
+.v50-share { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 12px; }
+.v50-share-btn { min-height: 42px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit; font-size: 0.8rem; font-weight: 900; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.v50-share-btn.x { flex: 1 1 auto; min-width: 0; background: linear-gradient(180deg, #FFE96E 0%, #FFD400 55%, #F5C800 100%); color: #0F2740; border: 2px solid #0F2740; box-shadow: 0 0 16px rgba(255, 212, 0, 0.35); }
+.v50-share-btn.x:hover { filter: brightness(1.05); }
+.v50-share-btn.copy { flex: none; background: transparent; color: #F7F0DB; border: 1.5px solid rgba(255, 255, 255, 0.34); }
+.v50-share-btn.copy:hover { border-color: var(--yellow); color: var(--yellow); }
+html[data-theme="light"] .v50-share-btn.x { box-shadow: 3px 3px 0 #0F2740; }
+html[data-theme="light"] .v50-share-btn.copy { color: #0F2740; border: 2px solid #0F2740; background: #FFFDF4; box-shadow: 2px 2px 0 #0F2740; }
+.rc-share { margin-top: 12px; margin-bottom: 8px; }
+.rc-share .v50-share-btn { min-height: 38px; font-size: 0.78rem; }
+
+/* copy toast — “복사됨 ✓” for 1.5s */
+.v50-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 1200; display: inline-flex; align-items: center; justify-content: center; max-width: calc(100vw - 32px); padding: 9px 18px; border-radius: 999px; background: #FFD400; color: #0F2740; border: 2px solid #0F2740; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); font-size: 0.86rem; font-weight: 900; letter-spacing: -0.01em; pointer-events: none; }
+.v50-toast.is-err { background: #FF7A6B; }
+@media (min-width: 900px) { .v50-toast { bottom: 32px; } }
+
+@media (max-width: 820px) {
+  .v50-marquee-top { margin: 4px 0 2px; }
+  .v50-live-row { justify-content: center; gap: 6px; }
+  .v50-live-row .v48-live { margin: 0; }
+  .v50-cd { font-size: 0.68rem; padding: 4px 11px; gap: 6px; }
+  .v50-cd-t { font-size: 0.8rem; }
+  .v50-bigpct { display: flex; width: fit-content; margin: 6px auto 0; padding: 2px 10px 3px; }
+  .v50-bigpct .v50-big-num { font-size: clamp(1.9rem, 8.4vw, 2.2rem); }
+  .v50-share-btn { min-height: 40px; }
+  .rc-share { margin-top: 10px; margin-bottom: 6px; }
+  .rc-share .v50-share-btn { min-height: 38px; }
+}
+@media (max-width: 360px) {
+  .v50-share { gap: 6px; }
+  .v50-share-btn { font-size: 0.74rem; padding: 0 10px; }
+  .v50-share-btn.copy { padding: 0 8px; }
+}

@@ -1,4 +1,4 @@
-/* MEMEIPHQ · MIHQ HUB v4.8 — theme bootstrap (runs before paint, CSP-safe external file)
+/* MEMEIPHQ · MIHQ HUB v5.0 — theme bootstrap (runs before paint, CSP-safe external file)
    Priority: saved choice (hq_v4_theme, JSON string) → dark (A, default) · light = cream-navy (B). */
 (function () {
   'use strict';
