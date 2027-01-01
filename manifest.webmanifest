@@ -1,7 +1,7 @@
 {
   "name": "MEMEIPHQ — MIHQ HUB",
   "short_name": "MIHQ HUB",
-  "description": "Today's receipt, PROMISE vs CHAIN receipts, the feed, 6 upcoming MIHQ coins (locked · date TBD), a sealed meme vault, and a private tip line. $0/day.",
+  "description": "Today's receipt, PROMISE vs CHAIN receipts, a daily 09:00 KST 24H SCOREBOARD, 6 upcoming MIHQ coins (locked · date TBD), a sealed meme vault, and a private tip line. $0/day.",
   "id": "./",
   "start_url": "./?utm_source=pwa",
   "scope": "./",
@@ -38,6 +38,32 @@
   ],
   "shortcuts": [
     {
+      "name": "24H SCOREBOARD",
+      "short_name": "Scoreboard",
+      "description": "Daily 09:00 KST re-measure of yesterday's picks — numbers only",
+      "url": "./#scoreboard",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "THE FEED — PROMISE vs CHAIN receipts",
+      "short_name": "Feed",
+      "description": "PROMISE vs CHAIN receipt archive and private tip line",
+      "url": "./#feed",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "MIHQ WEATHER",
       "short_name": "Weather",
       "description": "Daily Solana new-pool weather — measured, graded the next day",
@@ -55,19 +81,6 @@
       "short_name": "Coins",
       "description": "6 upcoming MIHQ originals — locked, release date TBD",
       "url": "./#coins",
-      "icons": [
-        {
-          "src": "assets/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "THE FEED — receipts + scoreboard",
-      "short_name": "Feed",
-      "description": "PROMISE vs CHAIN receipts and daily 24H scoreboard archive",
-      "url": "./#feed",
       "icons": [
         {
           "src": "assets/icon-192.png",
