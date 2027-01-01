@@ -54,7 +54,7 @@
         <span class="sep" aria-hidden="true">/</span>
         <span class="topbar-next" data-i18n="status_next">NEXT · 09:00 KST SCOREBOARD</span>
         <span class="sep" aria-hidden="true">/</span>
-        <span class="topbar-ver">@memeiphq · MIHQ HUB v4.5</span>
+        <span class="topbar-ver">@memeiphq · MIHQ HUB v4.6</span>
       </div>
       <div class="topbar-right">
         <span id="clock" class="mono">—</span>
@@ -113,10 +113,9 @@
         <li><a class="nav-link" href="#home" data-nav="home" data-i18n="nav_home">Home</a></li>
         <li><a class="nav-link" href="#feed" data-nav="feed" data-i18n="nav_feed">Feed</a></li>
         <li><a class="nav-link" href="#coins" data-nav="coins" data-i18n="nav_coins">MIHQ Coins</a></li>
-        <li><a class="nav-link" href="#receipts" data-nav="receipts" data-i18n="nav_receipts">Receipts</a></li>
         <li class="doors-wrap">
           <button class="nav-link doors-btn" id="doors-btn" type="button" aria-expanded="false" aria-controls="doors-menu">
-            <span data-i18n="nav_doors">Doors</span><span class="caret" aria-hidden="true">▾</span>
+            <span data-i18n="nav_more">More</span><span class="caret" aria-hidden="true">▾</span>
           </button>
           <ul class="doors-menu" id="doors-menu" hidden></ul>
         </li>
@@ -142,15 +141,8 @@
     <section class="view is-active" id="view-home" data-view="home" aria-label="Home" data-i18n-aria="nav_home"></section>
     <section class="view" id="view-feed" data-view="feed" aria-label="The Feed" data-i18n-aria="nav_feed" hidden></section>
     <section class="view" id="view-coins" data-view="coins" aria-label="Coins" data-i18n-aria="coins_aria" hidden></section>
-    <section class="view" id="view-receipts" data-view="receipts" aria-label="PROMISE vs CHAIN receipts" hidden></section>
     <section class="view" id="view-weather" data-view="weather" aria-label="MIHQ WEATHER" hidden></section>
     <section class="view" id="view-ledger" data-view="ledger" aria-label="Transparent ledger" hidden></section>
-    <section class="view" id="view-coin1" data-view="coin1" aria-label="COIN #01" hidden></section>
-    <section class="view" id="view-coin2" data-view="coin2" aria-label="COIN #02" hidden></section>
-    <section class="view" id="view-coin3" data-view="coin3" aria-label="COIN #03" hidden></section>
-    <section class="view" id="view-coin4" data-view="coin4" aria-label="COIN #04" hidden></section>
-    <section class="view" id="view-coin5" data-view="coin5" aria-label="COIN #05" hidden></section>
-    <section class="view" id="view-coin6" data-view="coin6" aria-label="COIN #06" hidden></section>
   </main>
 
   <!-- ───────────── FOOTER ───────────── -->
@@ -169,7 +161,6 @@
       <div class="footer-links">
         <a href="#home" data-nav="home" data-i18n="nav_home">Home</a>
         <a href="#feed" data-nav="feed" data-i18n="nav_feed">Feed</a>
-        <a href="#receipts" data-nav="receipts" data-i18n="nav_receipts">Receipts</a>
         <a href="#coins" data-nav="coins" data-i18n="nav_coins">MIHQ Coins</a>
         <a href="#feed" data-nav="feed" data-anchor="feed-tip" data-i18n="nav_tip">Private tip</a>
         <a href="#weather" data-nav="weather" data-i18n="nav_weather">Weather</a>
@@ -204,7 +195,7 @@
   <dialog id="doors-sheet" class="sheet" aria-labelledby="sheet-title">
     <div class="sheet-inner">
       <div class="sheet-head">
-        <h2 id="sheet-title" data-i18n="doors_sheet_title">Doors &amp; more</h2>
+        <h2 id="sheet-title" data-i18n="nav_more">More</h2>
         <button class="icon-btn" type="button" data-close-dialog aria-label="Close" data-i18n-aria="close">✕</button>
       </div>
       <div class="sheet-list" id="doors-sheet-list"></div>
