@@ -1,7 +1,7 @@
 {
   "name": "MEMEIPHQ — MIHQ HUB",
   "short_name": "MIHQ HUB",
-  "description": "Today's receipt, PROMISE vs CHAIN receipts, the feed, 6 upcoming MIHQ coins (locked · date TBD), a vault of 52 stamped memes, and a private tip line. $0/day.",
+  "description": "Today's receipt, PROMISE vs CHAIN receipts, the feed, 6 upcoming MIHQ coins (locked · date TBD), a sealed meme vault, and a private tip line. $0/day.",
   "id": "./",
   "start_url": "./?utm_source=pwa",
   "scope": "./",
@@ -38,10 +38,10 @@
   ],
   "shortcuts": [
     {
-      "name": "MIHQ LAB · SEALED",
-      "short_name": "Lab",
-      "description": "52 memes in the vault — sealed until launch",
-      "url": "./#lab",
+      "name": "MIHQ WEATHER",
+      "short_name": "Weather",
+      "description": "Daily Solana new-pool weather — measured, graded the next day",
+      "url": "./#weather",
       "icons": [
         {
           "src": "assets/icon-192.png",
@@ -64,10 +64,10 @@
       ]
     },
     {
-      "name": "PROMISE vs CHAIN",
-      "short_name": "Receipts",
-      "description": "Public promises vs on-chain numbers",
-      "url": "./#receipts",
+      "name": "THE FEED — receipts + scoreboard",
+      "short_name": "Feed",
+      "description": "PROMISE vs CHAIN receipts and daily 24H scoreboard archive",
+      "url": "./#feed",
       "icons": [
         {
           "src": "assets/icon-192.png",

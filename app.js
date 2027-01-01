@@ -3,7 +3,8 @@
    - HOME = today only: TODAY'S RECEIPT + 24H SCOREBOARD + one-line numbers strip
    - FEED = archive: PROMISE vs CHAIN receipts + 24H SCOREBOARD history + PRIVATE TIP (#feed-tip)
    - MIHQ COINS: 6 LOCKED cards (COIN #01–#06) → inline detail panel + meme vault (opens at launch)
-   - MIHQ WEATHER board · TRANSPARENT LEDGER · 4 tabs (Home · Feed · MIHQ Coins · More) · v4.6
+   - MIHQ WEATHER board · TRANSPARENT LEDGER · 4 tabs (Home · Feed · MIHQ Coins · More) · v4.7
+   - v4.7: full audit — dynamic topbar, promo_url links, today's picks, grade badge fix, dead CSS/JS/i18n pruned
    - 4 languages EN · KR · 中文 · 日本語 · Light | Dark · strict CSP · XSS guards
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -16,7 +17,7 @@
   const VIEWS = ['home', 'feed', 'coins', 'weather', 'ledger'];
   const PRIMARY = ['home', 'feed', 'coins'];
   const STORE = {
-    lang: 'hq_v4_lang', theme: 'hq_v4_theme', lightboxIdx: 'hq_v4_lightbox',
+    lang: 'hq_v4_lang', theme: 'hq_v4_theme',
     ticker: 'hq_v4_ticker_paused',
   };
   const LANGS = ['en', 'ko', 'zh', 'ja'];
@@ -43,12 +44,9 @@
   "b2_title": "cumulative",
   "b3_line": "peaked above $100K · median peak <b>${m}</b>",
   "b3_title": "Aug 2026 graduates",
-  "bars_sub": "24h volume buckets · of {n} new pools",
-  "bars_title": "Today's distribution",
   "basis_sub": "pump.fun · why it matters",
   "basis_tag": "WHY IT MATTERS",
   "basis_title": "Basis rates",
-  "bill_vs_note": "Our bill: hosting $0 · API $0 · sync $0 · AI $0.",
   "brand_aria": "MEMEIPHQ — MIHQ HUB home",
   "brand_sub": "MIHQ HUB · TABLOID DESK · MEMES & RECEIPTS",
   "breadcrumb": "Breadcrumb",
@@ -65,30 +63,28 @@
   "close": "Close",
   "coin_announce": "COIN #{n} locked · Release date: TBD.",
   "coin_aria": "COIN #{n} — locked. Release date: TBD.",
-  "coin_body": "This coin is locked. Names, tickers and characters stay hidden until the release date is set. <b>6 coins locked and ready</b> — Release date: TBD.",
+  "coin_body": "This coin is locked. Names, tickers and characters stay hidden until the release date is set. <b>{n} coins locked and ready</b>.",
   "coin_details_hide": "Close ▴",
   "coin_details_show": "Details ▾",
   "coin_locked": "LOCKED",
   "coin_no": "COIN #{n}",
   "coin_release": "Release date: TBD",
+  "coin_vault_aria": "COIN #{n} meme vault — opens at launch",
+  "coin_vault_sub": "COIN #{n}’s memes open inside this card at launch. Until then, the vault stays sealed.",
   "coins_aria": "MIHQ Coins — 6 upcoming MIHQ memecoins",
-  "coins_badge": "6 MIHQ COINS LOCKED · DATE TBD",
   "coins_follow_btn": "Follow @memeiphq — release date drops there first",
   "coins_follow_note": "Names, tickers and the release date are announced on @memeiphq first.",
-  "coins_status": "6 MIHQ coins locked and ready · Release date: TBD",
   "coins_sub": "A dedicated meme coin series created and run by MIHQ itself. Each coin’s memes open right here in its card at launch.",
+  "coins_tape": "MIHQ COINS · {n} LOCKED",
+  "coins_title": "MIHQ Original Meme Coin Series",
   "coins_vault_kicker": "MIHQ MEME VAULT",
-  "coins_vault_title": "Meme Vault (opens at launch)",
   "coins_vault_note": "MIHQ memes open inside each coin card, together with that coin’s launch.",
   "coins_vault_tag": "SEALED · OPENS AT LAUNCH",
-  "coin_vault_sub": "COIN #{n}’s memes open inside this card at launch. Until then, the vault stays sealed.",
-  "coin_vault_aria": "COIN #{n} meme vault — opens at launch",
-  "coins_tape": "MIHQ COINS · 6 LOCKED",
-  "coins_title": "MIHQ Original Meme Coin Series",
+  "coins_vault_title": "Meme Vault (opens at launch)",
   "cost_ai": "AI credits",
   "cost_ai_d": "Zero on this page — static HTML/CSS/JS",
   "cost_api": "Market data",
-  "cost_api_d": "GeckoTerminal · DexScreener · RugCheck public APIs (free, CORS enabled)",
+  "cost_api_d": "GeckoTerminal · DexScreener public APIs (free, CORS enabled)",
   "cost_domain": "Domain (optional)",
   "cost_domain_d": "Free subdomain for now · a domain is optional",
   "cost_domain_sub": "~$1/mo optional",
@@ -110,7 +106,7 @@
   "def_sub": "how the numbers are made",
   "def_title": "Definition",
   "def_window": "Window",
-  "doc_desc": "MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, 52 stamped memes, 6 upcoming locked coins, and a private tip line that verifies before it publishes. No price predictions — stats only.",
+  "doc_desc": "MEMEIPHQ · MIHQ HUB — a tabloid desk for memes, a PROMISE vs CHAIN receipt DB, a $0/day weather station that grades its own forecasts, a sealed meme vault, 6 upcoming locked coins, and a private tip line that verifies before it publishes. No price predictions — stats only.",
   "doc_title": "MEMEIPHQ — MIHQ HUB · today’s receipt, the feed, coins & private tips",
   "doors_sub_ledger": "$0.00/day transparent ledger",
   "doors_sub_tip": "Private — no public queue",
@@ -130,22 +126,23 @@
   "feed_tag": "RECEIPTS + SCOREBOARDS · ARCHIVE",
   "feed_title": "THE FEED",
   "follow": "Follow @memeiphq",
-  "footer_note": "Static pages · no tracking, no accounts, no cookies — counters live in this browser only (localStorage). Nothing here is financial advice. Data: GeckoTerminal · DexScreener · RugCheck (free public APIs) · api.fxtwitter.com · public Solana RPC · congress.gov.",
+  "footer_note": "Static pages · no tracking, no accounts, no cookies — this browser stores only your language, theme and ticker pause (localStorage). Nothing here is financial advice. Data: GeckoTerminal · DexScreener (free public APIs) · api.fxtwitter.com · public Solana RPC.",
   "footer_tag": "today’s receipt · the feed · coins · private tips",
   "grade_sub": "self-grading log",
   "grade_tag": "MISSES PUBLISHED",
   "grade_title": "Yesterday's forecast vs today's measured",
   "hero_receipt_h1": "TODAY’S RECEIPT",
   "home_receipt_all": "All receipts",
-  "home_receipt_counter": "{n} tracked · verified public data only · $0.00/day bill",
+  "home_receipt_counter": "{n} tracked · verified public data only",
   "home_receipt_deck": "A memecoin receipt desk that prints public promises next to on-chain numbers — updated daily.",
   "home_receipt_kicker": "PROMISE vs CHAIN · TODAY’S RECEIPT",
   "home_receipt_open": "Open the receipt",
   "home_receipt_updated": "Update",
   "home_strip_coins": "MIHQ COINS",
-  "home_strip_coins_val": "6 locked · Release date: TBD",
+  "home_strip_coins_val": "{n} locked · Release date: TBD",
   "home_strip_label": "At a glance",
   "home_strip_ledger": "TRANSPARENT LEDGER",
+  "home_strip_ledger_val": "$0.00/day",
   "home_strip_weather": "MIHQ WEATHER",
   "l_bill_cap": "today's operating bill",
   "l_bill_meta": "Since brand merge (2026-12-22): <b>{d}</b> days · total spend <b>$0.00</b>",
@@ -170,7 +167,9 @@
   "nav_more": "More",
   "nav_tip": "Private tip",
   "nav_weather": "Weather",
-  "net_label": "MIHQ NETWORK",
+  "picks_link": "Original promo post ↗",
+  "picks_note": "Selected {date} · promo captures from the original posts · re-measured at the next 09:00 KST snapshot",
+  "picks_title": "{n} picks for the next 09:00 KST scoreboard",
   "primary_nav": "Primary",
   "r_claim_default": "The claim",
   "r_count": "{shown} of {total}",
@@ -186,7 +185,6 @@
   "r_stamp_fact": "FACT",
   "r_stamp_fact_note": "FACT — numbers measured from public sources",
   "r_stamp_joke": "JOKE",
-  "r_stamp_opinion": "OPINION",
   "r_timeline": "Timeline",
   "r_update": "Update",
   "r_wallets": "Wallets named in the post (public addresses)",
@@ -204,7 +202,7 @@
   "score_legal": "Public posts and public price snapshots only. Nothing here says any account broke the law or committed fraud. Not financial advice. Takedown/correction: DM @memeiphq",
   "score_mcap": "mcap now",
   "score_measured_chip": "Measured {asof} KST",
-  "score_note": "Daily 09:00 KST snapshot · measured {asof} KST · Public price snapshot (DexScreener) · Not financial advice",
+  "score_note": "Measured {asof} KST · Public price snapshot (DexScreener) · Not financial advice",
   "score_note_first": "First round measured {asof} KST (not 09:00) · Fixed at 09:00 KST daily from {from} · Public price snapshot (DexScreener) · Not financial advice",
   "score_promo": "Promo post",
   "score_sub": "Daily 09:00 KST snapshot",
@@ -244,8 +242,9 @@
   "st_verified": "VERIFIED",
   "st_vol": "Median 24h volume",
   "st_vol_sub": "24h volume · median",
-  "status_next": "NEXT · 09:00 KST SCOREBOARD",
-  "status_today": "TODAY · #002 $SPUNK 0.64% OF TARGET",
+  "status_next": "NEXT · {date} {time} KST SCOREBOARD",
+  "status_today": "TODAY · #{id} {name} {pct} OF TARGET",
+  "status_today_plain": "TODAY · #{id} {name}",
   "sum_median": "median FDV",
   "sum_nocalls": "no price calls",
   "sum_pools": "{n} new Solana pools",
@@ -280,7 +279,7 @@
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_score_top": "24H SCOREBOARD · {ticker} {pct} from high · mcap {mcap}",
   "tip_btn": "＋ Submit a private tip",
-  "tip_channel_b": "Private tip channel — being prepared.",
+  "tip_channel_b": "Private tip channel — X DM only.",
   "tip_channel_s": "Urgent tips go to @memeiphq by private X DM. This page is static and sends nothing.",
   "tip_copied": "Private memo copied. Paste it into a private X DM to @memeiphq — not a public post.",
   "tip_copy_fail": "Copy failed — select the memo text above and copy it manually.",
@@ -299,7 +298,7 @@
   "tip_memo_label": "Private memo — copied to your clipboard, nothing is sent",
   "tip_memo_tpl": "MIHQ private tip · {cat}\n{note}\n{url}\n— contact: {credit}",
   "tip_notice": "Tips are reviewed privately. We never publish pending targets so evidence stays intact.",
-  "tip_status_b": "Private tip channel — being prepared.",
+  "tip_status_b": "Private tip channel — X DM only.",
   "tip_status_s": "For urgent tips, DM @memeiphq on X privately. There is no public tip list, and no public post is opened from this page.",
   "tip_step_1": "Write a private memo — target link and one line on what to check.",
   "tip_step_2": "Copy it and send it to @memeiphq by private X DM. Never post it publicly.",
@@ -350,12 +349,9 @@
   "b2_title": "누적",
   "b3_line": "$100K 돌파 최고가 도달 · 중앙 최고 <b>${m}</b>",
   "b3_title": "2026년 8월 졸업생",
-  "bars_sub": "24h 거래량 구간 · 신규 풀 {n}개",
-  "bars_title": "오늘의 분포",
   "basis_sub": "pump.fun · 왜 중요한가",
   "basis_tag": "왜 중요한가",
   "basis_title": "기저율",
-  "bill_vs_note": "우리 청구서: 호스팅 $0 · API $0 · 동기화 $0 · AI $0.",
   "brand_aria": "MEMEIPHQ — MIHQ 허브 홈",
   "brand_sub": "MIHQ 허브 · 타블로이드 데스크 · 짤 & 영수증",
   "breadcrumb": "현재 위치",
@@ -372,30 +368,28 @@
   "close": "닫기",
   "coin_announce": "코인 #{n} 잠김 · 공개 일정: 미정.",
   "coin_aria": "코인 #{n} — 잠김. 공개 일정: 미정.",
-  "coin_body": "이 코인은 잠겨 있습니다. 이름·티커·캐릭터는 공개 일정이 정해질 때까지 숨겨 둡니다. <b>코인 6종 확정 준비 완료</b> — 공개 일정: 미정.",
+  "coin_body": "이 코인은 잠겨 있습니다. 이름·티커·캐릭터는 공개 일정이 정해질 때까지 숨겨 둡니다. <b>코인 {n}종 확정 준비 완료</b>.",
   "coin_details_hide": "접기 ▴",
   "coin_details_show": "자세히 ▾",
   "coin_locked": "잠김",
   "coin_no": "코인 #{n}",
   "coin_release": "공개 일정: 미정",
+  "coin_vault_aria": "코인 #{n} 짤방 금고 — 발행 시 공개",
+  "coin_vault_sub": "코인 #{n}의 짤방은 출시와 함께 이 카드 안에서 공개됩니다. 발행 전까지 봉인 상태로 유지됩니다.",
   "coins_aria": "MIHQ 코인 — 준비 중인 MIHQ 밈코인 6종",
-  "coins_badge": "MIHQ 코인 6종 잠김 · 공개일 미정",
   "coins_follow_btn": "Follow @memeiphq — 공개일은 여기서 가장 먼저",
   "coins_follow_note": "이름·티커·공개일은 @memeiphq에서 가장 먼저 발표합니다.",
-  "coins_status": "MIHQ 코인 6종 확정 준비 완료 · 공개 일정: 미정",
   "coins_sub": "MIHQ가 직접 만들고 운영하는 전용 밈코인 시리즈. 각 코인의 짤방은 출시와 함께 이 안에서 공개됩니다.",
+  "coins_tape": "MIHQ 코인 · {n}종 잠김",
+  "coins_title": "MIHQ 전용 밈코인 시리즈",
   "coins_vault_kicker": "MIHQ 짤방 금고",
-  "coins_vault_title": "짤방 금고 (발행 시 공개)",
   "coins_vault_note": "MIHQ 밈 짤방은 각 코인 출시와 함께, 코인 카드를 열면 그 안에서 공개됩니다.",
   "coins_vault_tag": "봉인 · 발행 시 공개",
-  "coin_vault_sub": "코인 #{n}의 짤방은 출시와 함께 이 카드 안에서 공개됩니다. 발행 전까지 봉인 상태로 유지됩니다.",
-  "coin_vault_aria": "코인 #{n} 짤방 금고 — 발행 시 공개",
-  "coins_tape": "MIHQ 코인 · 6종 잠김",
-  "coins_title": "MIHQ 전용 밈코인 시리즈",
+  "coins_vault_title": "짤방 금고 (발행 시 공개)",
   "cost_ai": "AI 크레딧",
   "cost_ai_d": "이 페이지에는 0 — 정적 HTML/CSS/JS",
   "cost_api": "시장 데이터",
-  "cost_api_d": "GeckoTerminal · DexScreener · RugCheck 공개 API (무료, CORS 허용)",
+  "cost_api_d": "GeckoTerminal · DexScreener 공개 API (무료, CORS 허용)",
   "cost_domain": "도메인 (선택)",
   "cost_domain_d": "지금은 무료 서브도메인 · 도메인은 선택",
   "cost_domain_sub": "~$1/월 선택",
@@ -417,7 +411,7 @@
   "def_sub": "숫자가 만들어지는 방식",
   "def_title": "정의",
   "def_window": "창",
-  "doc_desc": "MEMEIPHQ MIHQ 허브 — 짤 타블로이드 데스크, PROMISE vs CHAIN 영수증 DB, 자기 예보를 스스로 채점하는 $0/day 기상청, 도장 찍은 짤 52장, 준비 중인 밈코인 6종, 비공개로 검수하는 제보 창구. 가격 예측은 없습니다 — 숫자만.",
+  "doc_desc": "MEMEIPHQ MIHQ 허브 — 짤 타블로이드 데스크, PROMISE vs CHAIN 영수증 DB, 자기 예보를 스스로 채점하는 $0/day 기상청, 발행과 함께 열리는 봉인된 짤방 금고, 준비 중인 밈코인 6종, 비공개로 검수하는 제보 창구. 가격 예측은 없습니다 — 숫자만.",
   "doc_title": "MEMEIPHQ — MIHQ 허브 · 오늘의 영수증, 피드, 코인 & 비공개 제보",
   "doors_sub_ledger": "$0.00/day 투명 원장",
   "doors_sub_tip": "비공개 — 공개 대기열 없음",
@@ -437,27 +431,28 @@
   "feed_tag": "영수증 + 성적표 · 박제",
   "feed_title": "THE FEED",
   "follow": "Follow @memeiphq",
-  "footer_note": "정적 페이지 · 추적 없음, 계정 없음, 쿠키 없음 — 카운터는 이 브라우저에만 저장됩니다(localStorage). 이 사이트의 어떤 내용도 투자 조언이 아닙니다. 데이터: GeckoTerminal · DexScreener · RugCheck(무료 공개 API) · api.fxtwitter.com · 공개 Solana RPC · congress.gov.",
+  "footer_note": "정적 페이지 · 추적 없음, 계정 없음, 쿠키 없음 — 이 브라우저에는 언어·테마·티커 멈춤 설정만 저장됩니다(localStorage). 이 사이트의 어떤 내용도 투자 조언이 아닙니다. 데이터: GeckoTerminal · DexScreener(무료 공개 API) · api.fxtwitter.com · 공개 Solana RPC.",
   "footer_tag": "오늘의 영수증 · 피드 · 코인 · 비공개 제보",
   "grade_sub": "자체 채점 기록",
   "grade_tag": "빗나간 것도 공개",
   "grade_title": "어제 예보 vs 오늘 실측",
   "hero_receipt_h1": "오늘의 영수증",
   "home_receipt_all": "영수증 전체",
-  "home_receipt_counter": "추적 {n}건 · 확인된 공개 데이터만 · 하루 청구서 $0.00",
+  "home_receipt_counter": "추적 {n}건 · 확인된 공개 데이터만",
   "home_receipt_deck": "공개 약속과 온체인 숫자를 나란히 찍는 밈코인 영수증 데스크 — 매일 갱신",
   "home_receipt_kicker": "PROMISE vs CHAIN · 오늘의 영수증",
   "home_receipt_open": "영수증 열기",
   "home_receipt_updated": "업데이트",
   "home_strip_coins": "MIHQ 코인",
-  "home_strip_coins_val": "6개 잠김 · 공개일 미정",
+  "home_strip_coins_val": "{n}개 잠김 · 공개일 미정",
   "home_strip_label": "한눈에 보는 숫자",
   "home_strip_ledger": "투명 원장",
+  "home_strip_ledger_val": "$0.00/day",
   "home_strip_weather": "MIHQ WEATHER",
   "l_bill_cap": "오늘의 운영비",
   "l_bill_meta": "브랜드 통합(2026-12-22) 이후 <b>{d}</b>일 · 누적 지출 <b>$0.00</b>",
   "l_bill_sub": "실시간 청구서",
-  "l_bill_tag": "$0.00 / day",
+  "l_bill_tag": "$0.00 / 일",
   "l_bill_title": "오늘의 청구서",
   "l_const_sub": "모든 코인, 매번",
   "l_const_tag": "고정 규칙",
@@ -465,10 +460,10 @@
   "l_cost_sub": "월 기준",
   "l_cost_tag": "합계 $0.00 / 월",
   "l_cost_title": "운영비 원장",
-  "l_crumb": "TRANSPARENT LEDGER",
+  "l_crumb": "투명 원장",
   "l_fineprint": "광고 0개, 제휴 링크 0개, 추적 스크립트 0개. 모든 숫자는 공개 API와 공개 게시물에서만 옵니다.",
   "l_sub": "우리가 내는 모든 비용 항목과, 모든 코인이 따르는 헌법.",
-  "l_title": "TRANSPARENT LEDGER",
+  "l_title": "투명 원장",
   "lang_group": "언어",
   "nav_coins": "MIHQ 코인",
   "nav_feed": "피드",
@@ -477,7 +472,9 @@
   "nav_more": "더보기",
   "nav_tip": "비공개 제보",
   "nav_weather": "날씨",
-  "net_label": "MIHQ 네트워크",
+  "picks_link": "홍보 원글 보기 ↗",
+  "picks_note": "선정 {date} · 홍보 원글 캡처 포함 · 다음 09:00 KST 스냅샷에서 재측정",
+  "picks_title": "다음 09:00 KST 성적표 예약 {n}종",
   "primary_nav": "주요 메뉴",
   "r_claim_default": "주장",
   "r_count": "{shown} / {total}건",
@@ -493,7 +490,6 @@
   "r_stamp_fact": "사실",
   "r_stamp_fact_note": "FACT — 공개 출처에서 실측한 숫자",
   "r_stamp_joke": "농담",
-  "r_stamp_opinion": "의견",
   "r_timeline": "타임라인",
   "r_update": "업데이트",
   "r_wallets": "게시물에 나온 지갑 (공개 주소)",
@@ -511,7 +507,7 @@
   "score_legal": "공개된 게시물과 공개 시세 스냅샷만 기록합니다. 특정 계정의 위법성이나 사기 여부를 단정하지 않으며, 투자 조언이 아닙니다. 삭제·정정 요청: @memeiphq DM",
   "score_mcap": "현재 시총",
   "score_measured_chip": "{asof} KST 측정",
-  "score_note": "매일 09:00 KST 고정 스냅샷 · 측정 {asof} KST · 공개 시세 스냅샷(DexScreener) · 투자 조언 아님",
+  "score_note": "측정 {asof} KST · 공개 시세 스냅샷(DexScreener) · 투자 조언 아님",
   "score_note_first": "첫 회차 측정 시각: {asof} KST(09:00 아님) · {from}부터 매일 09:00 KST 고정 · 공개 시세 스냅샷(DexScreener) · 투자 조언 아님",
   "score_promo": "홍보 원글",
   "score_sub": "매일 09:00 KST 고정 스냅샷",
@@ -528,9 +524,9 @@
   "shortcuts_note": "입력칸에 글자를 치는 동안에는 단축키가 멈춥니다. 모든 조작은 Tab으로도 가능합니다.",
   "shortcuts_title": "키보드 단축키",
   "skip": "본문으로 건너뛰기",
-  "snap_live": "live",
-  "snap_script": "script",
-  "snap_seed": "seed",
+  "snap_live": "실시간",
+  "snap_script": "스크립트",
+  "snap_seed": "시드",
   "snap_sub": "weather_history.json",
   "snap_title": "스냅샷 기록",
   "st_100": "$100+ 비율",
@@ -551,8 +547,9 @@
   "st_verified": "검증됨",
   "st_vol": "거래량 중앙값",
   "st_vol_sub": "24h 거래량 · 중앙값",
-  "status_next": "다음 · 09:00 KST 성적표",
-  "status_today": "오늘 · #002 $SPUNK 목표의 0.64%",
+  "status_next": "다음 · {date} {time} KST 성적표",
+  "status_today": "오늘 · #{id} {name} 목표의 {pct}",
+  "status_today_plain": "오늘 · #{id} {name}",
   "sum_median": "FDV 중앙값",
   "sum_nocalls": "가격 예측 없음",
   "sum_pools": "솔라나 신규 풀 {n}개",
@@ -574,7 +571,7 @@
   "th_miss": "빗나감",
   "th_num": "#",
   "th_permin": "/min",
-  "th_pools": "Pools",
+  "th_pools": "풀",
   "th_src": "출처",
   "th_time": "시각 (KST)",
   "th_vol": "Vol",
@@ -587,7 +584,7 @@
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_score_top": "24H SCOREBOARD · {ticker} 고점 대비 {pct} · 시총 {mcap}",
   "tip_btn": "＋ 비공개 제보하기",
-  "tip_channel_b": "비공개 제보 채널 준비 중.",
+  "tip_channel_b": "비공개 제보 창구 — X DM 전용.",
   "tip_channel_s": "급한 제보는 X @memeiphq 비공개 DM으로. 이 페이지는 정적 페이지라 아무것도 전송하지 않습니다.",
   "tip_copied": "비공개 메모를 복사했습니다. 공개 게시가 아닌 X @memeiphq 비공개 DM에 붙여넣으세요.",
   "tip_copy_fail": "복사 실패 — 위 메모를 직접 선택해 복사해 주세요.",
@@ -606,7 +603,7 @@
   "tip_memo_label": "비공개 메모 — 클립보드에 복사만 되고 전송되지 않음",
   "tip_memo_tpl": "MIHQ 비공개 제보 · {cat}\n{note}\n{url}\n— 회신처: {credit}",
   "tip_notice": "제보 내용은 비공개로 검토합니다. 증거 인멸을 막기 위해 검토 대기 목록은 공개하지 않습니다.",
-  "tip_status_b": "비공개 제보 채널 준비 중.",
+  "tip_status_b": "비공개 제보 창구 — X DM 전용.",
   "tip_status_s": "급한 제보는 X @memeiphq 비공개 DM으로 보내 주세요. 공개 제보 목록은 없으며, 이 페이지에서 공개 게시글이 열리지 않습니다.",
   "tip_step_1": "비공개 메모 작성 — 대상 링크와 확인할 내용 한 줄.",
   "tip_step_2": "복사해서 X @memeiphq 비공개 DM으로 보내기. 공개 게시 금지.",
@@ -657,12 +654,9 @@
   "b2_title": "累计",
   "b3_line": "最高曾突破 $100K · 峰值中位数 <b>${m}</b>",
   "b3_title": "2026 年 8 月毕业生",
-  "bars_sub": "24h 成交额区间 · {n} 个新池",
-  "bars_title": "今日分布",
   "basis_sub": "pump.fun · 为什么重要",
   "basis_tag": "为什么重要",
   "basis_title": "基准率",
-  "bill_vs_note": "我们的账单：托管 $0 · API $0 · 同步 $0 · AI $0。",
   "brand_aria": "MEMEIPHQ — MIHQ HUB 首页",
   "brand_sub": "MIHQ HUB · 小报编辑部 · 梗图与收据",
   "breadcrumb": "当前位置",
@@ -679,30 +673,28 @@
   "close": "关闭",
   "coin_announce": "币种 #{n} 已锁定 · 发布日期：待定",
   "coin_aria": "币种 #{n} — 已锁定。发布日期：待定。",
-  "coin_body": "这枚币已锁定。名称、代码和角色在发布日期确定前保持隐藏。 <b>6枚币种已就绪并锁定</b> — 发布日期：待定。",
+  "coin_body": "这枚币已锁定。名称、代码和角色在发布日期确定前保持隐藏。<b>{n} 款币种已就绪并锁定</b>。",
   "coin_details_hide": "收起 ▴",
   "coin_details_show": "详情 ▾",
   "coin_locked": "已锁定",
   "coin_no": "币种 #{n}",
   "coin_release": "发布日期：待定",
+  "coin_vault_aria": "币种 #{n} 梗图金库 — 发行时公开",
+  "coin_vault_sub": "币种 #{n} 的梗图将在发行时于本卡片内公开。发行前保持封存状态。",
   "coins_aria": "MIHQ 迷因币 — 即将推出的 MIHQ 迷因币 6 种",
-  "coins_badge": "MIHQ 迷因币 6 款已锁定 · 发行日待定",
   "coins_follow_btn": "关注 @memeiphq — 发布日期最先在这里公布",
   "coins_follow_note": "名称、代码和发布日期都会在 @memeiphq 最先公布。",
-  "coins_status": "MIHQ 迷因币 6 枚已就绪并锁定 · 发行日期：待定",
   "coins_sub": "由 MIHQ 亲自打造并运营的专属迷因币系列。每枚币的梗图会在发行时于卡片内公开。",
+  "coins_tape": "MIHQ 迷因币 · {n} 款已锁定",
+  "coins_title": "MIHQ 原创迷因币系列",
   "coins_vault_kicker": "MIHQ 梗图金库",
-  "coins_vault_title": "梗图金库（发行时公开）",
   "coins_vault_note": "MIHQ 的梗图将随每枚币的发行，在币种卡片内公开。",
   "coins_vault_tag": "封存 · 发行时公开",
-  "coin_vault_sub": "币种 #{n} 的梗图将在发行时于本卡片内公开。发行前保持封存状态。",
-  "coin_vault_aria": "币种 #{n} 梗图金库 — 发行时公开",
-  "coins_tape": "MIHQ 迷因币 · 6 款已锁定",
-  "coins_title": "MIHQ 原创迷因币系列",
+  "coins_vault_title": "梗图金库（发行时公开）",
   "cost_ai": "AI 额度",
   "cost_ai_d": "本页为 0 — 纯静态 HTML/CSS/JS",
   "cost_api": "行情数据",
-  "cost_api_d": "GeckoTerminal · DexScreener · RugCheck 公开 API（免费，支持 CORS）",
+  "cost_api_d": "GeckoTerminal · DexScreener 公开 API（免费，支持 CORS）",
   "cost_domain": "域名（可选）",
   "cost_domain_d": "目前用免费子域名 · 域名可选",
   "cost_domain_sub": "约 $1/月，可选",
@@ -724,7 +716,7 @@
   "def_sub": "数字是怎么算出来的",
   "def_title": "定义",
   "def_window": "窗口",
-  "doc_desc": "MEMEIPHQ · MIHQ HUB — 梗图小报编辑部、PROMISE vs CHAIN 收据数据库、给自己预测打分的 $0/天 气象站、52 张盖章梗图、6 款即将推出的锁定币种，以及私下核实后再发布的私密投递通道。不做价格预测——只给数字。",
+  "doc_desc": "MEMEIPHQ · MIHQ HUB — 梗图小报编辑部、PROMISE vs CHAIN 收据数据库、给自己预测打分的 $0/天 气象站、随发行解锁的封存梗图库、6 款即将推出的锁定币种，以及私下核实后再发布的私密投递通道。不做价格预测——只给数字。",
   "doc_title": "MEMEIPHQ — MIHQ HUB · 今日收据、动态、币种与私密投递",
   "doors_sub_ledger": "$0.00/天 透明账本",
   "doors_sub_tip": "私密 — 无公开待审列表",
@@ -744,22 +736,23 @@
   "feed_tag": "收据 + 成绩单 · 存档",
   "feed_title": "THE FEED",
   "follow": "关注 @memeiphq",
-  "footer_note": "静态页面 · 无追踪、无账号、无 Cookie — 计数器只保存在本浏览器（localStorage）。本页任何内容都不是投资建议。数据：GeckoTerminal · DexScreener · RugCheck（免费公开 API）· api.fxtwitter.com · 公开 Solana RPC · congress.gov。",
+  "footer_note": "静态页面 · 无追踪、无账号、无 Cookie — 本浏览器仅保存语言、主题和行情条暂停设置（localStorage）。本页任何内容都不是投资建议。数据：GeckoTerminal · DexScreener（免费公开 API）· api.fxtwitter.com · 公开 Solana RPC。",
   "footer_tag": "今日收据 · 动态 · 币种 · 私密投递",
   "grade_sub": "自评分记录",
   "grade_tag": "偏差照登",
   "grade_title": "昨日预测 vs 今日实测",
   "hero_receipt_h1": "今日收据",
   "home_receipt_all": "全部收据",
-  "home_receipt_counter": "追踪 {n} 条 · 只用已核实的公开数据 · 每天账单 $0.00",
+  "home_receipt_counter": "追踪 {n} 条 · 只用已核实的公开数据",
   "home_receipt_deck": "把公开承诺与链上数字并排刊登的模因币收据台 — 每日更新",
   "home_receipt_kicker": "PROMISE vs CHAIN · 今日收据",
   "home_receipt_open": "打开收据",
   "home_receipt_updated": "更新",
   "home_strip_coins": "MIHQ 迷因币",
-  "home_strip_coins_val": "6 款锁定 · 发布日期待定",
+  "home_strip_coins_val": "{n} 款锁定 · 发布日期待定",
   "home_strip_label": "数字一览",
   "home_strip_ledger": "透明账本",
+  "home_strip_ledger_val": "$0.00/天",
   "home_strip_weather": "MIHQ WEATHER",
   "l_bill_cap": "今日运营账单",
   "l_bill_meta": "品牌合并（2026-12-22）以来 <b>{d}</b> 天 · 累计支出 <b>$0.00</b>",
@@ -772,7 +765,7 @@
   "l_cost_sub": "每月",
   "l_cost_tag": "合计 $0.00 / 月",
   "l_cost_title": "运营成本账本",
-  "l_crumb": "TRANSPARENT LEDGER",
+  "l_crumb": "透明账本",
   "l_fineprint": "0 个广告、0 个推广链接、0 个追踪脚本。所有数字都来自公开 API 与公开帖子。",
   "l_sub": "我们支付的每一笔费用，以及每枚币都遵守的宪法。",
   "l_title": "透明账本",
@@ -784,7 +777,9 @@
   "nav_more": "更多",
   "nav_tip": "私密投递",
   "nav_weather": "天气",
-  "net_label": "MIHQ 网络",
+  "picks_link": "查看宣传原帖 ↗",
+  "picks_note": "选出日期 {date} · 含宣传原帖截图 · 将在下次 09:00 KST 快照重新测量",
+  "picks_title": "下次 09:00 KST 成绩单候选 {n} 款",
   "primary_nav": "主导航",
   "r_claim_default": "主张",
   "r_count": "{shown} / {total} 条",
@@ -800,7 +795,6 @@
   "r_stamp_fact": "事实",
   "r_stamp_fact_note": "事实 — 从公开来源实测的数字",
   "r_stamp_joke": "玩笑",
-  "r_stamp_opinion": "观点",
   "r_timeline": "时间线",
   "r_update": "更新",
   "r_wallets": "帖子里点名的钱包（公开地址）",
@@ -818,7 +812,7 @@
   "score_legal": "仅记录公开帖子与公开行情快照。不认定任何账号违法或欺诈。非投资建议。删除/更正请求：私信 @memeiphq",
   "score_mcap": "当前市值",
   "score_measured_chip": "{asof} KST 测量",
-  "score_note": "每日 09:00 KST 固定快照 · 测量 {asof} KST · 公开行情快照（DexScreener）· 非投资建议",
+  "score_note": "测量 {asof} KST · 公开行情快照（DexScreener）· 非投资建议",
   "score_note_first": "首轮测量时间：{asof} KST（非 09:00）· 自 {from} 起每日 09:00 KST 固定 · 公开行情快照（DexScreener）· 非投资建议",
   "score_promo": "宣传原帖",
   "score_sub": "每日 09:00 KST 固定快照",
@@ -835,9 +829,9 @@
   "shortcuts_note": "在输入框中打字时快捷键会暂停。所有控件也都可以用 Tab 到达。",
   "shortcuts_title": "键盘快捷键",
   "skip": "跳到正文",
-  "snap_live": "live",
-  "snap_script": "script",
-  "snap_seed": "seed",
+  "snap_live": "实时",
+  "snap_script": "脚本",
+  "snap_seed": "种子",
   "snap_sub": "weather_history.json",
   "snap_title": "快照记录",
   "st_100": "$100+ 占比",
@@ -858,8 +852,9 @@
   "st_verified": "已核实",
   "st_vol": "24h 成交额中位数",
   "st_vol_sub": "24h 成交额 · 中位数",
-  "status_next": "下次 · 09:00 KST 成绩单",
-  "status_today": "今日 · #002 $SPUNK 目标的 0.64%",
+  "status_next": "下次 · {date} {time} KST 成绩单",
+  "status_today": "今日 · #{id} {name} 目标的 {pct}",
+  "status_today_plain": "今日 · #{id} {name}",
   "sum_median": "FDV 中位数",
   "sum_nocalls": "不做价格预测",
   "sum_pools": "Solana 新池 {n} 个",
@@ -881,7 +876,7 @@
   "th_miss": "偏差",
   "th_num": "#",
   "th_permin": "/min",
-  "th_pools": "Pools",
+  "th_pools": "池",
   "th_src": "来源",
   "th_time": "时间 (KST)",
   "th_vol": "Vol",
@@ -894,7 +889,7 @@
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_score_top": "24H SCOREBOARD · {ticker} 较最高点 {pct} · 市值 {mcap}",
   "tip_btn": "＋ 私密投递",
-  "tip_channel_b": "私密投递渠道 — 准备中。",
+  "tip_channel_b": "私密投递通道 — 仅限 X 私信。",
   "tip_channel_s": "紧急投递请走私信 X @memeiphq。本页是静态页面，不会发送任何内容。",
   "tip_copied": "私密备忘已复制。请粘贴到 X @memeiphq 的私信中，而不是公开帖子。",
   "tip_copy_fail": "复制失败 — 请手动选择上面的备忘文字复制。",
@@ -913,7 +908,7 @@
   "tip_memo_label": "私密备忘 — 仅复制到剪贴板，不会发送",
   "tip_memo_tpl": "MIHQ 私密投递 · {cat}\n{note}\n{url}\n— 联系方式：{credit}",
   "tip_notice": "投递内容私下审核。为防止证据被销毁，我们不公开待审目标列表。",
-  "tip_status_b": "私密投递渠道 — 准备中。",
+  "tip_status_b": "私密投递通道 — 仅限 X 私信。",
   "tip_status_s": "紧急投递请私信 X @memeiphq。本站没有公开投递列表，也不会从此页打开公开帖子。",
   "tip_step_1": "写一条私密备忘 — 目标链接和一行说明。",
   "tip_step_2": "复制后通过 X 私信发给 @memeiphq。切勿公开发布。",
@@ -964,12 +959,9 @@
   "b2_title": "累計",
   "b3_line": "最高で $100K 超え · ピーク中央値 <b>${m}</b>",
   "b3_title": "2026年8月の卒業生",
-  "bars_sub": "24h出来高バケット · 新規プール{n}件",
-  "bars_title": "今日の分布",
   "basis_sub": "pump.fun · なぜ重要か",
   "basis_tag": "なぜ重要か",
   "basis_title": "基準率",
-  "bill_vs_note": "私たちの請求書：ホスティング $0 · API $0 · 同期 $0 · AI $0。",
   "brand_aria": "MEMEIPHQ — MIHQ HUB ホーム",
   "brand_sub": "MIHQ HUB · タブロイド編集部 · ミーム＆領収書",
   "breadcrumb": "現在地",
@@ -986,30 +978,28 @@
   "close": "閉じる",
   "coin_announce": "コイン #{n} ロック中 · 公開日：未定",
   "coin_aria": "コイン #{n} — ロック中。公開日：未定。",
-  "coin_body": "このコインはロックされています。名前・ティッカー・キャラクターは公開日が決まるまで非公開です。 <b>6コイン確定・準備完了</b> — 公開日：未定。",
+  "coin_body": "このコインはロックされています。名前・ティッカー・キャラクターは公開日が決まるまで非公開です。<b>コイン{n}種確定・準備完了</b>。",
   "coin_details_hide": "閉じる ▴",
   "coin_details_show": "詳細 ▾",
   "coin_locked": "ロック中",
   "coin_no": "コイン #{n}",
   "coin_release": "公開日：未定",
+  "coin_vault_aria": "コイン #{n} ミーム金庫 — 発売時公開",
+  "coin_vault_sub": "コイン #{n} のミームは発売とともに、このカード内で公開されます。発売までは封印されたままです。",
   "coins_aria": "MIHQ コイン — 発売予定の MIHQ ミームコイン6種",
-  "coins_badge": "MIHQ コイン 6種ロック中 · 公開日未定",
   "coins_follow_btn": "@memeiphq をフォロー — 公開日はここで最初に発表",
   "coins_follow_note": "名前・ティッカー・公開日は @memeiphq で真っ先に発表します。",
-  "coins_status": "MIHQ コイン 6種確定・準備完了 · 公開日：未定",
   "coins_sub": "MIHQが自ら制作・運営する専用ミームコインシリーズ。各コインのミームは発売とともに、このカード内で公開されます。",
+  "coins_tape": "MIHQ コイン · {n}種ロック中",
+  "coins_title": "MIHQ 専用ミームコインシリーズ",
   "coins_vault_kicker": "MIHQ ミーム金庫",
-  "coins_vault_title": "ミーム金庫（発売時公開）",
   "coins_vault_note": "MIHQのミームは各コインの発売とともに、そのコインのカード内で公開されます。",
   "coins_vault_tag": "封印 · 発売時公開",
-  "coin_vault_sub": "コイン #{n} のミームは発売とともに、このカード内で公開されます。発売までは封印されたままです。",
-  "coin_vault_aria": "コイン #{n} ミーム金庫 — 発売時公開",
-  "coins_tape": "MIHQ コイン · 6種ロック中",
-  "coins_title": "MIHQ 専用ミームコインシリーズ",
+  "coins_vault_title": "ミーム金庫（発売時公開）",
   "cost_ai": "AI クレジット",
   "cost_ai_d": "このページは 0 — 静的 HTML/CSS/JS",
   "cost_api": "市場データ",
-  "cost_api_d": "GeckoTerminal · DexScreener · RugCheck 公開API（無料、CORS対応）",
+  "cost_api_d": "GeckoTerminal · DexScreener 公開API（無料、CORS対応）",
   "cost_domain": "ドメイン（任意）",
   "cost_domain_d": "今は無料サブドメイン · ドメインは任意",
   "cost_domain_sub": "約 $1/月 任意",
@@ -1031,7 +1021,7 @@
   "def_sub": "数字の作り方",
   "def_title": "定義",
   "def_window": "窓",
-  "doc_desc": "MEMEIPHQ · MIHQ HUB — ミームのタブロイド編集部、PROMISE vs CHAIN 領収書DB、自分の予報を自分で採点する $0/日の気象観測所、スタンプ入りミーム52枚、発売予定のロック済みコイン6種、そして非公開で検証してから公開するタレコミ窓口。価格予測はありません — 数字だけ。",
+  "doc_desc": "MEMEIPHQ · MIHQ HUB — ミームのタブロイド編集部、PROMISE vs CHAIN 領収書DB、自分の予報を自分で採点する $0/日の気象観測所、発売とともに開く封印ミーム金庫、発売予定のロック済みコイン6種、そして非公開で検証してから公開するタレコミ窓口。価格予測はありません — 数字だけ。",
   "doc_title": "MEMEIPHQ — MIHQ HUB · 今日の領収書、フィード、コイン、非公開タレコミ",
   "doors_sub_ledger": "$0.00/日の透明台帳",
   "doors_sub_tip": "非公開 — 公開待ち一覧なし",
@@ -1051,22 +1041,23 @@
   "feed_tag": "領収書 + 成績表 · アーカイブ",
   "feed_title": "THE FEED",
   "follow": "@memeiphq をフォロー",
-  "footer_note": "静的ページ · 追跡なし、アカウントなし、Cookieなし — カウンターはこのブラウザにだけ保存されます（localStorage）。このサイトの内容はどれも投資助言ではありません。データ：GeckoTerminal · DexScreener · RugCheck（無料公開API）· api.fxtwitter.com · 公開 Solana RPC · congress.gov。",
+  "footer_note": "静的ページ · 追跡なし、アカウントなし、Cookieなし — このブラウザに保存するのは言語・テーマ・ティッカー停止の設定だけです（localStorage）。このサイトの内容はどれも投資助言ではありません。データ：GeckoTerminal · DexScreener（無料公開API）· api.fxtwitter.com · 公開 Solana RPC。",
   "footer_tag": "今日の領収書 · フィード · コイン · 非公開タレコミ",
   "grade_sub": "自己採点ログ",
   "grade_tag": "外れも公開",
   "grade_title": "昨日の予報 vs 今日の実測",
   "hero_receipt_h1": "今日の領収書",
   "home_receipt_all": "すべての領収書",
-  "home_receipt_counter": "追跡 {n}件 · 確認済み公開データのみ · 1日の請求書 $0.00",
+  "home_receipt_counter": "追跡 {n}件 · 確認済み公開データのみ",
   "home_receipt_deck": "公開された約束とオンチェーンの数字を並べて載せるミームコイン領収書デスク — 毎日更新",
   "home_receipt_kicker": "PROMISE vs CHAIN · 今日の領収書",
   "home_receipt_open": "領収書を開く",
   "home_receipt_updated": "更新",
   "home_strip_coins": "MIHQ コイン",
-  "home_strip_coins_val": "6種ロック中 · 公開日未定",
+  "home_strip_coins_val": "{n}種ロック中 · 公開日未定",
   "home_strip_label": "ひと目で数字",
   "home_strip_ledger": "透明台帳",
+  "home_strip_ledger_val": "$0.00/日",
   "home_strip_weather": "MIHQ WEATHER",
   "l_bill_cap": "今日の運営費",
   "l_bill_meta": "ブランド統合（2026-12-22）から <b>{d}</b>日 · 累計支出 <b>$0.00</b>",
@@ -1079,7 +1070,7 @@
   "l_cost_sub": "月あたり",
   "l_cost_tag": "合計 $0.00 / 月",
   "l_cost_title": "運営費台帳",
-  "l_crumb": "TRANSPARENT LEDGER",
+  "l_crumb": "透明台帳",
   "l_fineprint": "広告0、アフィリエイト0、追跡スクリプト0。すべての数字は公開APIと公開投稿だけから来ています。",
   "l_sub": "私たちが払うすべての費用項目と、すべてのコインが守る憲法。",
   "l_title": "透明台帳",
@@ -1091,7 +1082,9 @@
   "nav_more": "もっと",
   "nav_tip": "非公開タレコミ",
   "nav_weather": "天気",
-  "net_label": "MIHQ ネットワーク",
+  "picks_link": "宣伝元ポストを見る ↗",
+  "picks_note": "選定 {date} · 宣伝元ポストのキャプチャ付き · 次回 09:00 KST スナップショットで再計測",
+  "picks_title": "次回 09:00 KST 成績表の候補{n}種",
   "primary_nav": "メインメニュー",
   "r_claim_default": "主張",
   "r_count": "{shown} / {total} 件",
@@ -1107,7 +1100,6 @@
   "r_stamp_fact": "事実",
   "r_stamp_fact_note": "事実 — 公開出典から実測した数字",
   "r_stamp_joke": "ジョーク",
-  "r_stamp_opinion": "意見",
   "r_timeline": "タイムライン",
   "r_update": "更新",
   "r_wallets": "投稿で名指しされたウォレット（公開アドレス）",
@@ -1125,7 +1117,7 @@
   "score_legal": "公開された投稿と公開相場のスナップショットのみを記録します。特定アカウントの違法性や詐欺を断定するものではありません。投資助言ではありません。削除・訂正のご連絡：@memeiphq DM",
   "score_mcap": "現在の時価総額",
   "score_measured_chip": "{asof} KST 測定",
-  "score_note": "毎日 09:00 KST 固定スナップショット · 測定 {asof} KST · 公開相場スナップショット（DexScreener）· 投資助言ではありません",
+  "score_note": "測定 {asof} KST · 公開相場スナップショット（DexScreener）· 投資助言ではありません",
   "score_note_first": "初回の測定時刻：{asof} KST（09:00 ではありません）· {from} から毎日 09:00 KST 固定 · 公開相場スナップショット（DexScreener）· 投資助言ではありません",
   "score_promo": "宣伝元ポスト",
   "score_sub": "毎日 09:00 KST 固定スナップショット",
@@ -1142,9 +1134,9 @@
   "shortcuts_note": "入力欄に文字を打っている間はショートカットが止まります。すべての操作は Tab でも可能です。",
   "shortcuts_title": "キーボードショートカット",
   "skip": "本文へスキップ",
-  "snap_live": "live",
-  "snap_script": "script",
-  "snap_seed": "seed",
+  "snap_live": "ライブ",
+  "snap_script": "スクリプト",
+  "snap_seed": "シード",
   "snap_sub": "weather_history.json",
   "snap_title": "スナップショット記録",
   "st_100": "$100+ 比率",
@@ -1165,8 +1157,9 @@
   "st_verified": "検証済み",
   "st_vol": "24h出来高 中央値",
   "st_vol_sub": "24h出来高 · 中央値",
-  "status_next": "次回 · 09:00 KST 成績表",
-  "status_today": "今日 · #002 $SPUNK 目標の0.64%",
+  "status_next": "次回 · {date} {time} KST 成績表",
+  "status_today": "今日 · #{id} {name} 目標の {pct}",
+  "status_today_plain": "今日 · #{id} {name}",
   "sum_median": "FDV中央値",
   "sum_nocalls": "価格予測なし",
   "sum_pools": "Solana 新規プール {n}件",
@@ -1188,7 +1181,7 @@
   "th_miss": "ズレ",
   "th_num": "#",
   "th_permin": "/min",
-  "th_pools": "Pools",
+  "th_pools": "プール",
   "th_src": "出典",
   "th_time": "時刻 (KST)",
   "th_vol": "Vol",
@@ -1201,7 +1194,7 @@
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_score_top": "24H SCOREBOARD · {ticker} 高値比 {pct} · 時価総額 {mcap}",
   "tip_btn": "＋ 非公開でタレコミ",
-  "tip_channel_b": "非公開タレコミ窓口 — 準備中。",
+  "tip_channel_b": "非公開タレコミ窓口 — X DM専用。",
   "tip_channel_s": "急ぎのタレコミは X の @memeiphq へ非公開 DM で。このページは静的ページで、何も送信しません。",
   "tip_copied": "非公開メモをコピーしました。公開投稿ではなく、X の @memeiphq への非公開 DM に貼り付けてください。",
   "tip_copy_fail": "コピーに失敗しました — 上のメモを選択して手動でコピーしてください。",
@@ -1220,7 +1213,7 @@
   "tip_memo_label": "非公開メモ — クリップボードにコピーするだけで送信されません",
   "tip_memo_tpl": "MIHQ 非公開タレコミ · {cat}\n{note}\n{url}\n— 連絡先：{credit}",
   "tip_notice": "タレコミは非公開で審査します。証拠隠滅を防ぐため、審査待ちの対象一覧は公開しません。",
-  "tip_status_b": "非公開タレコミ窓口 — 準備中。",
+  "tip_status_b": "非公開タレコミ窓口 — X DM専用。",
   "tip_status_s": "急ぎのタレコミは X の @memeiphq へ非公開 DM で。公開のタレコミ一覧はなく、このページから公開投稿が開くこともありません。",
   "tip_step_1": "非公開メモを書く — 対象リンクと確認してほしい点を一行。",
   "tip_step_2": "コピーして X の @memeiphq へ非公開 DM で送る。公開投稿はしない。",
@@ -1266,7 +1259,7 @@
     weather: null, receipts: null, feed: null, scoreboard: null, live: null, loaded: false,
     feedFilter: 'ALL', feedQuery: '', coinOpen: null,
     searchIndex: [], searchResults: [], searchActive: -1, searchFor: '',
-    lightboxIdx: null, tickerPaused: false,
+    tickerPaused: false,
   };
   const renderedKey = {};
 
@@ -1294,8 +1287,42 @@
   function feedLinkLabel(f) { return (f && (f['link_label_' + state.lang] || f.link_label)) || ''; }
   function tagLabel(tag) { const k = 'r_stamp_' + String(tag || '').toLowerCase(); const v = t(k); return v === k ? tag : v; }
   function statusLabel(s) { const k = 'st_' + String(s || '').toLowerCase(); const v = t(k); return v === k ? s : v; }
+  /* topbar status is computed from data — TODAY = latest receipt, NEXT = next 09:00 KST scoreboard */
+  function latestCaseTargetPct(c) {
+    const list = (c && c.measured) || [];
+    for (let i = 0; i < list.length; i++) {
+      const m = String((list[i] && list[i].sub) || '').match(/(\d+(?:\.\d+)?)%\s+of\s+the\s+\$?[\d.,]+\s*[KMBT]?\s*target/i);
+      if (m) return m[1] + '%';
+    }
+    return '';
+  }
+  function nextScoreboardKst() {
+    const meta = (state.scoreboard && state.scoreboard.meta) || {};
+    const ref = String(meta.reference_time_kst || '09:00').match(/^(\d{1,2}):(\d{2})$/);
+    const hh = ref ? Number(ref[1]) : 9, mm = ref ? Number(ref[2]) : 0;
+    const now = new Date();
+    const p = kstParts(now);
+    let cand = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), hh - 9, mm);
+    if (cand <= now.getTime()) cand += 86400000;
+    const q = kstParts(new Date(cand));
+    return { date: q.month + '-' + q.day, time: q.hour + ':' + q.minute };
+  }
   function updateStatusBar() {
-    $$('.topbar-left [data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    const todayEl = $('.topbar-today'), nextEl = $('.topbar-next');
+    const c = todaysReceipt();
+    if (todayEl) {
+      if (c) {
+        const name = c.token || c.subject || '';
+        const pct = latestCaseTargetPct(c);
+        todayEl.textContent = pct ? t('status_today', { id: c.id, name, pct }) : t('status_today_plain', { id: c.id, name });
+      } else {
+        todayEl.textContent = t('status_today_plain', { id: '—', name: '' }).replace(/\s+/g, ' ').trim();
+      }
+    }
+    if (nextEl) {
+      const nx = nextScoreboardKst();
+      nextEl.textContent = t('status_next', { date: nx.date, time: nx.time });
+    }
   }
 
   function storeGet(key, fallback) {
@@ -1353,26 +1380,6 @@
     if (n >= 100) return '$' + Number(n.toFixed(1));
     return '$' + Number(n.toFixed(2));
   }
-  function fmtMoney(v) {
-    if (v == null || isNaN(Number(v))) return '—';
-    const n = Number(v);
-    const abs = Math.abs(n);
-    if (abs >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
-    if (abs >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
-    if (abs >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
-    if (abs >= 1) return '$' + n.toFixed(2);
-    return '$' + n.toPrecision(2);
-  }
-  function fmtAge(ms) {
-    if (!ms || ms < 0) return '—';
-    const m = Math.floor(ms / 60000);
-    if (m < 60) return m + 'm';
-    const h = Math.floor(m / 60);
-    if (h < 24) return h + 'h ' + String(m % 60).padStart(2, '0') + 'm';
-    const d = Math.floor(h / 24);
-    return d + 'd ' + (h % 24) + 'h';
-  }
-  const shortAddr = (a) => (!a ? '—' : a.length > 14 ? a.slice(0, 6) + '…' + a.slice(-4) : a);
   const looksLikeAddress = (q) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q);
 
   /* strict URL / asset allow-lists — receipt and weather data are rendered through these */
@@ -1428,30 +1435,22 @@
     return graded.length ? graded[graded.length - 1] : null;
   }
 
-  /* ───────────── coin menu / sheet / footer ───────────── */  /* ───────────── More menu / sheet / footer (v4.6: Weather · Ledger · Private tip only) ───────────── */
+  /* ───────────── More menu / sheet (one source list: Weather · Ledger · Private tip) ───────────── */
+  const MORE_ITEMS = [
+    ['weather', 'nav_weather', 'doors_sub_weather', ''],
+    ['ledger', 'nav_ledger', 'doors_sub_ledger', ''],
+    ['feed', 'nav_tip', 'doors_sub_tip', 'feed-tip'],
+  ];
+  function moreItemHtml(cls, nav, labelKey, subKey, anchor) {
+    return `<button class="${cls}" type="button" data-nav="${nav}"${anchor ? ` data-anchor="${anchor}"` : ''}><span>${esc(t(labelKey))}<span class="door-link-sub">${esc(t(subKey))}</span></span></button>`;
+  }
   function renderDoorsMenu() {
     const menu = $('#doors-menu'); if (!menu) return;
-    const item = (nav, labelKey, subKey, anchor) => `<li><button class="door-link" type="button" data-nav="${nav}"${anchor ? ` data-anchor="${anchor}"` : ''}><span>${esc(t(labelKey))}<span class="door-link-sub">${esc(t(subKey))}</span></span></button></li>`;
-    menu.innerHTML = item('weather', 'nav_weather', 'doors_sub_weather')
-      + item('ledger', 'nav_ledger', 'doors_sub_ledger')
-      + item('feed', 'nav_tip', 'doors_sub_tip', 'feed-tip');
+    menu.innerHTML = MORE_ITEMS.map((m) => `<li>${moreItemHtml('door-link', m[0], m[1], m[2], m[3])}</li>`).join('');
   }
-
   function renderSheet() {
     const list = $('#doors-sheet-list'); if (!list) return;
-    const row = (nav, labelKey, subKey, anchor) => `<button class="sheet-item" type="button" data-nav="${nav}"${anchor ? ` data-anchor="${anchor}"` : ''}><span>${esc(t(labelKey))}<span class="door-link-sub">${esc(t(subKey))}</span></span></button>`;
-    list.innerHTML = [
-      row('weather', 'nav_weather', 'doors_sub_weather'),
-      row('ledger', 'nav_ledger', 'doors_sub_ledger'),
-      row('feed', 'nav_tip', 'doors_sub_tip', 'feed-tip'),
-    ].join('');
-  }
-
-    function renderFooterNet() {
-    const el = $('#footer-net'); if (!el) return;
-    let html = `<span class="net-label">${esc(t('net_label'))}</span>`;
-    COINS.forEach((c) => { html += `<span class="net-chip is-sealed">${esc(t('coin_no', { n: c.n }))} · ${esc(t('coin_locked'))}</span>`; });
-    el.innerHTML = html;
+    list.innerHTML = MORE_ITEMS.map((m) => moreItemHtml('sheet-item', m[0], m[1], m[2], m[3])).join('');
   }
 
   function updateNavCurrent() {
@@ -1473,7 +1472,6 @@
     updateStatusBar();
     renderDoorsMenu();
     renderSheet();
-    renderFooterNet();
     renderTicker();
     updateNavCurrent();
   }
@@ -1575,7 +1573,7 @@
     const out = JSON.parse(JSON.stringify(state.weather || {}));
     out.snapshots = weatherSnapshotsAsc();
     out.exported_at = new Date().toISOString();
-    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.5';
+    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.7';
     return JSON.stringify(out, null, 2) + '\n';
   }
   function downloadText(filename, mime, text) {
@@ -1679,7 +1677,6 @@
   function coinCardHtml(n) {
     const open = state.coinOpen === n;
     const inner = `
-        <span class="coin-badge">${esc(t('coin_locked'))}</span>
         <span class="coin-face"><span class="coin-lock" aria-hidden="true">${LOCK_SM}</span><span class="coin-stamp">${esc(t('coin_locked'))}</span></span>
         <span class="coin-meta"><b class="coin-no">${esc(t('coin_no', { n }))}</b><span class="coin-release">${esc(t('coin_release'))}</span><span class="coin-open-page">${esc(t(open ? 'coin_details_hide' : 'coin_details_show'))}</span></span>`;
     return `<button class="coin-card coin-card-btn coin-toggle" type="button" id="coin-card-${n}" data-action="coin-toggle" data-coin="${n}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="coin-detail" aria-label="${esc(t('coin_aria', { n }))}">${inner}
@@ -1693,7 +1690,7 @@
       <div>
         <span class="sealed-no">${esc(t('coin_no', { n }))}</span>
         <h2 class="sealed-title" id="coin-detail-title">${esc(t('coin_locked'))}</h2>
-        <p>${t('coin_body')}</p>
+        <p>${t('coin_body', { n: COINS.length })}</p>
         <p class="coin-release-line">${esc(t('coin_release'))}</p>
       </div>
     </div>
@@ -1712,6 +1709,7 @@
     const n = state.coinOpen;
     if (n) { panel.innerHTML = coinDetailHtml(n); panel.hidden = false; }
     else { panel.innerHTML = ''; panel.hidden = true; }
+    const vault = $('#coins-vault'); if (vault) vault.hidden = !!n;
     $$('#view-coins .coin-toggle').forEach((b) => {
       const on = b.dataset.coin === n;
       b.setAttribute('aria-expanded', String(on));
@@ -1721,7 +1719,7 @@
     function coinsVaultPanelHtml() {
     const lockId = 'coins-vault-title';
     return `
-    <section class="coins-vault" aria-labelledby="${lockId}">
+    <section class="coins-vault" id="coins-vault" aria-labelledby="${lockId}"${state.coinOpen ? ' hidden' : ''}>
       <div class="vault-lock" aria-hidden="true">${LOCK_BIG}</div>
       <div class="vault-copy">
         <span class="vault-kicker">${esc(t('coins_vault_kicker'))}</span>
@@ -1745,13 +1743,19 @@
     if (!v || v.indexOf('..') !== -1 || /^[a-z][a-z0-9+.-]*:/.test(v) || v.indexOf('//') === 0) return '';
     return /^assets\/[A-Za-z0-9._\-\/]+\.(png|jpe?g|webp|gif|avif)$/i.test(v) ? v : '';
   }
+  function promoLinkHtml(url, cls) {
+    const u = safeUrl(url);
+    return u !== '#' ? `<a class="ext-link ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t('picks_link'))}</a>` : '';
+  }
   function scoreRowHtml(r) {
     const cap = safeLocalImage(r.promo_capture);
     const pnote = String(r.promo_note || '').trim();
-    const promo = (cap || pnote) ? `
+    const plink = promoLinkHtml(r.promo_url, 'score-promo-link');
+    const promo = (cap || pnote || plink) ? `
         <div class="score-promo">
           ${cap ? `<img class="score-promo-img" src="${esc(cap)}" alt="${esc(pnote || t('score_promo'))}" loading="lazy" decoding="async">` : ''}
           ${pnote ? `<p class="score-promo-note"><b>${esc(t('score_promo'))}</b> ${esc(pnote)}</p>` : ''}
+          ${plink}
         </div>` : '';
     return `
       <li class="score-row">
@@ -1759,6 +1763,34 @@
         <div class="score-stat score-stat-pct"><b>${esc(r.from_high_pct)}</b><small>${esc(t('score_from_high'))}</small></div>
         <div class="score-stat score-stat-mc"><b>${esc(fmtMcapShort(r.mcap_usd))}</b><small>${esc(t('score_mcap'))}</small></div>${promo}
       </li>`;
+  }
+  /* today_picks (selected for the next 09:00 KST snapshot) — rendered in the Feed archive with promo captures + promo_url */
+  function picksHtml(meta) {
+    const sb = state.scoreboard;
+    const picks = (sb && Array.isArray(sb.today_picks)) ? sb.today_picks.filter((r) => r && r.ticker) : [];
+    if (!picks.length) return '';
+    const date = String((meta && meta.as_of_kst) || '').slice(0, 10);
+    const cards = picks.map((r) => {
+      const cap = safeLocalImage(r.promo_capture);
+      const pnote = String(r.promo_note || '').trim();
+      return `
+        <li class="pick-card">
+          <div class="pick-id"><b class="score-ticker">${esc(r.ticker)}</b><span class="score-name">${esc(r.name || '')}</span></div>
+          <div class="pick-stats">
+            <span class="pick-stat"><b>${esc(r.from_high_pct || '—')}</b><small>${esc(t('score_from_high'))}</small></span>
+            <span class="pick-stat"><b>${esc(fmtMcapShort(r.mcap_usd))}</b><small>${esc(t('score_mcap'))}</small></span>
+          </div>
+          ${cap ? `<img class="pick-img" src="${esc(cap)}" alt="${esc(pnote || t('score_promo'))}" loading="lazy" decoding="async">` : ''}
+          ${pnote ? `<p class="pick-note"><b>${esc(t('score_promo'))}</b> ${esc(pnote)}</p>` : ''}
+          ${promoLinkHtml(r.promo_url, 'pick-link')}
+        </li>`;
+    }).join('');
+    return `
+      <div class="score-picks">
+        <h3 class="picks-title">${esc(t('picks_title', { n: picks.length }))}</h3>
+        <p class="picks-note">${esc(t('picks_note', { date }))}</p>
+        <ul class="picks-list">${cards}</ul>
+      </div>`;
   }
   function scoreboardHtml(ctx) {
     const sb = state.scoreboard;
@@ -1785,6 +1817,7 @@
         <p class="score-legal">${esc(t('score_legal'))}</p>
         <p class="score-note">${esc(note)}</p>
       </div>
+      ${ctx === 'feed' ? picksHtml(meta) : ''}
     </section>`;
   }
 
@@ -1805,7 +1838,6 @@
           <h1 class="meme-h1" id="h-home">${esc(t('hero_receipt_h1'))}</h1>
           <p class="home-deck">${esc(t('home_receipt_deck'))}</p>
         </div>
-        <button class="btn btn-plain" type="button" data-nav="feed">${esc(t('home_receipt_all'))} <span aria-hidden="true">→</span></button>
       </div>
       ${receiptArticleHtml(c)}
     </section>`;
@@ -1815,8 +1847,8 @@
     <section class="home-strip" aria-label="${esc(t('home_strip_label'))}">
       <ul class="home-strip-list">
         <li><button class="strip-item" type="button" data-nav="weather"><span class="strip-label">${esc(t('home_strip_weather'))}</span><b class="strip-val">${weatherVal}</b></button></li>
-        <li><button class="strip-item" type="button" data-nav="ledger"><span class="strip-label">${esc(t('home_strip_ledger'))}</span><b class="strip-val">$0.00/day</b></button></li>
-        <li><button class="strip-item" type="button" data-nav="coins"><span class="strip-label">${esc(t('home_strip_coins'))}</span><b class="strip-val">${esc(t('home_strip_coins_val'))}</b></button></li>
+        <li><button class="strip-item" type="button" data-nav="ledger"><span class="strip-label">${esc(t('home_strip_ledger'))}</span><b class="strip-val">${esc(t('home_strip_ledger_val'))}</b></button></li>
+        <li><button class="strip-item" type="button" data-nav="coins"><span class="strip-label">${esc(t('home_strip_coins'))}</span><b class="strip-val">${esc(t('home_strip_coins_val', { n: COINS.length }))}</b></button></li>
       </ul>
       <a class="follow-btn strip-follow" href="${X_URL}" target="_blank" rel="noopener noreferrer">${X_SVG} <span>${esc(t('follow'))}</span></a>
     </section>`;
@@ -1924,7 +1956,7 @@
     <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('nav_coins'))}</span></nav>
     <div class="view-head coins-head">
       <div>
-        <div class="hero-kicker"><span class="tape">${esc(t('coins_tape'))}</span><span class="kicker-note">${esc(t('coins_badge'))}</span></div>
+        <div class="hero-kicker"><span class="tape">${esc(t('coins_tape', { n: COINS.length }))}</span></div>
         <h1 class="view-title coins-h1" id="h-coins">${coinsTitleHtml()}</h1>
         <p class="view-sub">${esc(t('coins_sub'))}</p>
       </div>
@@ -1932,7 +1964,6 @@
     <section class="coins-locked coins-page" aria-label="${esc(t('coins_aria'))}">
       <div class="coin-grid" role="list">${COIN_NUMS.map((n) => `<div class="coin-cell" role="listitem">${coinCardHtml(n)}</div>`).join('')}</div>
       <div class="coin-detail" id="coin-detail" ${state.coinOpen ? '' : 'hidden'}>${state.coinOpen ? coinDetailHtml(state.coinOpen) : ''}</div>
-      <p class="coins-status">${esc(t('coins_status'))}</p>
       ${coinsVaultPanelHtml()}
       <div class="coins-follow">
         <a class="btn btn-primary" href="${X_URL}" target="_blank" rel="noopener noreferrer">${X_SVG} ${esc(t('coins_follow_btn'))} ↗</a>
@@ -2041,7 +2072,7 @@
         <td class="g-forecast">${esc(fc.statement)}<small>${esc(fc.metric)} · ${fc.is_ceiling ? esc(t('w_ceiling')) : esc(t('w_floor'))} ${esc(fc.predicted_pct)}%</small></td>
         <td class="g-num">${measured}</td>
         <td class="g-num">${miss}</td>
-        <td><span class="status grade-${esc(fc.grade)}">${esc(fc.grade)}</span></td>
+        <td><span class="status grade-${esc(String(fc.grade).toLowerCase())}">${esc(fc.grade)}</span></td>
       </tr>`;
     }).join('');
 
@@ -2054,20 +2085,9 @@
     const defHtml = defRows.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')
       + `<dt>${esc(t('def_seed'))}</dt><dd>${esc((state.weather.meta && state.weather.meta.seed_note) || '')}</dd>`
       + `<dt>${esc(t('def_sources'))}</dt><dd>
-          <a class="ext-link" href="https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1" target="_blank" rel="noopener">GeckoTerminal new_pools</a>
-          <a class="ext-link" href="https://api.dexscreener.com/latest/dex/tokens/So11111111111111111111111111111111111111112" target="_blank" rel="noopener">DexScreener tokens</a>
+          <a class="ext-link" href="https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1" target="_blank" rel="noopener noreferrer">GeckoTerminal new_pools</a>
+          <a class="ext-link" href="https://api.dexscreener.com/latest/dex/tokens/So11111111111111111111111111111111111111112" target="_blank" rel="noopener noreferrer">DexScreener tokens</a>
         </dd>`;
-
-    /* bars */
-    const barRows = [
-      { label: '$100+', cls: 'b1', count: b.gte_100, share: sh.gte_100 },
-      { label: '$1K+', cls: 'b2', count: b.gte_1000, share: sh.gte_1000 },
-      { label: '$10K+', cls: 'b3', count: b.gte_10000, share: sh.gte_10000 },
-    ].map((r) => {
-      const w = r.share != null ? Math.max(0, Math.min(100, Number(r.share))) : 0;
-      const pctTxt = r.share != null ? r.share + '%' : '—';
-      return `<div class="bar-row"><span class="bar-label">${r.label}</span><progress class="bar-progress ${r.cls}" max="100" value="${w}" aria-label="${esc(r.label + ' share: ' + pctTxt)}"></progress><span class="bar-val">${r.count != null ? r.count : '—'} / ${n} · ${pctTxt}</span></div>`;
-    }).join('');
 
     /* snapshot log */
     const snaps = ((state.weather && state.weather.snapshots) || []).slice().reverse();
@@ -2120,14 +2140,13 @@
       <section class="panel" aria-labelledby="viz-hist-title">
         <div class="panel-head"><h2 class="panel-title" id="viz-hist-title">${esc(t('viz_hist_title'))} <small>${esc(t('viz_hist_sub', { n }))}</small></h2></div>
         ${histChartHtml(snap)}
-        <p class="viz-note">${esc(t('bars_sub', { n }))}</p>
       </section>
     </div>
     <div class="stat-grid">${statHtml}</div>
     <div class="two-col">
       <section class="panel" aria-labelledby="grade-title">
         <div class="panel-head"><h2 class="panel-title" id="grade-title">${esc(t('grade_title'))} <small>${esc(t('grade_sub'))}</small></h2><span class="panel-tag">${esc(t('grade_tag'))}</span></div>
-        <div class="table-wrap"><table class="grade-table">
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="grade-title"><table class="grade-table">
           <thead><tr><th scope="col">${esc(t('th_num'))}</th><th scope="col">${esc(t('th_issued'))}</th><th scope="col">${esc(t('th_forecast'))}</th><th scope="col">${esc(t('th_measured'))}</th><th scope="col">${esc(t('th_miss'))}</th><th scope="col">${esc(t('th_grade'))}</th></tr></thead>
           <tbody>${gradeRows}</tbody>
         </table></div>
@@ -2137,19 +2156,13 @@
         <dl class="def-list">${defHtml}</dl>
       </section>
     </div>
-    <div class="two-col">
-      <section class="panel" aria-labelledby="bars-title">
-        <div class="panel-head"><h2 class="panel-title" id="bars-title">${esc(t('bars_title'))} <small>${esc(t('bars_sub', { n }))}</small></h2></div>
-        <div class="bars">${barRows}</div>
-      </section>
-      <section class="panel" aria-labelledby="snap-title">
-        <div class="panel-head"><h2 class="panel-title" id="snap-title">${esc(t('snap_title'))} <small>${esc(t('snap_sub'))}</small></h2></div>
-        <div class="table-wrap"><table class="snap-table">
-          <thead><tr><th scope="col">${esc(t('th_time'))}</th><th scope="col">${esc(t('th_pools'))}</th><th scope="col">${esc(t('th_window'))}</th><th scope="col">${esc(t('th_permin'))}</th><th scope="col">${esc(t('th_10k'))}</th><th scope="col">${esc(t('th_fdv'))}</th><th scope="col">${esc(t('th_vol'))}</th><th scope="col">${esc(t('th_src'))}</th></tr></thead>
-          <tbody>${snapRows}</tbody>
-        </table></div>
-      </section>
-    </div>
+    <section class="panel" aria-labelledby="snap-title">
+      <div class="panel-head"><h2 class="panel-title" id="snap-title">${esc(t('snap_title'))} <small>${esc(t('snap_sub'))}</small></h2></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="snap-title"><table class="snap-table">
+        <thead><tr><th scope="col">${esc(t('th_time'))}</th><th scope="col">${esc(t('th_pools'))}</th><th scope="col">${esc(t('th_window'))}</th><th scope="col">${esc(t('th_permin'))}</th><th scope="col">${esc(t('th_10k'))}</th><th scope="col">${esc(t('th_fdv'))}</th><th scope="col">${esc(t('th_vol'))}</th><th scope="col">${esc(t('th_src'))}</th></tr></thead>
+        <tbody>${snapRows}</tbody>
+      </table></div>
+    </section>
     <section class="panel" aria-labelledby="basis-title">
       <div class="panel-head"><h2 class="panel-title" id="basis-title">${esc(t('basis_title'))} <small>${esc(t('basis_sub'))}</small></h2><span class="panel-tag">${esc(t('basis_tag'))}</span></div>
       <div class="basis-grid">${basisHtml}</div>
@@ -2187,7 +2200,6 @@
     const tracking = c.tracking ? `<div class="tracking-box">⏳ ${esc(c.tracking.label)}</div>` : '';
     const recheck = c.recheck ? `<p class="case-note"><b>${esc(t('r_recheck'))}</b> ${esc(c.recheck)}</p>` : '';
     const alt = t('r_zoom_alt') + ` #${c.id}: ${shownHeadline}`;
-    let scanBtn = '';
     const orig = state.lang !== 'en'
       ? `<details class="case-orig"><summary>${esc(t('r_orig_show'))}</summary><p lang="en">${esc(c.headline)}</p><p lang="en">${esc(c.summary)}</p></details>`
       : '';
@@ -2241,7 +2253,7 @@
         ${recheck}
       </div>
       <footer class="case-foot">
-        <div class="case-links">${links}${scanBtn}</div>
+        <div class="case-links">${links}</div>
         <p class="case-disclaimer" lang="${LANG_HTML[dLang]}">${esc(dText)}</p>
       </footer>
     </article>`;
@@ -2266,7 +2278,7 @@
     <div class="two-col ledger-top">
       <section class="panel" aria-labelledby="cost-title">
         <div class="panel-head"><h2 class="panel-title" id="cost-title">${esc(t('l_cost_title'))} <small>${esc(t('l_cost_sub'))}</small></h2><span class="panel-tag">${esc(t('l_cost_tag'))}</span></div>
-        <div class="table-wrap"><table class="cost-table">
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cost-title"><table class="cost-table">
           <thead><tr><th scope="col">${esc(t('th_item'))}</th><th scope="col">${esc(t('th_desc'))}</th><th scope="col">${esc(t('th_cost'))}</th></tr></thead>
           <tbody>
             <tr><td>${esc(t('cost_hosting'))}</td><td>${esc(t('cost_hosting_d'))}</td><td>$0.00</td></tr>
@@ -2285,7 +2297,6 @@
         <div class="bill-cap">${esc(t('l_bill_cap'))}</div>
         <div class="bill-meta">${t('l_bill_meta', { d: days })}</div>
         <div class="vs-row"><span class="vs-label">MEMEIPHQ</span><span class="vs-bar"><i class="vs-fill-low"></i></span><b>$0.00/day</b></div>
-        <p class="vs-note">${esc(t('bill_vs_note'))}</p>
       </section>
     </div>
     <section class="panel" aria-labelledby="const-title">
@@ -2708,7 +2719,6 @@
         if (a === 'lightbox') {
           const dlg = $('#lightbox'); const img = $('#lightbox-img'); const cap = $('#lightbox-cap');
           if (dlg && img && cap) {
-            state.lightboxIdx = null;
             img.src = safeAsset(act.dataset.img); img.alt = act.dataset.alt || '';
             cap.textContent = act.dataset.cap || '';
             if (dlg.showModal) dlg.showModal();
@@ -2735,8 +2745,6 @@
           showCopyFeedback(t('viz_download_done', { f: fn }), false);
           return;
         }
-        /* ── v4.2 actions ── */
-        if (a === 'coin-locked') { announce(t('coin_announce', { n: act.dataset.coin || '01' })); closeDoorsMenu(false); return; }
         if (a === 'tip-open') { openTipDialog(); return; }
         if (a === 'tip-copy') {
           const v = validateTip();
@@ -2760,7 +2768,6 @@
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     });
     const lbDlg = document.getElementById('lightbox');
-    if (lbDlg) lbDlg.addEventListener('close', () => { state.lightboxIdx = null; });
     if (lbDlg) { const lbImg = document.getElementById('lightbox-img'); if (lbImg) lbImg.addEventListener('error', () => { /* offline/test fixture: ignore */ }); }
 
     /* search combobox */
