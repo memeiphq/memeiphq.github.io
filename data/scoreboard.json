@@ -8,7 +8,7 @@
     "as_of_kst": "2027-01-01 09:13",
     "as_of_utc": "2027-01-01T00:13:10Z",
     "source": "DexScreener public API",
-    "policy": "Public price snapshots of coins that spiked in the previous 24 hours — measured numbers only. No price predictions, no verdict on any account, not financial advice. Optional row fields for promo-post captures: promo_capture = same-origin image path under assets/scoreboard/ (e.g. assets/scoreboard/2027-01-01-rat.png; external URLs are blocked by the site CSP) and promo_note = one-line factual note on the public promo post. Leave both blank when no capture exists — the card hides the promo slot automatically. today_picks is not rendered on the page yet: it holds the coins selected on 2027-01-01 for the next 09:00 KST re-measurement, with the same core fields plus a promo capture captured on the selection date."
+    "policy": "Public price snapshots of coins that spiked in the previous 24 hours — measured numbers only. No price predictions, no verdict on any account, not financial advice. Optional promo fields on a row: promo_capture = same-origin image path under assets/scoreboard/ (e.g. assets/scoreboard/2027-01-01-rat.png; external URLs are blocked by the site CSP), promo_note = one-line factual note on the public promo post, promo_url = link to the original public promo post (rendered as the 'Original promo post' link, rel=noopener noreferrer). Leave them blank when no capture exists — the card hides the promo slot automatically. today_picks holds the coins selected on 2027-01-01 for the next 09:00 KST re-measurement (same core fields plus promo_capture / promo_note / promo_url); the Feed scoreboard archive renders it under the picks block."
   },
   "rows": [
     {
