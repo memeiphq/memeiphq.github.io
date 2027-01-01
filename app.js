@@ -1,9 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════
    MEMEIPHQ — MIHQ HUB · app.js (clean public build · vanilla JS, no build, no tracking)
    - TODAY'S RECEIPT hero (PROMISE vs CHAIN) + THE FEED + PRIVATE TIP (#feed-tip)
-   - 52 MEMES IN THE VAULT teaser · MIHQ LAB · SEALED (no meme files shipped)
-   - COINS tab: 6 LOCKED coin cards (COIN #01–#06 · Release date: TBD)
-   - MIHQ WEATHER board · TRANSPARENT LEDGER · 24H SCOREBOARD · v4.4
+   - MIHQ COINS: 6 LOCKED coin cards (COIN #01–#06 · Release date: TBD) · meme vault inside each coin page
+   - MIHQ WEATHER board · TRANSPARENT LEDGER · 24H SCOREBOARD · v4.5
    - 4 languages EN · KR · 中文 · 日本語 · Light | Dark · strict CSP · XSS guards
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -13,8 +12,8 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   const X_URL = 'https://x.com/memeiphq';
-  const VIEWS = ['home', 'feed', 'coins', 'receipts', 'lab', 'weather', 'ledger', 'coin1', 'coin2', 'coin3', 'coin4', 'coin5', 'coin6'];
-  const PRIMARY = ['home', 'feed', 'coins', 'receipts', 'lab'];
+  const VIEWS = ['home', 'feed', 'coins', 'receipts', 'weather', 'ledger', 'coin1', 'coin2', 'coin3', 'coin4', 'coin5', 'coin6'];
+  const PRIMARY = ['home', 'feed', 'coins', 'receipts'];
   const STORE = {
     lang: 'hq_v4_lang', theme: 'hq_v4_theme', lightboxIdx: 'hq_v4_lightbox',
     ticker: 'hq_v4_ticker_paused',
@@ -72,16 +71,24 @@
   "coin_locked": "LOCKED",
   "coin_no": "COIN #{n}",
   "coin_release": "Release date: TBD",
-  "coins_aria": "Coins — 6 upcoming MIHQ memecoins",
-  "coins_badge": "6 COINS LOCKED · DATE TBD",
+  "coins_aria": "MIHQ Coins — 6 upcoming MIHQ memecoins",
+  "coins_badge": "6 MIHQ COINS LOCKED · DATE TBD",
   "coins_follow_btn": "Follow @memeiphq — release date drops there first",
   "coins_follow_note": "Names, tickers and the release date are announced on @memeiphq first.",
-  "coins_kicker": "MIHQ MEMECOIN SERIES",
-  "coins_open": "Open Coins",
-  "coins_status": "6 coins locked and ready · Release date: TBD",
-  "coins_sub": "Six originals are locked and ready. Names, tickers and characters stay hidden until the release date is set — no silhouettes, no hints, no tickers.",
-  "coins_tape": "COINS · 6 LOCKED",
-  "coins_title": "MIHQ Memecoin Series — 6 Upcoming Originals",
+  "coins_kicker": "MIHQ ORIGINAL MEME COIN SERIES",
+  "coins_open": "Open MIHQ Coins",
+  "coins_status": "6 MIHQ coins locked and ready · Release date: TBD",
+  "coins_sub": "A dedicated meme coin series created and run by MIHQ itself. Each coin’s memes open right here on its coin page at launch.",
+  "coins_vault_kicker": "MIHQ MEME VAULT",
+  "coins_vault_title": "Meme Vault (opens at launch)",
+  "coins_vault_note": "MIHQ memes open inside each coin’s page, together with that coin’s launch.",
+  "coins_vault_tag": "SEALED · OPENS AT LAUNCH",
+  "coin_vault_sub": "COIN #{n}’s memes open on this page at launch. Until then, the vault stays sealed.",
+  "coin_vault_aria": "COIN #{n} meme vault — opens at launch",
+  "coin_open_page": "View coin page →",
+  "doors_coins_vault_note": "The meme vault lives inside each coin page.",
+  "coins_tape": "MIHQ COINS · 6 LOCKED",
+  "coins_title": "MIHQ Original Meme Coin Series",
   "cost_ai": "AI credits",
   "cost_ai_d": "Zero on this page — static HTML/CSS/JS",
   "cost_api": "Market data",
@@ -167,19 +174,12 @@
   "l_fineprint": "0 ads, 0 affiliate links, 0 tracking scripts. Every number comes from public APIs and public posts.",
   "l_sub": "Every line item we pay, and the constitution every coin ships with.",
   "l_title": "TRANSPARENT LEDGER",
-  "lab_aria": "MIHQ LAB gallery",
-  "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ Submit a private tip",
-  "lab_sealed_sub": "Our 52 stamped memes stay locked until launch.",
-  "lab_sealed_tag": "LOCKED · 52 IN VAULT",
-  "lab_sealed_title": "MIHQ LAB · SEALED",
   "lang_group": "Language",
   "meter_live": "LIVE · {t}",
-  "nav_coins": "Coins",
+  "nav_coins": "MIHQ Coins",
   "nav_doors": "Doors",
   "nav_feed": "Feed",
   "nav_home": "Home",
-  "nav_lab": "Lab",
   "nav_ledger": "Ledger",
   "nav_more": "More",
   "nav_receipts": "Receipts",
@@ -303,8 +303,8 @@
   "theme_light": "Light",
   "ticker_label": "MIHQ news ticker",
   "ticker_pause": "Pause ticker",
-  "ticker_tpl_coins": "6 COINS LOCKED — Release date: TBD",
-  "ticker_tpl_lab_sealed": "MIHQ LAB — 52 memes locked until launch",
+  "ticker_tpl_coins": "MIHQ COINS — 6 locked · Release date: TBD",
+  "ticker_tpl_coin_vault": "MIHQ COINS — each coin’s meme vault opens at launch",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ share {share}% · {grade} {miss}",
   "tip_btn": "＋ Submit a private tip",
@@ -333,9 +333,6 @@
   "tip_step_2": "Copy it and send it to @memeiphq by private X DM. Never post it publicly.",
   "tip_step_3": "Reviewed privately. Nothing is published until it is verified.",
   "tip_title": "Submit a private tip",
-  "vault_kicker": "SEALED UNTIL LAUNCH",
-  "vault_note": "Our 52 stamped memes stay locked until launch. Meanwhile, send funny public memes & absurd coin claims through a private tip!",
-  "vault_title": "52 MEMES IN THE VAULT",
   "viz_copy_done": "Copied — paste it into an X post.",
   "viz_copy_fail": "Copy failed — select the text below and copy manually.",
   "viz_copy_line": "X-ready one-liner",
@@ -407,16 +404,24 @@
   "coin_locked": "잠김",
   "coin_no": "코인 #{n}",
   "coin_release": "공개 일정: 미정",
-  "coins_aria": "코인 — 준비 중인 MIHQ 밈코인 6종",
-  "coins_badge": "코인 6종 잠김 · 공개일 미정",
+  "coins_aria": "MIHQ 코인 — 준비 중인 MIHQ 밈코인 6종",
+  "coins_badge": "MIHQ 코인 6종 잠김 · 공개일 미정",
   "coins_follow_btn": "Follow @memeiphq — 공개일은 여기서 가장 먼저",
   "coins_follow_note": "이름·티커·공개일은 @memeiphq에서 가장 먼저 발표합니다.",
-  "coins_kicker": "MIHQ 밈코인 시리즈",
-  "coins_open": "코인 전체 보기",
-  "coins_status": "코인 6종 확정 준비 완료 · 공개 일정: 미정",
-  "coins_sub": "준비된 밈코인 6종이 잠겨 있습니다. 이름·티커·캐릭터는 공개 일정이 정해질 때까지 숨겨 둡니다 — 실루엣·힌트·티커 없음.",
-  "coins_tape": "코인 · 6종 잠김",
-  "coins_title": "MIHQ 준비 중인 밈코인 시리즈 · 6종",
+  "coins_kicker": "MIHQ 전용 밈코인 시리즈",
+  "coins_open": "MIHQ 코인 보기",
+  "coins_status": "MIHQ 코인 6종 확정 준비 완료 · 공개 일정: 미정",
+  "coins_sub": "MIHQ가 직접 만들고 운영하는 전용 밈코인 시리즈. 각 코인의 짤방은 출시와 함께 이 안에서 공개됩니다.",
+  "coins_vault_kicker": "MIHQ 짤방 금고",
+  "coins_vault_title": "짤방 금고 (발행 시 공개)",
+  "coins_vault_note": "MIHQ 밈 짤방은 각 코인 출시와 함께 코인 페이지 안에서 공개됩니다",
+  "coins_vault_tag": "봉인 · 발행 시 공개",
+  "coin_vault_sub": "코인 #{n}의 짤방은 출시와 함께 이 페이지 안에서 공개됩니다. 발행 전까지 봉인 상태로 유지됩니다.",
+  "coin_vault_aria": "코인 #{n} 짤방 금고 — 발행 시 공개",
+  "coin_open_page": "코인 페이지 보기 →",
+  "doors_coins_vault_note": "짤방 금고는 각 코인 페이지 안에 있습니다.",
+  "coins_tape": "MIHQ 코인 · 6종 잠김",
+  "coins_title": "MIHQ 전용 밈코인 시리즈",
   "cost_ai": "AI 크레딧",
   "cost_ai_d": "이 페이지에는 0 — 정적 HTML/CSS/JS",
   "cost_api": "시장 데이터",
@@ -502,19 +507,12 @@
   "l_fineprint": "광고 0개, 제휴 링크 0개, 추적 스크립트 0개. 모든 숫자는 공개 API와 공개 게시물에서만 옵니다.",
   "l_sub": "우리가 내는 모든 비용 항목과, 모든 코인이 따르는 헌법.",
   "l_title": "TRANSPARENT LEDGER",
-  "lab_aria": "MIHQ LAB 갤러리",
-  "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ 비공개 제보하기",
-  "lab_sealed_sub": "도장 찍은 짤 52장은 발행 전까지 잠겨 있습니다.",
-  "lab_sealed_tag": "봉인 · 금고에 52장",
-  "lab_sealed_title": "MIHQ LAB · 봉인",
   "lang_group": "언어",
   "meter_live": "라이브 · {t}",
-  "nav_coins": "코인",
+  "nav_coins": "MIHQ 코인",
   "nav_doors": "도어",
   "nav_feed": "피드",
   "nav_home": "홈",
-  "nav_lab": "짤방",
   "nav_ledger": "원장",
   "nav_more": "더보기",
   "nav_receipts": "영수증",
@@ -638,8 +636,8 @@
   "theme_light": "라이트",
   "ticker_label": "MIHQ 속보 띠",
   "ticker_pause": "속보 띠 정지",
-  "ticker_tpl_coins": "코인 6종 잠김 — 공개 일정: 미정",
-  "ticker_tpl_lab_sealed": "MIHQ LAB — 짤 52장 발행 전까지 봉인",
+  "ticker_tpl_coins": "MIHQ 코인 — 6종 잠김 · 공개 일정: 미정",
+  "ticker_tpl_coin_vault": "MIHQ 코인 — 짤방 금고는 각 코인 출시와 함께 공개",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ 비율 {share}% · {grade} {miss}",
   "tip_btn": "＋ 비공개 제보하기",
@@ -668,9 +666,6 @@
   "tip_step_2": "복사해서 X @memeiphq 비공개 DM으로 보내기. 공개 게시 금지.",
   "tip_step_3": "비공개로 검토합니다. 검증되기 전에는 아무것도 게시하지 않습니다.",
   "tip_title": "비공개 제보하기",
-  "vault_kicker": "발행 전까지 봉인",
-  "vault_note": "도장 찍은 짤 52장은 발행 전까지 잠겨 있습니다. 그동안 웃긴 공개 밈과 어이없는 코인 주장을 비공개 제보로 보내 주세요!",
-  "vault_title": "금고에 52장",
   "viz_copy_done": "복사됨 — X 게시물에 붙여넣으세요.",
   "viz_copy_fail": "복사 실패 — 아래 문장을 직접 선택해 복사하세요.",
   "viz_copy_line": "X용 한 줄 요약",
@@ -742,16 +737,24 @@
   "coin_locked": "已锁定",
   "coin_no": "币种 #{n}",
   "coin_release": "发布日期：待定",
-  "coins_aria": "币种 — 即将推出的 MIHQ 模因币 6 种",
-  "coins_badge": "6枚币种已锁定 · 发布日期待定",
+  "coins_aria": "MIHQ 迷因币 — 即将推出的 MIHQ 迷因币 6 种",
+  "coins_badge": "MIHQ 迷因币 6 款已锁定 · 发行日待定",
   "coins_follow_btn": "关注 @memeiphq — 发布日期最先在这里公布",
   "coins_follow_note": "名称、代码和发布日期都会在 @memeiphq 最先公布。",
-  "coins_kicker": "MIHQ 模因币系列",
-  "coins_open": "打开币种",
-  "coins_status": "6枚币种已就绪并锁定 · 发布日期：待定",
-  "coins_sub": "六款原创已锁定并就绪。名称、代码和角色在发布日期确定前保持隐藏 — 没有剪影，没有提示，没有代码。",
-  "coins_tape": "币种 · 6 款已锁定",
-  "coins_title": "MIHQ 模因币系列 — 6 款即将推出",
+  "coins_kicker": "MIHQ 原创迷因币系列",
+  "coins_open": "查看 MIHQ 迷因币",
+  "coins_status": "MIHQ 迷因币 6 枚已就绪并锁定 · 发行日期：待定",
+  "coins_sub": "由 MIHQ 亲自打造并运营的专属迷因币系列。每枚币的梗图会在发行时于币种页面内公开。",
+  "coins_vault_kicker": "MIHQ 梗图金库",
+  "coins_vault_title": "梗图金库（发行时公开）",
+  "coins_vault_note": "MIHQ 的梗图将随每枚币的发行，在该币种页面内公开。",
+  "coins_vault_tag": "封存 · 发行时公开",
+  "coin_vault_sub": "币种 #{n} 的梗图将在发行时于本页面公开。发行前保持封存状态。",
+  "coin_vault_aria": "币种 #{n} 梗图金库 — 发行时公开",
+  "coin_open_page": "查看币种页面 →",
+  "doors_coins_vault_note": "梗图金库位于每枚币的页面内。",
+  "coins_tape": "MIHQ 迷因币 · 6 款已锁定",
+  "coins_title": "MIHQ 原创迷因币系列",
   "cost_ai": "AI 额度",
   "cost_ai_d": "本页为 0 — 纯静态 HTML/CSS/JS",
   "cost_api": "行情数据",
@@ -837,19 +840,12 @@
   "l_fineprint": "0 个广告、0 个推广链接、0 个追踪脚本。所有数字都来自公开 API 与公开帖子。",
   "l_sub": "我们支付的每一笔费用，以及每枚币都遵守的宪法。",
   "l_title": "透明账本",
-  "lab_aria": "MIHQ LAB 画廊",
-  "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ 私密投递",
-  "lab_sealed_sub": "我们盖了章的 52 张梗图将在发行前保持锁定。",
-  "lab_sealed_tag": "已锁定 · 金库中 52 张",
-  "lab_sealed_title": "MIHQ LAB · 封存",
   "lang_group": "语言",
   "meter_live": "实时 · {t}",
-  "nav_coins": "币种",
+  "nav_coins": "MIHQ 迷因币",
   "nav_doors": "门",
   "nav_feed": "动态",
   "nav_home": "首页",
-  "nav_lab": "梗图库",
   "nav_ledger": "账本",
   "nav_more": "更多",
   "nav_receipts": "收据",
@@ -973,8 +969,8 @@
   "theme_light": "浅色",
   "ticker_label": "MIHQ 快讯条",
   "ticker_pause": "暂停快讯条",
-  "ticker_tpl_coins": "6枚币种已锁定 — 发布日期：待定",
-  "ticker_tpl_lab_sealed": "MIHQ LAB — 52 张梗图发行前封存",
+  "ticker_tpl_coins": "MIHQ 迷因币 — 6 款已锁定 · 发布日期待定",
+  "ticker_tpl_coin_vault": "MIHQ 迷因币 — 每枚币的梗图金库随发行公开",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ 占比 {share}% · {grade} {miss}",
   "tip_btn": "＋ 私密投递",
@@ -1003,9 +999,6 @@
   "tip_step_2": "复制后通过 X 私信发给 @memeiphq。切勿公开发布。",
   "tip_step_3": "私下审核。未核实前不会发布任何内容。",
   "tip_title": "私密投递",
-  "vault_kicker": "发行前封存",
-  "vault_note": "我们盖了章的 52 张梗图将在发行前保持锁定。这段时间欢迎通过私密投递发送好笑的公开梗图和离谱的币圈说法！",
-  "vault_title": "金库中封存 52 张",
   "viz_copy_done": "已复制 — 粘贴到 X 帖子里。",
   "viz_copy_fail": "复制失败 — 请手动选中下面的文字复制。",
   "viz_copy_line": "X 用一行摘要",
@@ -1077,16 +1070,24 @@
   "coin_locked": "ロック中",
   "coin_no": "コイン #{n}",
   "coin_release": "公開日：未定",
-  "coins_aria": "コイン — 発売予定の MIHQ ミームコイン6種",
-  "coins_badge": "6コイン ロック中 · 公開日未定",
+  "coins_aria": "MIHQ コイン — 発売予定の MIHQ ミームコイン6種",
+  "coins_badge": "MIHQ コイン 6種ロック中 · 公開日未定",
   "coins_follow_btn": "@memeiphq をフォロー — 公開日はここで最初に発表",
   "coins_follow_note": "名前・ティッカー・公開日は @memeiphq で真っ先に発表します。",
-  "coins_kicker": "MIHQ ミームコインシリーズ",
-  "coins_open": "コインを開く",
-  "coins_status": "6コイン確定・準備完了 · 公開日：未定",
-  "coins_sub": "6種のオリジナルがロック済み。名前・ティッカー・キャラクターは公開日が決まるまで非公開 — シルエットもヒントもティッカーもありません。",
-  "coins_tape": "コイン · 6種ロック中",
-  "coins_title": "MIHQ ミームコインシリーズ — 発売予定の6種",
+  "coins_kicker": "MIHQ 専用ミームコインシリーズ",
+  "coins_open": "MIHQ コインを見る",
+  "coins_status": "MIHQ コイン 6種確定・準備完了 · 公開日：未定",
+  "coins_sub": "MIHQが自ら制作・運営する専用ミームコインシリーズ。各コインのミームは発売とともに、このコインのページ内で公開されます。",
+  "coins_vault_kicker": "MIHQ ミーム金庫",
+  "coins_vault_title": "ミーム金庫（発売時公開）",
+  "coins_vault_note": "MIHQのミームは各コインの発売とともに、そのコインのページ内で公開されます。",
+  "coins_vault_tag": "封印 · 発売時公開",
+  "coin_vault_sub": "コイン #{n} のミームは発売とともに、このページ内で公開されます。発売までは封印されたままです。",
+  "coin_vault_aria": "コイン #{n} ミーム金庫 — 発売時公開",
+  "coin_open_page": "コインのページを見る →",
+  "doors_coins_vault_note": "ミーム金庫は各コインのページ内にあります。",
+  "coins_tape": "MIHQ コイン · 6種ロック中",
+  "coins_title": "MIHQ 専用ミームコインシリーズ",
   "cost_ai": "AI クレジット",
   "cost_ai_d": "このページは 0 — 静的 HTML/CSS/JS",
   "cost_api": "市場データ",
@@ -1172,19 +1173,12 @@
   "l_fineprint": "広告0、アフィリエイト0、追跡スクリプト0。すべての数字は公開APIと公開投稿だけから来ています。",
   "l_sub": "私たちが払うすべての費用項目と、すべてのコインが守る憲法。",
   "l_title": "透明台帳",
-  "lab_aria": "MIHQ LAB ギャラリー",
-  "lab_crumb": "MIHQ LAB",
-  "lab_sealed_go": "＋ 非公開でタレコミ",
-  "lab_sealed_sub": "スタンプ入りのミーム52枚は発行までロック中です。",
-  "lab_sealed_tag": "ロック中 · 金庫に52枚",
-  "lab_sealed_title": "MIHQ LAB · 封印",
   "lang_group": "言語",
   "meter_live": "ライブ · {t}",
-  "nav_coins": "コイン",
+  "nav_coins": "MIHQ コイン",
   "nav_doors": "ドア",
   "nav_feed": "フィード",
   "nav_home": "ホーム",
-  "nav_lab": "ミーム",
   "nav_ledger": "台帳",
   "nav_more": "その他",
   "nav_receipts": "領収書",
@@ -1308,8 +1302,8 @@
   "theme_light": "ライト",
   "ticker_label": "MIHQ ニュースティッカー",
   "ticker_pause": "ティッカーを一時停止",
-  "ticker_tpl_coins": "6コイン ロック中 — 公開日：未定",
-  "ticker_tpl_lab_sealed": "MIHQ LAB — ミーム52枚は発行まで封印",
+  "ticker_tpl_coins": "MIHQ コイン — 6種ロック中 · 公開日未定",
+  "ticker_tpl_coin_vault": "MIHQ コイン — ミーム金庫は各コインの発売とともに公開",
   "ticker_tpl_receipt": "PROMISE vs CHAIN #{id} — {tab}",
   "ticker_tpl_weather": "MIHQ WEATHER — $10K+ 比率 {share}% · {grade} {miss}",
   "tip_btn": "＋ 非公開でタレコミ",
@@ -1338,9 +1332,6 @@
   "tip_step_2": "コピーして X の @memeiphq へ非公開 DM で送る。公開投稿はしない。",
   "tip_step_3": "非公開で審査。検証されるまで何も公開しません。",
   "tip_title": "非公開でタレコミする",
-  "vault_kicker": "発行まで封印",
-  "vault_note": "スタンプ入りのミーム52枚は発行までロック中。それまでは面白い公開ミームやトンチンカンなコイン主張を非公開タレコミで送ってください！",
-  "vault_title": "金庫に52枚",
   "viz_copy_done": "コピーしました — Xの投稿に貼り付けてください。",
   "viz_copy_fail": "コピー失敗 — 下の文章を選択して手動でコピーしてください。",
   "viz_copy_line": "X用の一行要約",
@@ -1568,6 +1559,7 @@
     const coinItems = COINS.map((c) => `<li><button class="door-link door-link-locked" type="button" data-nav="coins" data-anchor="coin-card-${c.n}"><span class="status status-sealed">${esc(t('coin_locked'))}</span><span>${esc(t('coin_no', { n: c.n }))}<span class="door-link-sub">${esc(t('coin_release'))}</span></span></button></li>`).join('');
     const item = (nav, labelKey, subKey, anchor) => `<li><button class="door-link" type="button" data-nav="${nav}"${anchor ? ` data-anchor="${anchor}"` : ''}><span>${esc(t(labelKey))}<span class="door-link-sub">${esc(t(subKey))}</span></span></button></li>`;
     menu.innerHTML = coinItems
+      + `<li class="door-note">${esc(t('doors_coins_vault_note'))}</li>`
       + '<li class="door-sep" role="separator" aria-hidden="true"></li>'
       + item('weather', 'nav_weather', 'doors_sub_weather')
       + item('ledger', 'nav_ledger', 'doors_sub_ledger')
@@ -1594,16 +1586,17 @@
 
   function updateNavCurrent() {
     const v = state.view;
+    const navV = /^coin[1-6]$/.test(v) ? 'coins' : v;
     $$('.nav-link[data-nav], .bn-item[data-nav]').forEach((el) => {
-      if (el.dataset.nav === v) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+      if (el.dataset.nav === navV) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
     });
-    const isDoor = !PRIMARY.includes(v);
+    const isDoor = !PRIMARY.includes(navV);
     const db = $('#doors-btn');
     if (db) { db.classList.toggle('is-active', isDoor); if (isDoor) db.setAttribute('aria-current', 'page'); else db.removeAttribute('aria-current'); }
     const mb = $('#more-btn');
     if (mb) { mb.classList.toggle('is-active', isDoor); if (isDoor) mb.setAttribute('aria-current', 'page'); else mb.removeAttribute('aria-current'); }
-    $$('#doors-menu .door-link').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === v));
-    $$('#doors-sheet-list .sheet-item').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === v));
+    $$('#doors-menu .door-link').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === navV && !a.dataset.anchor));
+    $$('#doors-sheet-list .sheet-item').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === navV));
   }
 
   function renderChrome() {
@@ -1724,7 +1717,7 @@
     const out = JSON.parse(JSON.stringify(state.weather || {}));
     out.snapshots = weatherSnapshotsAsc();
     out.exported_at = new Date().toISOString();
-    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.4';
+    out.exported_from = 'MEMEIPHQ · MIHQ HUB v4.5';
     return JSON.stringify(out, null, 2) + '\n';
   }
   function downloadText(filename, mime, text) {
@@ -1768,7 +1761,7 @@
       const share = snap.shares_pct && snap.shares_pct.gte_10000 != null ? snap.shares_pct.gte_10000 : '—';
       arr.push(t('ticker_tpl_weather', { share, grade: g ? g.grade : 'OPEN', miss: g && g.miss_pp != null ? (g.miss_pp > 0 ? '+' : '') + g.miss_pp + 'pp' : '' }));
     }
-    arr.push(t('ticker_tpl_lab_sealed'));
+    arr.push(t('ticker_tpl_coin_vault'));
     arr.push(t('ticker_tpl_coins'));
     return arr;
   }
@@ -1833,16 +1826,18 @@
   }
   function coinCardHtml(n, opts) {
     opts = opts || {};
+    const coin = COINS.find((x) => x.n === n);
+    const openLine = opts.link ? '' : `<span class="coin-open-page">${esc(t('coin_open_page'))}</span>`;
     const inner = `
         <span class="coin-badge">${esc(t('coin_locked'))}</span>
         <span class="coin-face"><span class="coin-lock" aria-hidden="true">${LOCK_SM}</span><span class="coin-stamp">${esc(t('coin_locked'))}</span></span>
-        <span class="coin-meta"><b class="coin-no">${esc(t('coin_no', { n }))}</b><span class="coin-release">${esc(t('coin_release'))}</span></span>`;
+        <span class="coin-meta"><b class="coin-no">${esc(t('coin_no', { n }))}</b><span class="coin-release">${esc(t('coin_release'))}</span>${openLine}</span>`;
     if (opts.link) {
       return `<button class="coin-card coin-card-btn" type="button" data-nav="coins" data-anchor="coin-card-${n}" aria-label="${esc(t('coin_aria', { n }))}">${inner}
       </button>`;
     }
-    return `<div class="coin-card" role="listitem" id="coin-card-${n}" aria-label="${esc(t('coin_aria', { n }))}">${inner}
-      </div>`;
+    return `<button class="coin-card coin-card-btn coin-card-detail" type="button" id="coin-card-${n}" data-nav="${esc(coin ? coin.view : 'coin1')}" aria-label="${esc(t('coin_aria', { n }))}">${inner}
+      </button>`;
   }
   function coinsSectionHtml() {
     return `
@@ -1853,18 +1848,20 @@
       </div>
       <div class="coin-grid coin-grid-home">${COIN_NUMS.map((n) => coinCardHtml(n, { link: true })).join('')}</div>
       <p class="coins-status">${esc(t('coins_status'))}</p>
+      <p class="coins-vault-hint">${esc(t('coins_vault_note'))}</p>
     </section>`;
   }
-  function vaultTeaserHtml(labMode) {
+  function coinsVaultPanelHtml() {
+    const lockId = 'coins-vault-title';
     return `
-    <section class="${labMode ? 'panel vault-sealed' : 'vault-teaser'}" aria-labelledby="vault-title">
+    <section class="coins-vault" aria-labelledby="${lockId}">
       <div class="vault-lock" aria-hidden="true">${LOCK_BIG}</div>
       <div class="vault-copy">
-        <span class="vault-kicker">${esc(t('vault_kicker'))}</span>
-        <h2 class="vault-title" id="vault-title">${esc(t('vault_title'))}</h2>
-        <p class="vault-note">${esc(t('vault_note'))}</p>
-        <button class="btn btn-primary" type="button" data-nav="feed" data-anchor="feed-tip">${esc(labMode ? t('lab_sealed_go') : t('tip_btn'))} <span aria-hidden="true">→</span></button>
+        <span class="vault-kicker">${esc(t('coins_vault_kicker'))}</span>
+        <h2 class="vault-title" id="${lockId}">${esc(t('coins_vault_title'))}</h2>
+        <p class="vault-note">${esc(t('coins_vault_note'))}</p>
       </div>
+      <span class="panel-tag vault-tag">${esc(t('coins_vault_tag'))}</span>
     </section>`;
   }
 
@@ -1944,8 +1941,7 @@
         <button class="btn btn-plain" type="button" data-nav="receipts">${esc(t('home_receipt_all'))} <span aria-hidden="true">→</span></button>
       </div>
       ${receiptArticleHtml(c)}
-    </section>
-    ${vaultTeaserHtml(false)}`;
+    </section>`;
 
     const feedHtml = feedItems.map((f) => `
       <li class="feed-line">
@@ -2037,33 +2033,29 @@
     ${feedTipHtml()}`;
   }
 
-  /* ═════════════════════════ v4 LAB VIEW (sealed) ═════════════════════════ */
-  function renderLab() {
-    return `
-    <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('lab_crumb'))}</span></nav>
-    <div class="view-head">
-      <div>
-        <h1 class="view-title" id="h-lab">${esc(t('lab_sealed_title'))} <span class="tag tag-navy">${esc(t('lab_sealed_tag'))}</span></h1>
-        <p class="view-sub">${esc(t('lab_sealed_sub'))}</p>
-      </div>
-    </div>
-    ${vaultTeaserHtml(true)}`;
+  /* ═════════════════════════ v4.5 MIHQ COINS VIEW (6 upcoming originals · LOCKED · meme vault inside each coin) ═════════════════════════ */
+  function coinsTitleHtml() {
+    const title = t('coins_title');
+    if (state.lang === 'ja') {
+      const idx = title.indexOf('シリーズ');
+      if (idx > 0) return `${esc(title.slice(0, idx))}<wbr><span class="nowrap">${esc(title.slice(idx))}</span>`;
+    }
+    return esc(title);
   }
-
-  /* ═════════════════════════ v4.2 COINS VIEW (6 upcoming originals · LOCKED) ═════════════════════════ */
   function renderCoins() {
     return `
     <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('nav_coins'))}</span></nav>
     <div class="view-head coins-head">
       <div>
         <div class="hero-kicker"><span class="tape">${esc(t('coins_tape'))}</span><span class="kicker-note">${esc(t('coins_badge'))}</span></div>
-        <h1 class="view-title coins-h1" id="h-coins">${esc(t('coins_title'))}</h1>
+        <h1 class="view-title coins-h1" id="h-coins">${coinsTitleHtml()}</h1>
         <p class="view-sub">${esc(t('coins_sub'))}</p>
       </div>
     </div>
     <section class="coins-locked coins-page" aria-label="${esc(t('coins_aria'))}">
-      <div class="coin-grid" role="list">${COIN_NUMS.map((n) => coinCardHtml(n)).join('')}</div>
+      <div class="coin-grid" role="list">${COIN_NUMS.map((n) => `<div class="coin-cell" role="listitem">${coinCardHtml(n)}</div>`).join('')}</div>
       <p class="coins-status">${esc(t('coins_status'))}</p>
+      ${coinsVaultPanelHtml()}
       <div class="coins-follow">
         <a class="btn btn-primary" href="${X_URL}" target="_blank" rel="noopener noreferrer">${X_SVG} ${esc(t('coins_follow_btn'))} ↗</a>
         <p class="coins-follow-note">${esc(t('coins_follow_note'))}</p>
@@ -2479,10 +2471,11 @@
     </section>`;
   }
 
-  /* ═════════════════════════ LOCKED COIN pages ═════════════════════════ */
+  /* ═════════════════════════ LOCKED COIN pages + per-coin meme vault (sealed) ═════════════════════════ */
   function lockedCoinCardHtml(c) {
+    const vaultTitleId = 'vault-' + c.view + '-title';
     return `
-    <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('coin_no', { n: c.n }))}</span></nav>
+    <nav class="crumb" aria-label="${esc(t('breadcrumb'))}"><a href="#home" data-nav="home">${esc(t('nav_home'))}</a><span class="sep" aria-hidden="true">/</span><button class="crumb-link" type="button" data-nav="coins">${esc(t('nav_coins'))}</button><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(t('coin_no', { n: c.n }))}</span></nav>
     <div class="sealed-card coin-locked-page">
       <div class="lock" aria-hidden="true">${LOCK_BIG}</div>
       <div>
@@ -2491,7 +2484,16 @@
         <p>${t('coin_body')}</p>
         <p class="coin-release-line">${esc(t('coin_release'))}</p>
       </div>
-    </div>`;
+    </div>
+    <section class="coin-vault" aria-labelledby="${vaultTitleId}" aria-label="${esc(t('coin_vault_aria', { n: c.n }))}">
+      <div class="vault-lock" aria-hidden="true">${LOCK_BIG}</div>
+      <div class="vault-copy">
+        <span class="vault-kicker">${esc(t('coins_vault_kicker'))} · ${esc(t('coin_no', { n: c.n }))}</span>
+        <h2 class="vault-title" id="${vaultTitleId}">${esc(t('coins_vault_title'))}</h2>
+        <p class="vault-note">${esc(t('coin_vault_sub', { n: c.n }))}</p>
+      </div>
+      <span class="panel-tag vault-tag">${esc(t('coins_vault_tag'))}</span>
+    </section>`;
   }
 
   function renderCoin(view) {
@@ -2501,7 +2503,7 @@
 
   /* ───────────── view rendering / navigation ───────────── */
   const VIEW_RENDERERS = {
-    home: renderHome, feed: renderFeed, coins: renderCoins, receipts: renderReceipts, lab: renderLab,
+    home: renderHome, feed: renderFeed, coins: renderCoins, receipts: renderReceipts,
     weather: renderWeather, ledger: renderLedger,
     coin1: renderCoin, coin2: renderCoin, coin3: renderCoin, coin4: renderCoin, coin5: renderCoin, coin6: renderCoin,
   };
@@ -2602,15 +2604,14 @@
       { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_receipts')} — PROMISE vs CHAIN`, view: 'receipts', keys: 'receipt receipts 영수증 promise chain db 收据 領収書 领収書' },
       { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_ledger')} — ${t('l_title')}`, view: 'ledger', keys: 'ledger 원장 cost 비용 헌법 constitution jupiter lock public wallet 투명 账本 台帳' },
       { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_feed')} — THE FEED`, view: 'feed', keys: 'feed 피드 the feed lines links 소식 动态 フィード' },
-      { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_lab')} — ${t('lab_sealed_title')}`, view: 'lab', keys: 'lab 짤 짤방 meme memes gallery 갤러리 hq mihq memeiphq lab 52 梗图 ミーム 画廊' },
-      { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_coins')} — ${t('coins_title')}`, view: 'coins', keys: 'coins coin 코인 밈코인 memecoin coin series upcoming locked 6 공개 미정 币种 模因币 コイン ミームコイン locked coins' },
+      { type: 'page', typeLabel: t('tag_page'), label: `${t('nav_coins')} — ${t('coins_title')}`, view: 'coins', keys: 'coins coin mihq coins 코인 밈코인 memecoin coin series upcoming locked 6 공개 미정 짤방 짤 meme memes vault 금고 梗图 迷因币 币种 コイン ミームコイン ミーム 金庫 locked coins' },
       { type: 'page', typeLabel: t('tag_page'), label: `${t('tip_title')} — ${t('nav_feed')}`, view: 'feed', anchor: 'feed-tip', keys: 'private tip tips 제보 비공개 제보하기 submit tip feed tip 제보함 私密投递 投递 非公開 タレコミ ネタ' },
     ];
     COINS.forEach((c) => {
       items.push({
         type: 'coin', typeLabel: t('tag_coin'), n: c.n,
         label: t('coin_no', { n: c.n }), sub: t('coin_release'),
-        keys: [`coin ${c.n} 0${c.n} ${t('coin_no', { n: c.n })} ${t('coin_locked')} ${t('coin_release')} locked`].join(' '),
+        keys: [`coin ${c.n} 0${c.n} ${t('coin_no', { n: c.n })} ${t('coin_locked')} ${t('coin_release')} ${t('coins_vault_title')} locked`].join(' '),
       });
     });
     ((state.receipts && state.receipts.cases) || []).forEach((c) => {
@@ -3035,14 +3036,18 @@
       if (e.target && e.target.id === 'tip-form') { e.preventDefault(); updateTipMemo(); }
     });
 
-    /* hash change — legacy #drop and #feed-tip both open Feed → private tip */
+    /* hash change — legacy #drop / #feed-tip → Feed private tip · legacy #lab → MIHQ Coins */
     window.addEventListener('hashchange', () => {
-      const v = (window.location.hash || '').replace('#', '');
+      let v = (window.location.hash || '').replace('#', '');
       if (v === 'drop' || v === 'feed-tip') {
         if (state.view !== 'feed') setView('feed', { keepHash: true, focus: false });
         scrollToId('feed-tip', true);
         try { window.history.replaceState(null, '', '#feed'); } catch (e) { /* noop */ }
         return;
+      }
+      if (v === 'lab') {
+        v = 'coins';
+        try { window.history.replaceState(null, '', '#coins'); } catch (e) { /* noop */ }
       }
       if (VIEWS.includes(v) && v !== state.view) setView(v, { keepHash: true, focus: false });
     });
@@ -3101,10 +3106,13 @@
     buildSearchIndex();
     renderChrome();
 
-    const initial = (window.location.hash || '').replace('#', '');
+    let initial = (window.location.hash || '').replace('#', '');
+    const labRedirect = initial === 'lab';
+    if (labRedirect) initial = 'coins';
     const tipHash = initial === 'drop' || initial === 'feed-tip';
     const startView = tipHash ? 'feed' : (VIEWS.includes(initial) ? initial : 'home');
     setView(startView, { keepHash: true, noScroll: true, focus: false });
+    if (labRedirect) { try { window.history.replaceState(null, '', '#coins'); } catch (e) { /* noop */ } }
     if (tipHash) scrollToId('feed-tip', false);
     // make sure the home view is rendered (it may be off-screen) so switching back is instant
     renderView('home', false);

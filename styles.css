@@ -954,7 +954,7 @@ html[data-lang="ko"] .aa-text, html[data-lang="zh"] .aa-text, html[data-lang="ja
   main { padding-bottom: 96px; }
 
   .bottomnav {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
     background: var(--navy); border-top: 3px solid var(--yellow);
     padding-bottom: env(safe-area-inset-bottom);
@@ -963,7 +963,9 @@ html[data-lang="ko"] .aa-text, html[data-lang="zh"] .aa-text, html[data-lang="ja
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     min-height: 60px; min-width: 0; padding: 6px 2px; border: 0; background: transparent;
     color: var(--cream); font-family: inherit; font-size: 0.6875rem; font-weight: 800; text-decoration: none; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
   }
+  .bn-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .bn-item[aria-current="page"], .bn-item.is-active { background: var(--yellow); color: var(--strong); }
 }
 
@@ -1732,3 +1734,54 @@ html[lang="zh-Hans"] .score-promo-note, html[lang="ja"] .score-promo-note { line
   .score-id { grid-column: 1 / -1; }
   .score-stat { align-items: flex-start; text-align: left; }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   v4.5 — MIHQ COINS (independent 짤방/Lab tab removed · meme vault
+   inside the Coins screen and each coin detail page · 4-tab mobile nav)
+   ══════════════════════════════════════════════════════════════════ */
+.coin-cell { display: flex; min-width: 0; }
+.coin-cell .coin-card { flex: 1 1 auto; }
+.nowrap { white-space: nowrap; }
+.coin-open-page { margin-top: 4px; font-size: 0.75rem; font-weight: 900; color: var(--strong); letter-spacing: 0.01em; }
+.coin-card-detail:hover .coin-open-page, .coin-card-detail:focus-visible .coin-open-page { text-decoration: underline; }
+
+/* Coins view · bottom vault notice panel (sealed) */
+.coins-vault, .coin-vault {
+  display: flex; align-items: center; gap: 18px; margin-top: 16px;
+  border: 3px dashed var(--border); border-radius: 14px; background: var(--surface);
+  padding: 18px 20px; box-shadow: var(--shadow-sm); min-width: 0;
+}
+.coin-vault { margin-top: 18px; }
+.coins-vault .vault-lock, .coin-vault .vault-lock { flex: none; width: 78px; height: 78px; border-radius: 16px; background: var(--bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--strong); }
+.coins-vault .vault-copy, .coin-vault .vault-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.coins-vault .vault-title, .coin-vault .vault-title { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; color: var(--strong); overflow-wrap: break-word; }
+.coins-vault .vault-note, .coin-vault .vault-note { font-size: 0.875rem; color: var(--body); line-height: 1.55; max-width: 64ch; overflow-wrap: break-word; }
+.coins-vault .vault-tag, .coin-vault .vault-tag { flex: none; align-self: flex-start; white-space: nowrap; }
+.coins-vault-hint { margin-top: 8px; text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--muted); line-height: 1.5; overflow-wrap: break-word; }
+
+/* Doors menu · one-line vault location note */
+.doors-menu .door-note { list-style: none; padding: 2px 10px 6px; font-size: 0.75rem; font-weight: 700; color: var(--muted); line-height: 1.45; }
+
+/* coin detail breadcrumb link button */
+.crumb-link { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .coins-vault, .coin-vault { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 14px; }
+  .coins-vault .vault-lock, .coin-vault .vault-lock { width: 64px; height: 64px; border-radius: 14px; }
+  .coins-vault .vault-lock svg, .coin-vault .vault-lock svg { width: 38px; height: 38px; }
+  .coins-vault .vault-title, .coin-vault .vault-title { font-size: 1.25rem; }
+  html[lang="ja"] .coins-h1 { font-size: 1.375rem; letter-spacing: 0; }
+  .bn-item { font-size: 0.6875rem; letter-spacing: -0.01em; }
+}
+@media (max-width: 340px) {
+  html[lang="ja"] .coins-h1 { font-size: 1.25rem; }
+}
+@media (max-width: 360px) {
+  .bn-item { font-size: 0.625rem; padding: 6px 1px; }
+}
+html[lang="zh-Hans"] .coins-vault .vault-title, html[lang="ja"] .coins-vault .vault-title,
+html[lang="zh-Hans"] .coin-vault .vault-title, html[lang="ja"] .coin-vault .vault-title,
+html[lang="zh-Hans"] .coins-vault .vault-note, html[lang="ja"] .coins-vault .vault-note,
+html[lang="zh-Hans"] .coin-vault .vault-note, html[lang="ja"] .coin-vault .vault-note,
+html[lang="zh-Hans"] .coins-vault-hint, html[lang="ja"] .coins-vault-hint { line-break: strict; overflow-wrap: break-word; }
