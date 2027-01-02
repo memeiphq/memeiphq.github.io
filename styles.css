@@ -651,7 +651,7 @@ html[data-lang="ko"] .aa-text, html[data-lang="zh"] .aa-text, html[data-lang="ja
   main { padding-bottom: 96px; }
 
   .bottomnav {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
     background: var(--navy); border-top: 3px solid var(--yellow);
     padding-bottom: env(safe-area-inset-bottom);
@@ -1446,7 +1446,7 @@ html[data-lang="ko"] .v48-pledge-text { word-break: keep-all; }
 
 /* ── 5-slot bottom nav (mobile) ── */
 @media (max-width: 899px) {
-  .bottomnav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .bottomnav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
   .bn-item { padding: 6px 1px; }
 }
 
@@ -1902,4 +1902,31 @@ html[data-theme="light"] .v50-share-btn.copy { color: #0F2740; border: 2px solid
   .v50-share { gap: 6px; }
   .v50-share-btn { font-size: 0.74rem; padding: 0 10px; }
   .v50-share-btn.copy { padding: 0 8px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   v5.1 — ● LIVE → /live/ (desktop nav · mobile sheet · mobile bottom bar)
+   ══════════════════════════════════════════════════════════════════ */
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF5E4D; box-shadow: 0 0 8px #FF5E4D; animation: v48blink 1.4s ease-in-out infinite; flex: none; }
+.nav-link.nav-live { gap: 7px; padding: 0 12px; border: 2px solid #FF7A6B; background: rgba(255, 94, 77, 0.16); color: #FFE1DC; letter-spacing: 0.03em; }
+.nav-link.nav-live:hover { background: rgba(255, 94, 77, 0.30); color: #FFFFFF; }
+.nav-link.nav-live .live-dot { width: 8px; height: 8px; }
+.sheet-live { gap: 10px; margin-bottom: 10px; background: var(--red-bg); color: var(--red-ink); border: 2px solid var(--red-ink); }
+.sheet-live:hover, .sheet-live.is-active { background: var(--red-bg); }
+.sheet-live-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9375rem; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; flex: none; }
+.sheet-live .door-link-sub { color: var(--red-ink); opacity: 0.9; }
+.bn-item.bn-live { color: #FFC2BA; }
+.bn-live-ico { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #FF7A6B; }
+.bn-live-ico .live-dot { width: 8px; height: 8px; box-shadow: none; }
+@media (max-width: 1080px) {
+  .nav-link { padding: 0 10px; font-size: 0.875rem; }
+  .nav-link.nav-live { padding: 0 9px; }
+}
+@media (max-width: 600px) {
+  .sheet-live { flex-wrap: wrap; gap: 2px 10px; }
+  .sheet-live .door-link-sub { font-size: 0.72rem; }
+}
+@media (max-width: 360px) {
+  html[lang="zh-Hans"] .bn-item, html[lang="ja"] .bn-item { font-size: 0.5rem; letter-spacing: -0.04em; }
+  .bn-live-ico { width: 20px; height: 20px; }
 }
